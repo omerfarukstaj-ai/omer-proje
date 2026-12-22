@@ -10,7 +10,22 @@ Bu servis, ön yüzdeki `fiyat-karsilastir.html` sayfasına arama API'si sağlar
 - vatanbilgisayar.com
 - sinerji.gen.tr
 
-Mağazaların sayfa yapısı, erişim kuralları ve kullanım şartları zamanla değişebilir. Bu ilk sürüm yalnızca herkese açık HTTPS ürün sayfalarını düşük sıklıkta okur. CAPTCHA, oturum açma veya erişim engellerini aşmaya çalışmaz.
+Mağazaların sayfa yapısı, erişim kuralları ve kullanım şartları zamanla değişebilir. Bu ilk sürüm yalnızca herkese açık HTTPS ürün sayfalarını okur. CAPTCHA, oturum açma veya erişim engellerini aşmaya çalışmaz.
+
+## Render ile dağıtım
+
+Depo kök dizininde `render.yaml` hazırlandı.
+
+1. [Render](https://render.com/) hesabına giriş yap ve GitHub hesabını bağla.
+2. **New → Blueprint** seçeneğini aç ve `omerfarukstaj-ai/omer-proje` deposunu seç.
+3. Render yapılandırmada `render.yaml` dosyasını algılamalı. Servis için `feature/automatic-price-comparison` dalını seçtiğini kontrol et.
+4. `BRAVE_SEARCH_API_KEY` için Brave panelinden aldığın anahtarı Render ortam değişkeni olarak gir. Anahtarı GitHub'a, HTML'e veya bu sohbete koyma.
+5. Blueprint'i uygula ve deploy tamamlanana kadar bekle.
+6. Render'ın verdiği servis adresini açıp sonuna `/health` ekle. JSON içinde `"status":"ok"` görmelisin.
+7. Ön yüzdeki `prices.js` dosyasının en üstündeki `API_BASE` değerini Render servis adresinle değiştir. Örnek: `https://ornek-servis.onrender.com`.
+8. GitHub Pages kullanıyorsan ana sitenin adresini Render servisinin `CORS_ORIGINS` ortam değişkenine ekle. Birden fazla adres virgülle ayrılır.
+
+Render ücretsiz web servisleri 15 dakika etkinlik olmazsa uykuya geçebilir; ilk istek yeniden açılma süresi nedeniyle gecikebilir. Ücretsiz servisin dosya sistemi geçicidir. Bu nedenle bu ilk sürümde SQLite fiyat geçmişi deploy/yeniden başlatma sonrasında kalıcı kabul edilmemelidir. Kalıcı fiyat geçmişi için yönetilen PostgreSQL veya kalıcı disk gerekir.
 
 ## Yerelde çalıştırma
 
@@ -31,7 +46,7 @@ Mağazaların sayfa yapısı, erişim kuralları ve kullanım şartları zamanla
    uvicorn main:app --reload --port 8000
    ```
 
-5. Tarayıcıda `http://localhost:8000/docs` adresini aç. Ön yüzü Live Server ile aç; gerekiyorsa `window.PRICE_API_BASE` değerini backend adresine ayarla.
+5. `http://localhost:8000/docs` adresinden API'yi test et. Ön yüzü Live Server ile aç.
 
 ## API
 
@@ -42,7 +57,7 @@ Mağazaların sayfa yapısı, erişim kuralları ve kullanım şartları zamanla
 
 ## Sınırlamalar
 
-- Her mağazanın resmi API / ürün feed erişimi ayrıca doğrulanmalıdır. Bu iskelet resmi mağaza API entegrasyonu iddiasında değildir.
-- Mağaza sayfaları JSON-LD fiyatı sağlamıyorsa o sayfa için otomatik fiyat gösterilmez.
-- Aynı ürünün farklı mağazalardaki varyantlarını eşleştirme henüz kesin değildir; sonuçlar ürün başlığı ve mağaza bağlantısıyla ayrı teklif olarak listelenir.
-- Brave Search API anahtarı ve backend'i internete açık bir sunucuda barındırma gerekir. Anahtarı HTML/JavaScript içine koyma.
+- Bu proje resmi mağaza API entegrasyonu iddiasında değildir. İlk sürüm, herkese açık ürün sayfalarındaki makinece okunabilir JSON-LD verisini kullanır.
+- Mağaza sayfaları fiyatı JSON-LD ile sunmuyorsa o sayfa için otomatik fiyat gösterilmez.
+- Aynı ürünün farklı mağazalardaki varyantlarını eşleştirme henüz kesin değildir.
+- Brave Search API anahtarı gereklidir. Anahtarı HTML/JavaScript içine koyma.
