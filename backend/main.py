@@ -186,22 +186,25 @@ def is_relevant_product(name: str, query: str) -> bool:
     if not product or not wanted:
         return False
 
-    # A component search must never return a complete computer or bundle.
-    excluded = re.compile(
-        r"\b(laptop|notebook|dizustu|masaustu bilgisayar|hazir sistem|gaming pc|"
-        r"oyun bilgisayari|desktop pc|all in one|aio|mini pc|barebone|"
-        r"anakartli sistem|islemcili sistem|kasa toplama|monitor)\b"
+    # Never treat a laptop or complete PC as a standalone graphics card.
+    product_words = set(product.split())
+    excluded_words = {
+        "laptop", "notebook", "dizustu", "bilgisayar", "computer", "desktop",
+        "masaustu", "sistem", "system", "pc", "aio", "barebone", "mini"
+    }
+    if product_words & excluded_words:
+        return False
+    excluded_phrases = (
+        "hazir sistem", "sistem tavsiyesi", "gaming pc", "oyun bilgisayari",
+        "masaustu bilgisayar", "gaming laptop", "oyun laptopu", "mini pc",
+        "all in one", "monitor", "monitör"
     )
-    if excluded.search(product):
+    if any(phrase in product for phrase in excluded_phrases):
         return False
 
     tokens = [x for x in wanted.split()
               if len(x) > 1 and x not in {"ekran", "karti", "kart", "gpu"}]
-    if not tokens or not all(token in product for token in tokens):
-        return False
-
-    gpu_query = bool(re.search(r"\b(rtx|gtx|geforce|radeon|rx)\b", wanted))
-    if gpu_query and re.search(r"\b(bilgisayar|computer|sistem|system|pc)\b", product):
+    if not tokens or not all(token in product_words for token in tokens):
         return False
 
     # RTX 5070 and RTX 5070 Ti are different products, including 5070Ti spelling.
@@ -393,7 +396,12 @@ async def search_products(q: str = Query(min_length=2, max_length=100)):
             return await fetch_offer(url, query)
 
     results = await asyncio.gather(*(limited_fetch(url) for url in urls), return_exceptions=True)
-    offers = [item for item in results if isinstance(item, dict) and item.get("price") is not None]
+    offers = [
+        item for item in results
+        if isinstance(item, dict)
+        and item.get("price") is not None
+        and is_relevant_product(str(item.get("product_name", "")), query)
+    ]
     # De-duplicate the same store/product even if search pages expose tracking variants.
     unique: dict[tuple[str, str], dict[str, Any]] = {}
     for offer in offers:
