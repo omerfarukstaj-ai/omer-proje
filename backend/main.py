@@ -337,7 +337,12 @@ async def inspect_offer(url: str, query: str | None = None) -> tuple[dict[str, A
         diagnostic["product_nodes"] = sum(
             1 for script in scripts
             for node in _safe_jsonld_nodes(script.string or script.get_text())
+            if any(str(t).lower() in {"product", "individualproduct"}
+                   for t in ([node.get("@type")] if isinstance(node.get("@type"), str)
+                             else node.get("@type", [])))
         )
+        diagnostic["page_title"] = (soup.title.get_text(" ", strip=True)[:180]
+                                     if soup.title else None)
         diagnostic["offers_with_price"] = len(offers)
         for offer in offers:
             if not query or is_relevant_product(offer["product_name"], query):
