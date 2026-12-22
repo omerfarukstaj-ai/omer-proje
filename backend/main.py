@@ -169,51 +169,90 @@ async def gemini_search_terms(query: str) -> list[str]:
         return [query]
 
 
-async def find_store_product_urls(query: str) -> list[str]:
-    found: list[str] = []
-    timeout = httpx.Timeout(15.0, connect=7.0)
-    async with httpx.AsyncClient(timeout=timeout, follow_redirects=True,
-                                 headers={"User-Agent": USER_AGENT, "Accept-Language": "tr-TR,tr;q=0.9"}) as client:
-        for domain, config in STORES.items():
-            for term in [query]:
-                search_url = config["search"].format(query=quote_plus(term))
-                try:
-                    response = await client.get(search_url)
-                    if response.status_code >= 400:
-                        continue
-                    soup = BeautifulSoup(response.text, "html.parser")
-                    for anchor in soup.select("a[href]"):
-                        href = urljoin(str(response.url), anchor.get("href", ""))
-                        parsed = urlparse(href)
-                        if not parsed.hostname or not (parsed.hostname == domain or parsed.hostname.endswith("." + domain)):
-                            continue
-                        path = parsed.path.lower()
-                        if path in {"", "/"} or any(x in path for x in ("/arama", "/search", "/kategori", "/category", "/sepet", "/cart", "/uye", "/login")):
-                            continue
-                        if href.split("#")[0] not in found:
-                            found.append(href.split("#")[0])
-                    break
-                except httpx.HTTPError:
+def canonical_product_url(url: str) -> str:
+    parsed = urlparse(url)
+    # Remove tracking/cart query strings so the same product is not listed twice.
+    return parsed._replace(query="", fragment="").geturl().rstrip("/")
+
+
+def normalized_text(value: str) -> str:
+    value = value.casefold().replace("ı", "i").replace("İ", "i")
+    return re.sub(r"[^a-z0-9]+", " ", value).strip()
+
+
+def is_relevant_product(name: str, query: str) -> bool:
+    product = normalized_text(name)
+    wanted = normalized_text(query)
+    tokens = [x for x in wanted.split() if len(x) > 1 and x not in {"ekran", "karti", "kart", "gpu"}]
+    if not tokens or not all(token in product for token in tokens):
+        return False
+
+    # Do not mix laptop/complete-PC listings into component searches.
+    gpu_query = bool(re.search(r"\\b(rtx|gtx|geforce|radeon|rx)\\b", wanted))
+    if gpu_query and re.search(r"\\b(laptop|notebook|dizustu|masaustu bilgisayar|hazir sistem|sistem tavsiyesi)\\b", product):
+        return False
+
+    # RTX 5070 and RTX 5070 Ti are different products.
+    query_ti = bool(re.search(r"\\bti\\b", wanted))
+    product_ti = bool(re.search(r"\\bti\\b", product))
+    if re.search(r"\\b(rtx|gtx|rx)\\s*\\d{3,4}\\b", wanted) and query_ti != product_ti:
+        return False
+    return True
+
+
+async def find_store_product_urls(query: str, domain: str) -> list[str]:
+    config = STORES[domain]
+    timeout = httpx.Timeout(12.0, connect=5.0)
+    found: dict[str, str] = {}
+    try:
+        async with httpx.AsyncClient(timeout=timeout, follow_redirects=True,
+                                     headers={"User-Agent": USER_AGENT, "Accept-Language": "tr-TR,tr;q=0.9"}) as client:
+            search_url = config["search"].format(query=quote_plus(query))
+            response = await client.get(search_url)
+            response.raise_for_status()
+            soup = BeautifulSoup(response.text, "html.parser")
+            for anchor in soup.select("a[href]"):
+                href = urljoin(str(response.url), anchor.get("href", ""))
+                parsed = urlparse(href)
+                if not parsed.hostname or not (parsed.hostname == domain or parsed.hostname.endswith("." + domain)):
                     continue
-    return found[:30]
+                path = parsed.path.lower()
+                if path in {"", "/"} or any(x in path for x in ("/arama", "/search", "/kategori", "/category", "/sepet", "/cart", "/uye", "/login", "/hesabim")):
+                    continue
+                # Search result links must visibly identify the requested product.
+                label = " ".join([anchor.get_text(" ", strip=True), anchor.get("title", ""), anchor.get("aria-label", "")])
+                parent = anchor.find_parent(["article", "li"])
+                if parent:
+                    label += " " + parent.get_text(" ", strip=True)[:500]
+                if not is_relevant_product(label, query):
+                    continue
+                canonical = canonical_product_url(href)
+                found[canonical] = canonical
+    except (httpx.HTTPError, ValueError):
+        return []
+    return list(found.values())[:12]
 
 
-async def fetch_offer(url: str) -> dict[str, Any] | None:
+async def fetch_offer(url: str, query: str | None = None) -> dict[str, Any] | None:
     store = store_for_url(url)
     if not store:
         return None
-    timeout = httpx.Timeout(15.0, connect=7.0)
+    timeout = httpx.Timeout(12.0, connect=5.0)
     try:
         async with httpx.AsyncClient(timeout=timeout, follow_redirects=True,
                                      headers={"User-Agent": USER_AGENT}) as client:
             response = await client.get(url)
             response.raise_for_status()
-            final_url = str(response.url)
+            final_url = canonical_product_url(str(response.url))
             final_store = store_for_url(final_url)
             if not final_store:
                 return None
             parsed = parse_product_page(response.text, final_url, final_store)
-            return parsed[0] if parsed else None
+            for offer in parsed:
+                if query and not is_relevant_product(offer["product_name"], query):
+                    continue
+                return offer
+            return None
     except (httpx.HTTPError, ValueError):
         return None
 
@@ -270,26 +309,46 @@ def health():
 
 @app.get("/api/search")
 async def search_products(q: str = Query(min_length=2, max_length=100)):
-    terms = await gemini_search_terms(q.strip())
+    query = q.strip()
+    terms = await gemini_search_terms(query)
+    # Search all configured stores and normalized terms concurrently, with bounded timeouts.
+    jobs = [find_store_product_urls(term, domain) for domain in STORES for term in terms]
+    batches = await asyncio.gather(*jobs, return_exceptions=True)
     urls: list[str] = []
-    for term in terms:
-        urls.extend(await find_store_product_urls(term))
-        if len(set(urls)) >= 30:
-            break
-    urls = list(dict.fromkeys(urls))[:30]
-    semaphore = asyncio.Semaphore(6)
+    for batch in batches:
+        if isinstance(batch, list):
+            urls.extend(batch)
+    urls = list(dict.fromkeys(canonical_product_url(url) for url in urls))[:40]
 
+    semaphore = asyncio.Semaphore(8)
     async def limited_fetch(url: str):
         async with semaphore:
-            return await fetch_offer(url)
+            return await fetch_offer(url, query)
 
-    results = await asyncio.gather(*(limited_fetch(url) for url in urls))
-    offers = [item for item in results if item and item["price"] is not None]
-    offers.sort(key=lambda item: item["price"])
+    results = await asyncio.gather(*(limited_fetch(url) for url in urls), return_exceptions=True)
+    offers = [item for item in results if isinstance(item, dict) and item.get("price") is not None]
+    # De-duplicate the same store/product even if search pages expose tracking variants.
+    unique: dict[tuple[str, str], dict[str, Any]] = {}
+    for offer in offers:
+        key = (offer["store"], normalized_text(offer["product_name"]))
+        current = unique.get(key)
+        if current is None or offer["price"] < current["price"]:
+            unique[key] = offer
+    offers = sorted(unique.values(), key=lambda item: item["price"])
     for offer in offers:
         save_offer(offer)
-    return {"query": q, "search_terms": terms, "offers": offers,
-            "message": "Mağaza arama sayfalarından ürün bulundu ancak okunabilir JSON-LD fiyat verisi alınamadı." if not offers else None}
+
+    store_counts = {store["name"]: sum(1 for item in offers if item["store"] == store["name"])
+                    for store in STORES.values()}
+    return {
+        "query": query,
+        "search_terms": terms,
+        "stores_checked": list(store_counts.keys()),
+        "store_results": store_counts,
+        "candidate_pages": len(urls),
+        "offers": offers,
+        "message": "Eşleşen ürünlerde doğrulanabilir fiyat bulunamadı. Mağaza arama sayfaları veya JSON-LD verileri erişime kapalı olabilir." if not offers else None
+    }
 
 
 @app.post("/api/track")
