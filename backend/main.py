@@ -10,7 +10,7 @@ from datetime import datetime, timezone
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from typing import Any
-from urllib.parse import urljoin, urlparse, quote_plus
+from urllib.parse import urljoin, urlparse, quote, quote_plus
 from uuid import uuid4
 
 import httpx
@@ -31,7 +31,7 @@ STORES = {
     "incehesap.com": {"name": "İncehesap", "search": "https://www.incehesap.com/arama/?q={query}"},
     "gaming.gen.tr": {"name": "Gaming.gen.tr", "search": "https://www.gaming.gen.tr/?s={query}&post_type=product"},
     "itopya.com": {"name": "İtopya", "search": "https://www.itopya.com/arama/?q={query}"},
-    "vatanbilgisayar.com": {"name": "Vatan Bilgisayar", "search": "https://www.vatanbilgisayar.com/arama/?q={query}"},
+    "vatanbilgisayar.com": {"name": "Vatan Bilgisayar", "search": "https://www.vatanbilgisayar.com/arama/{path_query}/"},
     "sinerji.gen.tr": {"name": "Sinerji", "search": "https://www.sinerji.gen.tr/search?search={query}"},
 }
 USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36"
@@ -246,7 +246,7 @@ async def find_store_product_urls(query: str, domain: str) -> dict[str, Any]:
                                    "search_url": config["search"].format(query=quote_plus(query)),
                                    "attempted_urls": [], "attempted_statuses": []}
     try:
-        search_urls = [config["search"].format(query=quote_plus(query))]
+        search_url = (config["search"].format(path_query=quote(query, safe=""))\n                      if domain == "vatanbilgisayar.com"\n                      else config["search"].format(query=quote_plus(query)))\n        search_urls = [search_url]
         # Verified public category routes for this exact GPU model. These avoid
         # broken/overly broad store search endpoints without changing other queries.
         if normalized_text(query) in {"rtx 5070", "geforce rtx 5070"}:
