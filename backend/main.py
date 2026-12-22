@@ -243,7 +243,8 @@ async def find_store_product_urls(query: str, domain: str) -> dict[str, Any]:
     found: dict[str, str] = {}
     diagnostics: dict[str, Any] = {"store": config["name"], "status": "not_started",
                                    "http_status": None, "candidate_links": 0, "matched_links": 0,
-                                   "search_url": config["search"].format(query=quote_plus(query))}
+                                   "search_url": config["search"].format(query=quote_plus(query)),
+                                   "attempted_urls": [], "attempted_statuses": []}
     try:
         search_urls = [config["search"].format(query=quote_plus(query))]
         # Verified public category routes for this exact GPU model. These avoid
@@ -259,15 +260,19 @@ async def find_store_product_urls(query: str, domain: str) -> dict[str, Any]:
                 search_urls.insert(0, category_urls[domain])
         html, response_url = "", search_urls[0]
         for search_url in search_urls:
+            diagnostics["search_url"] = search_url
+            diagnostics["attempted_urls"].append(search_url)
             try:
                 page_html, status, final_url = await fetch_page_html(search_url)
                 diagnostics["http_status"] = status
+                diagnostics["attempted_statuses"].append({"url": search_url, "http_status": status})
                 if status is not None and status >= 400:
                     continue
                 if len(page_html) > 500:
                     html, response_url = page_html, final_url
                     break
             except Exception as exc:
+                diagnostics["attempted_statuses"].append({"url": search_url, "error": type(exc).__name__})
                 diagnostics["last_error"] = type(exc).__name__
         if not html:
             diagnostics["status"] = "search_page_unavailable"
