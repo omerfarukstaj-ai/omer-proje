@@ -1,5 +1,5 @@
 // Backend adresini dağıtım ortamında window.PRICE_API_BASE ile tanımlayabilirsin.
-const API_BASE = (window.PRICE_API_BASE || "http://localhost:8000").replace(/\/$/, "");
+const API_BASE = (window.PRICE_API_BASE || "https://omer-proje.onrender.com").replace(/\/$/, "");
 const form = document.querySelector("#search-form");
 const queryInput = document.querySelector("#query");
 const button = document.querySelector("#search-button");
