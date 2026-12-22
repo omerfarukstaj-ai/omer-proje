@@ -1,0 +1,30 @@
+:root{color-scheme:dark;--bg:#0b1020;--panel:#151d30;--line:#2a3853;--text:#edf3ff;--muted:#9cabc4;--accent:#73a7ff;--good:#8be0b2}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#172744 0,#0b1020 55%);color:var(--text);font:15px/1.55 Inter,Segoe UI,system-ui,sans-serif;padding:24px}
+.price-main{max-width:1000px;margin:0 auto}
+.price-header{padding:18px 0 26px}
+.back-link{color:var(--accent);text-decoration:none;font-weight:700}
+.eyebrow{margin:26px 0 4px;color:var(--accent);font-size:12px;font-weight:800;letter-spacing:.16em}
+h1{font-size:clamp(30px,6vw,48px);line-height:1.08;margin:8px 0 12px;letter-spacing:-.04em}
+.intro,.hint{color:var(--muted)}
+.search-panel,.offer,.empty{background:var(--panel);border:1px solid var(--line);border-radius:18px}
+.search-panel{padding:22px}
+label{display:block;font-weight:750;margin-bottom:8px}
+.search-row{display:flex;gap:10px}
+input{min-width:0;flex:1;padding:14px 16px;border-radius:11px;border:1px solid var(--line);background:#0b1324;color:var(--text);font:inherit}
+button{border:0;border-radius:11px;padding:0 22px;background:var(--accent);color:#081326;font:800 14px inherit;cursor:pointer}
+button:disabled{opacity:.55;cursor:wait}
+.hint{font-size:13px;margin:12px 0 0}
+.status{margin:22px 0 12px;color:var(--muted)}
+.results{display:grid;gap:12px}
+.result-group{margin:18px 0 8px}
+.result-group h2{font-size:19px;margin:0 0 10px}
+.offer{padding:16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 18px;align-items:center}
+.offer h3{font-size:15px;margin:0 0 4px}
+.store{font-size:12px;color:var(--muted)}
+.price{font-size:22px;font-weight:850;white-space:nowrap}
+.offer a{grid-column:1/-1;color:var(--accent);text-decoration:none;font-weight:700;font-size:13px}
+.offer a:hover,.back-link:hover{text-decoration:underline}
+.empty{padding:18px;color:var(--muted)}
+footer{margin:32px 0;color:var(--muted);font-size:12px}
+@media(max-width:600px){body{padding:16px}.search-row{flex-direction:column}button{padding:13px}.offer{grid-template-columns:1fr}.price{grid-row:2}.offer a{grid-column:auto}}
