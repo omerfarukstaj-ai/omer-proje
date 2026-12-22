@@ -3,7 +3,7 @@ chcp 65001 >nul
 setlocal
 cd /d "%~dp0backend"
 echo [1/5] Python sanal ortami hazirlaniyor...
-py -3.11 -m venv .venv
+py -3 -m venv .venv
 if errorlevel 1 goto error
 echo [2/5] Python paketleri yukleniyor...
 .venv\Scripts\python.exe -m pip install --upgrade pip
