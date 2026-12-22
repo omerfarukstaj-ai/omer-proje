@@ -246,11 +246,17 @@ async def find_store_product_urls(query: str, domain: str) -> dict[str, Any]:
                                    "search_url": config["search"].format(query=quote_plus(query))}
     try:
         search_urls = [config["search"].format(query=quote_plus(query))]
+        # Verified public category routes for this exact GPU model. These avoid
+        # broken/overly broad store search endpoints without changing other queries.
         if normalized_text(query) in {"rtx 5070", "geforce rtx 5070"}:
-            if domain == "incehesap.com":
-                search_urls.insert(0, "https://www.incehesap.com/ekran-karti-fiyatlari/ozellik-96566/")
-            elif domain == "itopya.com":
-                search_urls.insert(0, "https://www.itopya.com/ekran-karti_k11?grafikislemcisi=geforce-rtx-5070-q7612")
+            category_urls = {
+                "incehesap.com": "https://www.incehesap.com/rtx-5070/",
+                "gaming.gen.tr": "https://www.gaming.gen.tr/ozellik/gpu-model/geforce-rtx-5070/",
+                "itopya.com": "https://www.itopya.com/ekran-karti_k11?grafikislemcisi=geforce-rtx-5070-q7612",
+                "sinerji.gen.tr": "https://www.sinerji.gen.tr/ekran-karti-c-2023?fx=gpu-model%3A7519%2C7582",
+            }
+            if domain in category_urls:
+                search_urls.insert(0, category_urls[domain])
         html, response_url = "", search_urls[0]
         for search_url in search_urls:
             try:
