@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Türkiye'deki bilgisayar donanımı mağazalarında fiyat karşılaştırması.">
+  <title>Donanım Fiyat Karşılaştırma</title>
+  <link rel="stylesheet" href="prices.css">
+</head>
+<body>
+  <main class="price-main">
+    <header class="price-header">
+      <a class="back-link" href="index.html">← PC Uyumluluk Testine Dön</a>
+      <p class="eyebrow">OMER PROJE / DONANIM PAZARI</p>
+      <h1>Donanım Fiyat Karşılaştırma</h1>
+      <p class="intro">Bir donanım modeli ara; desteklenen mağazalardaki bulunan teklifleri fiyatına göre karşılaştır.</p>
+    </header>
+    <section class="search-panel" aria-label="Ürün arama">
+      <form id="search-form">
+        <label for="query">Ürün veya model</label>
+        <div class="search-row">
+          <input id="query" name="query" type="search" placeholder="Örn. RTX 5070, Ryzen 7 9800X3D" minlength="2" required>
+          <button id="search-button" type="submit">Fiyatları Ara</button>
+        </div>
+      </form>
+      <p class="hint">Fiyatlar mağaza ürün sayfalarından okunabilen yapılandırılmış verilere dayanır. Her ürün için mağaza bağlantısını kontrol et.</p>
+    </section>
+    <section class="status" id="status" aria-live="polite">Arama yapmak için ürün modelini yaz.</section>
+    <section id="results" class="results" aria-live="polite"></section>
+    <footer>Mağazalar: İncehesap · Gaming.gen.tr · İtopya · Vatan Bilgisayar · Sinerji</footer>
+  </main>
+  <script src="prices.js"></script>
+</body>
+</html>
