@@ -188,14 +188,14 @@ def is_relevant_product(name: str, query: str) -> bool:
         return False
 
     # Do not mix laptop/complete-PC listings into component searches.
-    gpu_query = bool(re.search(r"\\b(rtx|gtx|geforce|radeon|rx)\\b", wanted))
-    if gpu_query and re.search(r"\\b(laptop|notebook|dizustu|masaustu bilgisayar|hazir sistem|sistem tavsiyesi)\\b", product):
+    gpu_query = bool(re.search(r"\b(rtx|gtx|geforce|radeon|rx)\b", wanted))
+    if gpu_query and re.search(r"\b(laptop|notebook|dizustu|masaustu bilgisayar|hazir sistem|sistem tavsiyesi)\b", product):
         return False
 
     # RTX 5070 and RTX 5070 Ti are different products.
-    query_ti = bool(re.search(r"(?:\\bti\\b|\\d{3,4}ti\\b)", wanted))
-    product_ti = bool(re.search(r"(?:\\bti\\b|\\d{3,4}ti\\b)", product))
-    if re.search(r"\\b(rtx|gtx|rx)\\s*\\d{3,4}\\b", wanted) and query_ti != product_ti:
+    query_ti = bool(re.search(r"(?:\bti\b|\d{3,4}ti\b)", wanted))
+    product_ti = bool(re.search(r"(?:\bti\b|\d{3,4}ti\b)", product))
+    if re.search(r"\b(rtx|gtx|rx)\s*\d{3,4}\b", wanted) and query_ti != product_ti:
         return False
     return True
 
