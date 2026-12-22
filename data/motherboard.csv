@@ -427,7 +427,7 @@ motherboard,MSI Z170 Krait Gaming ATX LGA1151 Motherboard (Z170 Krait Gaming),LG
 motherboard,Asus H170M-E D3 Micro ATX LGA1151 Motherboard (H170M-E D3),LGA 1151,Intel,Asus,H170,DDR3,4,,2,28
 motherboard,MSI H170A Gaming Pro ATX LGA1151 Motherboard (H170A Gaming Pro),LGA 1151,Intel,MSI,H170,DDR4,4,,0,40
 motherboard,Gigabyte GA-H110M-S2H GSM Micro ATX LGA1151 Motherboard (GA-H110M-S2H GSM),LGA 1151,Intel,Gigabyte,H110,DDR4,2,,0,30
-motherboard,ASRock H110M-DVS/D3 Micro ATX LGA1151 Motherboard (H110M-DVS/D3),LGA 1151,Intel,ASRock,H110,,2,,,32
+motherboard,ASRock H110M-DVS/D3 Micro ATX LGA1151 Motherboard (H110M-DVS/D3),LGA 1151,Intel,ASRock,H110,DDR3,2,,,32
 motherboard,Asus B150-PLUS ATX LGA1151 Motherboard (B150-PLUS),LGA 1151,Intel,Asus,B150,DDR4,4,,2,38
 motherboard,Gigabyte GA-B150-HD3P ATX LGA1151 Motherboard (GA-B150-HD3P),LGA 1151,Intel,Gigabyte,B150,DDR4,4,,2,38
 motherboard,Gigabyte GA-B250-HD3P ATX LGA1151 Motherboard (GA-B250-HD3P),LGA 1151,Intel,Gigabyte,B250,DDR4,4,,2,40
@@ -489,8 +489,8 @@ motherboard,ASRock Z370 Killer SLI ATX LGA1151 Motherboard (Z370 Killer SLI),LGA
 motherboard,Gigabyte GA-H110M-Gaming 3 Micro ATX LGA1151 Motherboard (GA-H110M-Gaming 3),LGA 1151,Intel,Gigabyte,H110,,2,,,32
 motherboard,Gigabyte B360M GAMING HD Micro ATX LGA1151 Motherboard (B360M GAMING HD),LGA 1151,Intel,Gigabyte,B360,DDR4,2,,2,42
 motherboard,Gigabyte H310 D3 ATX LGA1151 Motherboard (H310 D3),LGA 1151,Intel,Gigabyte,H310,DDR4,2,,3,37
-motherboard,ASRock Z170 Gaming K4/D3 ATX LGA1151 Motherboard (Z170 Gaming K4/D3),LGA 1151,Intel,ASRock,Z170,,4,,,48
-motherboard,Gigabyte GA-H170M-D3H DDR3 Micro ATX LGA1151 Motherboard (GA-H170M-D3H DDR3),LGA 1151,Intel,Gigabyte,H170,DDR4,4,,2,42
+motherboard,ASRock Z170 Gaming K4/D3 ATX LGA1151 Motherboard (Z170 Gaming K4/D3),LGA 1151,Intel,ASRock,Z170,DDR3,4,,,48
+motherboard,Gigabyte GA-H170M-D3H DDR3 Micro ATX LGA1151 Motherboard (GA-H170M-D3H DDR3),LGA 1151,Intel,Gigabyte,H170,DDR3,4,,2,42
 motherboard,ASRock Fatal1ty Z170 Professional Gaming i7 ATX LGA1151 Motherboard (Z170 Professional Gaming i7),LGA 1151,Intel,ASRock,Z170,,4,,,48
 motherboard,Asus H110M-D D3 Micro ATX LGA1151 Motherboard (H110M-D D3),LGA 1151,Intel,Asus,H110,DDR3,2,,,25
 motherboard,MSI B150M ECO Micro ATX LGA1151 Motherboard (B150M ECO),LGA 1151,Intel,MSI,B150,,2,,,35
@@ -532,7 +532,7 @@ motherboard,Biostar Z270GT4 Micro ATX LGA1151 Motherboard (Z270GT4),LGA 1151,Int
 motherboard,ASRock Z390 PHANTOM GAMING 7 ATX LGA1151 Motherboard (Z390 PHANTOM GAMING 7),LGA 1151,Intel,ASRock,Z390,DDR4,4,,4,61
 motherboard,ASRock E3C246D4U Micro ATX LGA1151 Motherboard (E3C246D4U),LGA 1151,Intel,ASRock,,,4,,,36
 motherboard,Gigabyte GA-H110M-S2PT Micro ATX LGA1151 Motherboard (GA-H110M-S2PT),LGA 1151,Intel,Gigabyte,H110,,2,,,32
-motherboard,Gigabyte GA-B150M-DS3H DDR3 Micro ATX LGA1151 Motherboard (GA-B150M-DS3H DDR3),LGA 1151,Intel,Gigabyte,B150,DDR4,4,,2,38
+motherboard,Gigabyte GA-B150M-DS3H DDR3 Micro ATX LGA1151 Motherboard (GA-B150M-DS3H DDR3),LGA 1151,Intel,Gigabyte,B150,DDR3,4,,2,38
 motherboard,MSI Z270 CAMO SQUAD ATX LGA1151 Motherboard (Z270 CAMO SQUAD),LGA 1151,Intel,MSI,Z270,DDR4,4,,0,48
 motherboard,Gigabyte GA-B250M-Gaming 5 Micro ATX LGA1151 Motherboard (GA-B250M-Gaming 5),LGA 1151,Intel,Gigabyte,B250,,4,,,40
 motherboard,Gigabyte GA-Z270X-Gaming SOC ATX LGA1151 Motherboard (GA-Z270X-Gaming SOC),LGA 1151,Intel,Gigabyte,Z270,,4,,,50
@@ -577,7 +577,7 @@ motherboard,MSI B150M GRENADE Micro ATX LGA1151 Motherboard (B150M GRENADE),LGA 
 motherboard,Biostar H110MH PRO D4 Micro ATX LGA1151 Motherboard (H110MH PRO D4),LGA 1151,Intel,Biostar,H110,DDR4,2,,0,30
 motherboard,ASRock B150M-DVS R2.0 Micro ATX LGA1151 Motherboard (B150M-DVS R2.0),LGA 1151,Intel,ASRock,B150,,2,,,35
 motherboard,MSI B365M PRO-VD Micro ATX LGA1151 Motherboard (B365M-PRO-VD),LGA 1151,Intel,MSI,B365,,2,,,43
-motherboard,ASRock B150M Pro4/D3 Micro ATX LGA1151 Motherboard (B150M Pro4/D3),LGA 1151,Intel,ASRock,B150,,4,,,38
+motherboard,ASRock B150M Pro4/D3 Micro ATX LGA1151 Motherboard (B150M Pro4/D3),LGA 1151,Intel,ASRock,B150,DDR3,4,,,38
 motherboard,Gigabyte GA-B150M-HD3 DDR3 Micro ATX LGA1151 Motherboard (GA-B150M-HD3 DDR3),LGA 1151,Intel,Gigabyte,B150,DDR3,2,,,25
 motherboard,MSI B150M BAZOOKA D3 Micro ATX LGA1151 Motherboard (B150M BAZOOKA D3),LGA 1151,Intel,MSI,B150,DDR3,4,,,28
 motherboard,ASRock B150M Pro4V Micro ATX LGA1151 Motherboard (B150M Pro4V),LGA 1151,Intel,ASRock,B150,,4,,,38
@@ -586,7 +586,7 @@ motherboard,Gigabyte H110M-S2PT Micro ATX LGA1151 Motherboard (H110M-S2PT),LGA 1
 motherboard,Gigabyte H310M HD2 Micro ATX LGA1151 Motherboard (H310M HD2),LGA 1151,Intel,Gigabyte,H310,,2,,,36
 motherboard,Biostar B360GT3S Micro ATX LGA1151 Motherboard (B360GT3S),LGA 1151,Intel,Biostar,B360,,4,,,45
 motherboard,Biostar B250MHC Micro ATX LGA1151 Motherboard (B250MHC),LGA 1151,Intel,Biostar,B250,,2,,,37
-motherboard,ASRock B150M Pro4S/D3 Micro ATX LGA1151 Motherboard (B150M Pro4S/D3),LGA 1151,Intel,ASRock,B150,,4,,,38
+motherboard,ASRock B150M Pro4S/D3 Micro ATX LGA1151 Motherboard (B150M Pro4S/D3),LGA 1151,Intel,ASRock,B150,DDR3,4,,,38
 motherboard,Asus B150M-C D3 Micro ATX LGA1151 Motherboard (B150M-C D3),LGA 1151,Intel,Asus,B150,DDR3,4,,,28
 motherboard,Gigabyte GA-B150M-D3H-GSM Micro ATX LGA1151 Motherboard (GA-B150M-D3H-GSM),LGA 1151,Intel,Gigabyte,B150,DDR4,4,,2,38
 motherboard,Supermicro C7Z170-M Micro ATX LGA1151 Motherboard (C7Z170-M),LGA 1151,Intel,Supermicro,,,4,,,36
@@ -594,7 +594,7 @@ motherboard,Asus H170M-PLUS/CSM Micro ATX LGA1151 Motherboard (H170M-PLUS/CSM),L
 motherboard,Asus B150M-C/CSM Micro ATX LGA1151 Motherboard (B150M-C/CSM),LGA 1151,Intel,Asus,B150,,4,,,38
 motherboard,Gigabyte MW21-SE0 Micro ATX LGA1151 Motherboard (MW21-SE0),LGA 1151,Intel,Gigabyte,C232,DDR4,4,,0,34
 motherboard,MSI CSM-H170M-A Pro Micro ATX LGA1151 Motherboard (CSM-H170M-A Pro),LGA 1151,Intel,MSI,H170,,4,,,42
-motherboard,ASRock H110M-HDV/D3 Micro ATX LGA1151 Motherboard (H110M-HDV/D3),LGA 1151,Intel,ASRock,H110,,2,,,32
+motherboard,ASRock H110M-HDV/D3 Micro ATX LGA1151 Motherboard (H110M-HDV/D3),LGA 1151,Intel,ASRock,H110,DDR3,2,,,32
 motherboard,ASRock Q170M vPro Micro ATX LGA1151 Motherboard (Q170M vPro),LGA 1151,Intel,ASRock,Q170,,4,,,42
 motherboard,ASRock Z170M OC Formula Micro ATX LGA1151 Motherboard (Z170M OC Formula),LGA 1151,Intel,ASRock,Z170,,2,,,45
 motherboard,ASRock B150M Pro4/Hyper Micro ATX LGA1151 Motherboard (B150M Pro4/Hyper),LGA 1151,Intel,ASRock,B150,,4,,,38
@@ -1032,21 +1032,21 @@ motherboard,Asus PRIME H410I-PLUS/CSM Mini ITX LGA1200 Motherboard (PRIME H410I-
 motherboard,Biostar Z490GTN Mini ITX LGA1200 Motherboard (Z490GTN),LGA 1200,Intel,Biostar,Z490,DDR4,2,,,58
 motherboard,Asus PRIME B460I-PLUS Mini ITX LGA1200 Motherboard (PRIME B460I-PLUS),LGA 1200,Intel,Asus,B460,DDR4,2,,,47
 motherboard,Biostar Z590I Valkyrie Mini ITX LGA1200 Motherboard (Z590I Valkyrie),LGA 1200,Intel,Biostar,Z590,DDR4,2,,,62
-motherboard,Gigabyte H470I AORUS PRO AX Mini ITX LGA1200 Motherboard (H470I AORUS PRO AX),LGA 1200,Intel,Gigabyte,H470,DDR4,4,,2,52
+motherboard,Gigabyte H470I AORUS PRO AX Mini ITX LGA1200 Motherboard (H470I AORUS PRO AX),LGA 1200,Intel,Gigabyte,H470,DDR4,2,,2,52
 motherboard,ASRock H470M-ITX/ac Mini ITX LGA1200 Motherboard (H470M-ITX/ac),LGA 1200,Intel,ASRock,H470,DDR4,2,,,49
 motherboard,Biostar Racing Z490T-Silver Mini ITX LGA1200 Motherboard (RACING Z490T-SILVER),LGA 1200,Intel,Biostar,Z490,DDR4,2,,,58
 motherboard,Gigabyte Z790 AORUS ELITE AX ATX LGA1700 Motherboard (Z790 AORUS ELITE AX),LGA 1700,Intel,Gigabyte,Z790,DDR4,4,,3,85
-motherboard,MSI MAG B660 TOMAHAWK WIFI DDR4 ATX LGA1700 Motherboard (MAG B660 TOMAHAWK WIFI DDR4),LGA 1700,Intel,MSI,B660,DDR5,4,,7,65
+motherboard,MSI MAG B660 TOMAHAWK WIFI DDR4 ATX LGA1700 Motherboard (MAG B660 TOMAHAWK WIFI DDR4),LGA 1700,Intel,MSI,B660,DDR4,4,,7,65
 motherboard,MSI MAG Z790 TOMAHAWK WIFI ATX LGA1700 Motherboard (MAG Z790 TOMAHAWK WIFI),LGA 1700,Intel,MSI,Z790,DDR5,4,,4,90
 motherboard,Gigabyte B660M DS3H AX DDR4 Micro ATX LGA1700 Motherboard (B660M DS3H AX DDR4),LGA 1700,Intel,Gigabyte,B660,DDR4,4,,4,62
-motherboard,MSI PRO B760-P WIFI DDR4 ATX LGA1700 Motherboard (PRO B760-P WIFI DDR4),LGA 1700,Intel,MSI,B760,DDR5,4,,5,78
+motherboard,MSI PRO B760-P WIFI DDR4 ATX LGA1700 Motherboard (PRO B760-P WIFI DDR4),LGA 1700,Intel,MSI,B760,DDR4,4,,5,78
 motherboard,MSI PRO Z790-P WIFI ATX LGA1700 Motherboard (PRO Z790-P WIFI),LGA 1700,Intel,MSI,Z790,DDR4,4,,9,85
 motherboard,ASRock B660M Pro RS Micro ATX LGA1700 Motherboard (B660M Pro RS),LGA 1700,Intel,ASRock,B660,DDR4,4,,4,62
 motherboard,Asus ROG STRIX Z690-A GAMING WIFI D4 ATX LGA1700 Motherboard (ROG STRIX Z690-A GAMING WIFI D4),LGA 1700,Intel,Asus,Z690,DDR4,4,,8,74
 motherboard,Asus ROG STRIX Z790-E GAMING WIFI ATX LGA1700 Motherboard (ROG STRIX Z790-E GAMING WIFI),LGA 1700,Intel,Asus,Z790,DDR5,4,,5,90
 motherboard,MSI PRO H610M-G DDR4 Micro ATX LGA1700 Motherboard (PRO H610M-G DDR4),LGA 1700,Intel,MSI,H610,DDR4,2,,3,44
 motherboard,Asus ROG MAXIMUS Z790 HERO ATX LGA1700 Motherboard (ROG MAXIMUS Z790 HERO),LGA 1700,Intel,Asus,Z790,,4,,,89
-motherboard,MSI MAG Z690 TOMAHAWK WIFI DDR4 ATX LGA1700 Motherboard (MAG Z690 TOMAHAWK WIFI DDR4),LGA 1700,Intel,MSI,Z690,DDR5,4,,9,79
+motherboard,MSI MAG Z690 TOMAHAWK WIFI DDR4 ATX LGA1700 Motherboard (MAG Z690 TOMAHAWK WIFI DDR4),LGA 1700,Intel,MSI,Z690,DDR4,4,,9,79
 motherboard,MSI MAG B660M MORTAR WIFI DDR4 Micro ATX LGA1700 Motherboard (MAG B660M MORTAR WIFI DDR4),LGA 1700,Intel,MSI,B660,DDR4,4,,5,62
 motherboard,Asus PRIME Z690-P WIFI D4 ATX LGA1700 Motherboard (PRIME Z690-P WIFI D4),LGA 1700,Intel,Asus,Z690,DDR4,4,,6,74
 motherboard,MSI PRO Z690-A WIFI DDR4 ATX LGA1700 Motherboard (PRO Z690-A WIFI DDR4),LGA 1700,Intel,MSI,Z690,DDR4,4,,4,74
@@ -1055,7 +1055,7 @@ motherboard,Asus TUF GAMING Z790-PLUS WIFI ATX LGA1700 Motherboard (TUF GAMING Z
 motherboard,Gigabyte B760 GAMING X AX ATX LGA1700 Motherboard (B760 GAMING X AX),LGA 1700,Intel,Gigabyte,B760,DDR5,4,,6,78
 motherboard,MSI PRO B760M-P DDR4 Micro ATX LGA1700 Motherboard (PRO B760M-P DDR4),LGA 1700,Intel,MSI,B760,DDR4,4,,4,71
 motherboard,Asus PRIME Z790-A WIFI ATX LGA1700 Motherboard (PRIME Z790-A WIFI),LGA 1700,Intel,Asus,Z790,DDR5,4,,4,90
-motherboard,Gigabyte B760M AORUS ELITE AX Micro ATX LGA1700 Motherboard (B760M AORUS ELITE AX),LGA 1700,Intel,Gigabyte,B760,DDR5,1,,3,75
+motherboard,Gigabyte B760M AORUS ELITE AX Micro ATX LGA1700 Motherboard (B760M AORUS ELITE AX),LGA 1700,Intel,Gigabyte,B760,DDR5,4,,3,75
 motherboard,MSI MPG Z790 EDGE WIFI ATX LGA1700 Motherboard (MPG Z790 EDGE WIFI),LGA 1700,Intel,MSI,Z790,DDR4,4,,11,85
 motherboard,Asus PRIME Z790-P WIFI ATX LGA1700 Motherboard (PRIME Z790-P WIFI),LGA 1700,Intel,Asus,Z790,DDR4,4,,3,85
 motherboard,Gigabyte Z690 AORUS ELITE AX ATX LGA1700 Motherboard (Z690 AORUS ELITE AX),LGA 1700,Intel,Gigabyte,Z690,DDR5,4,,4,79
@@ -1082,14 +1082,14 @@ motherboard,Asus TUF GAMING Z690-PLUS WIFI ATX LGA1700 Motherboard (TUF GAMING Z
 motherboard,MSI PRO Z690-A WIFI ATX LGA1700 Motherboard (PRO Z690-A WIFI),LGA 1700,Intel,MSI,Z690,DDR4,4,,4,74
 motherboard,Gigabyte B660M AORUS Pro AX DDR4 Micro ATX LGA1700 Motherboard (B660M AORUS PRO AX DDR4),LGA 1700,Intel,Gigabyte,B660,DDR4,4,,4,62
 motherboard,Asus TUF GAMING Z690-PLUS WIFI D4 ATX LGA1700 Motherboard (TUF GAMING Z690-PLUS WIFI D4),LGA 1700,Intel,Asus,Z690,DDR4,4,,8,74
-motherboard,MSI MAG Z790 TOMAHAWK WIFI DDR4 ATX LGA1700 Motherboard (MAG Z790 TOMAHAWK WIFI DDR4),LGA 1700,Intel,MSI,Z790,DDR5,4,,4,90
+motherboard,MSI MAG Z790 TOMAHAWK WIFI DDR4 ATX LGA1700 Motherboard (MAG Z790 TOMAHAWK WIFI DDR4),LGA 1700,Intel,MSI,Z790,DDR4,4,,4,90
 motherboard,MSI MAG B760 TOMAHAWK WIFI DDR4 ATX LGA1700 Motherboard (MAG B760 TOMAHAWK WIFI DDR4),LGA 1700,Intel,MSI,B760,DDR4,4,,7,71
 motherboard,NZXT N7 Z790 ATX LGA1700 Motherboard (N7-Z79XT-B1),LGA 1700,Intel,NZXT,Z790,DDR5,4,,7,90
 motherboard,ASRock B760M Steel Legend WiFi Micro ATX LGA1700 Motherboard (B760M Steel Legend WiFi),LGA 1700,Intel,ASRock,B760,DDR5,4,,4,78
 motherboard,MSI MPG Z690 EDGE WIFI DDR4 ATX LGA1700 Motherboard (MPG Z690 EDGE WIFI DDR4),LGA 1700,Intel,MSI,Z690,DDR4,4,,9,74
 motherboard,Asus ProArt Z790-CREATOR WIFI ATX LGA1700 Motherboard (ProArt Z790-CREATOR WIFI),LGA 1700,Intel,Asus,Z790,DDR5,4,,9,90
 motherboard,Asus PRIME B760-PLUS D4 ATX LGA1700 Motherboard (PRIME B760-PLUS D4),LGA 1700,Intel,Asus,B760,DDR4,4,,7,71
-motherboard,Gigabyte Z690 UD AX DDR4 ATX LGA1700 Motherboard (Z690 UD AX DDR4),LGA 1700,Intel,Gigabyte,Z690,DDR5,4,,3,79
+motherboard,Gigabyte Z690 UD AX DDR4 ATX LGA1700 Motherboard (Z690 UD AX DDR4),LGA 1700,Intel,Gigabyte,Z690,DDR4,4,,3,79
 motherboard,MSI PRO H610M-B DDR4 Micro ATX LGA1700 Motherboard (PRO H610M-B DDR4),LGA 1700,Intel,MSI,H610,DDR4,2,,3,44
 motherboard,Gigabyte H610M S2H Micro ATX LGA1700 Motherboard (H610M S2H),LGA 1700,Intel,Gigabyte,H610,DDR5,2,,2,46
 motherboard,Gigabyte Z790 AERO G ATX LGA1700 Motherboard (Z790 AERO G),LGA 1700,Intel,Gigabyte,Z790,DDR5,4,,5,90
@@ -1102,7 +1102,7 @@ motherboard,Gigabyte B760M GAMING X AX DDR4 Micro ATX LGA1700 Motherboard (B760M
 motherboard,Gigabyte Z790 UD AC ATX LGA1700 Motherboard (Z790 UD AC),LGA 1700,Intel,Gigabyte,Z790,DDR5,4,,4,90
 motherboard,Asus PRIME Z690-A ATX LGA1700 Motherboard (PRIME Z690-A),LGA 1700,Intel,Asus,Z690,DDR5,4,,8,79
 motherboard,Asus ROG STRIX B660-A GAMING WIFI D4 ATX LGA1700 Motherboard (ROG STRIX B660-A GAMING WIFI D4),LGA 1700,Intel,Asus,B660,DDR4,4,,6,62
-motherboard,Gigabyte B760M DS3H DDR4 Micro ATX LGA1700 Motherboard (B760M DS3H DDR4),LGA 1700,Intel,Gigabyte,B760,DDR5,4,,2,77
+motherboard,Gigabyte B760M DS3H DDR4 Micro ATX LGA1700 Motherboard (B760M DS3H DDR4),LGA 1700,Intel,Gigabyte,B760,DDR4,4,,2,77
 motherboard,Asus ROG STRIX Z790-F GAMING WIFI ATX LGA1700 Motherboard (ROG STRIX Z790-F GAMING WIFI),LGA 1700,Intel,Asus,Z790,DDR5,4,,8,90
 motherboard,MSI MPG Z690 CARBON WIFI ATX LGA1700 Motherboard (MPG Z690 CARBON WIFI),LGA 1700,Intel,MSI,Z690,DDR5,4,,10,79
 motherboard,MSI PRO B760M-A WIFI DDR4 Micro ATX LGA1700 Motherboard (PRO B760M-A WIFI DDR4),LGA 1700,Intel,MSI,B760,DDR4,4,,2,70
@@ -1118,9 +1118,9 @@ motherboard,Asus ROG STRIX Z690-F GAMING WIFI ATX LGA1700 Motherboard (ROG STRIX
 motherboard,MSI PRO Z690-P DDR4 ATX LGA1700 Motherboard (PRO Z690-P DDR4),LGA 1700,Intel,MSI,Z690,DDR4,4,,5,74
 motherboard,Asus TUF GAMING B760-PLUS WIFI D4 ATX LGA1700 Motherboard (TUF GAMING B760-PLUS WIFI D4),LGA 1700,Intel,Asus,B760,DDR4,4,,3,71
 motherboard,Asus TUF GAMING B660-PLUS WIFI D4 ATX LGA1700 Motherboard (TUF GAMING B660-PLUS WIFI D4),LGA 1700,Intel,Asus,B660,DDR4,4,,6,62
-motherboard,Gigabyte B760 DS3H AC DDR4 ATX LGA1700 Motherboard (B760 DS3H AC DDR4),LGA 1700,Intel,Gigabyte,B760,DDR5,4,,3,78
-motherboard,MSI PRO B660M-G DDR4 Micro ATX LGA1700 Motherboard (PRO B660M-G DDR4),LGA 1700,Intel,MSI,B660,DDR5,2,,4,62
-motherboard,Gigabyte H610M S2H DDR4 Micro ATX LGA1700 Motherboard (H610M S2H DDR4),LGA 1700,Intel,Gigabyte,H610,DDR5,2,,2,46
+motherboard,Gigabyte B760 DS3H AC DDR4 ATX LGA1700 Motherboard (B760 DS3H AC DDR4),LGA 1700,Intel,Gigabyte,B760,DDR4,4,,3,78
+motherboard,MSI PRO B660M-G DDR4 Micro ATX LGA1700 Motherboard (PRO B660M-G DDR4),LGA 1700,Intel,MSI,B660,DDR4,2,,4,62
+motherboard,Gigabyte H610M S2H DDR4 Micro ATX LGA1700 Motherboard (H610M S2H DDR4),LGA 1700,Intel,Gigabyte,H610,DDR4,2,,2,46
 motherboard,NZXT N7-Z69XT-W1 ATX LGA1700 Motherboard (N7-Z69XT-W1),LGA 1700,Intel,NZXT,Z690,DDR4,4,,6,74
 motherboard,MSI PRO Z790-P WIFI DDR4 ATX LGA1700 Motherboard (PRO Z790-P WIFI DDR4),LGA 1700,Intel,MSI,Z790,DDR4,4,,9,85
 motherboard,Asus PRIME B660M-A D4 Micro ATX LGA1700 Motherboard (PRIME B660M-A D4),LGA 1700,Intel,Asus,B660,DDR4,4,,4,62
@@ -1134,14 +1134,14 @@ motherboard,Asus PRIME Z790M-PLUS D4 Micro ATX LGA1700 Motherboard (PRIME Z790M-
 motherboard,ASRock B760M PG SONIC WiFi Micro ATX LGA1700 Motherboard (B760M PG SONIC WiFi),LGA 1700,Intel,ASRock,B760,DDR5,4,,4,78
 motherboard,ASRock Z690 Steel Legend ATX LGA1700 Motherboard (Z690 Steel Legend),LGA 1700,Intel,ASRock,Z690,DDR5,4,,7,79
 motherboard,Asus ROG STRIX B760-A GAMING WIFI ATX LGA1700 Motherboard (ROG STRIX B760-A GAMING WIFI),LGA 1700,Intel,Asus,B760,DDR5,4,,3,78
-motherboard,Gigabyte Z690 GAMING X DDR4 ATX LGA1700 Motherboard (Z690 GAMING X DDR4),LGA 1700,Intel,Gigabyte,Z690,DDR5,4,,4,79
+motherboard,Gigabyte Z690 GAMING X DDR4 ATX LGA1700 Motherboard (Z690 GAMING X DDR4),LGA 1700,Intel,Gigabyte,Z690,DDR4,4,,4,79
 motherboard,MSI MAG B660M MORTAR MAX WIFI DDR4 Micro ATX LGA1700 Motherboard (MAG B660M MORTAR MAX WIFI DDR4),LGA 1700,Intel,MSI,B660,DDR4,4,,5,62
 motherboard,ASRock Z690 PG Riptide ATX LGA1700 Motherboard (Z690 PG Riptide),LGA 1700,Intel,ASRock,Z690,DDR4,4,,7,74
 motherboard,ASRock H610M-HVS Micro ATX LGA1700 Motherboard (H610M-HVS),LGA 1700,Intel,ASRock,H610,DDR4,2,,0,41
 motherboard,ASRock Z790 Pro RS ATX LGA1700 Motherboard (Z790 PRO RS),LGA 1700,Intel,ASRock,Z790,DDR5,4,,9,90
-motherboard,Gigabyte B760 GAMING X DDR4 ATX LGA1700 Motherboard (B760 GAMING X DDR4),LGA 1700,Intel,Gigabyte,B760,DDR5,4,,6,78
+motherboard,Gigabyte B760 GAMING X DDR4 ATX LGA1700 Motherboard (B760 GAMING X DDR4),LGA 1700,Intel,Gigabyte,B760,DDR4,4,,6,78
 motherboard,ASRock B760M Pro RS/D4 Micro ATX LGA1700 Motherboard (B760M Pro RS/D4),LGA 1700,Intel,ASRock,B760,DDR4,4,,3,71
-motherboard,Gigabyte Z690 AORUS ELITE AX DDR4 ATX LGA1700 Motherboard (Z690 AORUS ELITE AX DDR4),LGA 1700,Intel,Gigabyte,Z690,DDR5,4,,4,79
+motherboard,Gigabyte Z690 AORUS ELITE AX DDR4 ATX LGA1700 Motherboard (Z690 AORUS ELITE AX DDR4),LGA 1700,Intel,Gigabyte,Z690,DDR4,4,,4,79
 motherboard,Asus ROG STRIX Z690-G GAMING WIFI Micro ATX LGA1700 Motherboard (ROG STRIX Z690-G GAMING WIFI),LGA 1700,Intel,Asus,Z690,DDR5,4,,6,79
 motherboard,Asus PRIME Z790M-PLUS Micro ATX LGA1700 Motherboard (PRIME Z790M-PLUS),LGA 1700,Intel,Asus,Z790,DDR5,4,,4,90
 motherboard,MSI PRO B660-A DDR4 ATX LGA1700 Motherboard (PRO B660-A DDR4),LGA 1700,Intel,MSI,B660,DDR4,4,,5,62
@@ -1163,15 +1163,15 @@ motherboard,Asus PRIME H610M-E D4 Micro ATX LGA1700 Motherboard (PRIME H610M-E D
 motherboard,ASRock Z690 Pro RS ATX LGA1700 Motherboard (Z690 Pro RS),LGA 1700,Intel,ASRock,Z690,DDR4,4,,7,74
 motherboard,Asus PRIME H770-PLUS D4 ATX LGA1700 Motherboard (PRIME H770-PLUS D4),LGA 1700,Intel,Asus,H770,DDR4,4,,7,78
 motherboard,MSI PRO B760M-A WIFI Micro ATX LGA1700 Motherboard (PRO B760M-A WIFI),LGA 1700,Intel,MSI,B760,DDR4,4,,2,70
-motherboard,Gigabyte Z790 D DDR4 ATX LGA1700 Motherboard (Z790 D DDR4),LGA 1700,Intel,Gigabyte,Z790,DDR5,4,,4,90
+motherboard,Gigabyte Z790 D DDR4 ATX LGA1700 Motherboard (Z790 D DDR4),LGA 1700,Intel,Gigabyte,Z790,DDR4,4,,4,90
 motherboard,Gigabyte Z690 AERO G ATX LGA1700 Motherboard (Z690 AERO G),LGA 1700,Intel,Gigabyte,Z690,DDR4,4,,4,74
 motherboard,ASRock B760M-HDV/M.2 D4 Micro ATX LGA1700 Motherboard (B760M-HDV/M.2 D4),LGA 1700,Intel,ASRock,B760,DDR4,2,,5,68
 motherboard,MSI PRO B660M-A DDR4 Micro ATX LGA1700 Motherboard (PRO B660M-A DDR4),LGA 1700,Intel,MSI,B660,DDR4,4,,4,62
-motherboard,MSI PRO-H610M-E-DDR4 Micro ATX LGA1700 Motherboard (PRO-H610M-E-DDR4),LGA 1700,Intel,MSI,H610,DDR5,2,,2,46
+motherboard,MSI PRO-H610M-E-DDR4 Micro ATX LGA1700 Motherboard (PRO-H610M-E-DDR4),LGA 1700,Intel,MSI,H610,DDR4,2,,2,46
 motherboard,Gigabyte B760M C Micro ATX LGA1700 Motherboard (B760M C),LGA 1700,Intel,Gigabyte,B760,DDR5,4,,5,78
 motherboard,Asus PRIME Z690-P D4 ATX LGA1700 Motherboard (PRIME Z690-P D4),LGA 1700,Intel,Asus,Z690,DDR4,4,,7,74
 motherboard,Gigabyte B660 DS3H AX DDR4 ATX LGA1700 Motherboard (B660 DS3H AX DDR4),LGA 1700,Intel,Gigabyte,B660,DDR4,4,,4,62
-motherboard,Gigabyte Z690 UD DDR4 ATX LGA1700 Motherboard (Z690 UD DDR4),LGA 1700,Intel,Gigabyte,Z690,DDR5,4,,3,79
+motherboard,Gigabyte Z690 UD DDR4 ATX LGA1700 Motherboard (Z690 UD DDR4),LGA 1700,Intel,Gigabyte,Z690,DDR4,4,,3,79
 motherboard,NZXT N5 Z690 ATX LGA1700 Motherboard (N5-Z69XT-B1),LGA 1700,Intel,NZXT,Z690,DDR4,4,,4,74
 motherboard,ASRock Z690M Phantom Gaming 4 Micro ATX LGA1700 Motherboard (Z690M Phantom Gaming 4),LGA 1700,Intel,ASRock,Z690,DDR4,4,,4,74
 motherboard,MSI PRO B660M-P DDR4 Micro ATX LGA1700 Motherboard (PRO B660M-P DDR4),LGA 1700,Intel,MSI,B660,DDR4,4,,2,61
@@ -1179,7 +1179,7 @@ motherboard,Asus TUF GAMING H670-PRO WIFI D4 ATX LGA1700 Motherboard (TUF GAMING
 motherboard,Asus TUF GAMING B760-PLUS WIFI ATX LGA1700 Motherboard (TUF GAMING B760-PLUS WIFI),LGA 1700,Intel,Asus,B760,DDR5,4,,3,78
 motherboard,Gigabyte Z690 AERO G DDR4 ATX LGA1700 Motherboard (Z690 AERO G DDR4),LGA 1700,Intel,Gigabyte,Z690,DDR4,4,,4,74
 motherboard,Gigabyte B760M GAMING X DDR4 Micro ATX LGA1700 Motherboard (B760M GAMING X DDR4),LGA 1700,Intel,Gigabyte,B760,DDR4,4,,3,71
-motherboard,MSI PRO Z790-A WIFI DDR4 ATX LGA1700 Motherboard (PRO Z790-A WIFI DDR4),LGA 1700,Intel,MSI,Z790,DDR5,4,,4,90
+motherboard,MSI PRO Z790-A WIFI DDR4 ATX LGA1700 Motherboard (PRO Z790-A WIFI DDR4),LGA 1700,Intel,MSI,Z790,DDR4,4,,4,90
 motherboard,Gigabyte Z690 AORUS ULTRA ATX LGA1700 Motherboard (Z690 AORUS ULTRA),LGA 1700,Intel,Gigabyte,Z690,DDR5,4,,4,79
 motherboard,ASRock B660M Phantom Gaming 4 Micro ATX LGA1700 Motherboard (B660M Phantom Gaming 4),LGA 1700,Intel,ASRock,B660,,4,,,64
 motherboard,Asus PRIME B760-PLUS ATX LGA1700 Motherboard (PRIME B760-PLUS),LGA 1700,Intel,Asus,B760,DDR5,4,,3,78
@@ -1190,7 +1190,7 @@ motherboard,Asus ROG STRIX Z690-A GAMING WIFI ATX LGA1700 Motherboard (ROG STRIX
 motherboard,MSI PRO Z690-A ATX LGA1700 Motherboard (PRO Z690-A),LGA 1700,Intel,MSI,Z690,DDR4,4,,8,74
 motherboard,Asus ROG STRIX B660-F GAMING WIFI ATX LGA1700 Motherboard (ROG STRIX B660-F GAMING WIFI),LGA 1700,Intel,Asus,B660,DDR5,4,,6,65
 motherboard,MSI PRO B760M-P Micro ATX LGA1700 Motherboard (PRO B760M-P),LGA 1700,Intel,MSI,B760,DDR4,4,,4,71
-motherboard,Gigabyte B760 DS3H AX DDR4 ATX LGA1700 Motherboard (B760 DS3H AX DDR4),LGA 1700,Intel,Gigabyte,B760,DDR5,4,,2,77
+motherboard,Gigabyte B760 DS3H AX DDR4 ATX LGA1700 Motherboard (B760 DS3H AX DDR4),LGA 1700,Intel,Gigabyte,B760,DDR4,4,,2,77
 motherboard,ASRock H610M-HDV Micro ATX LGA1700 Motherboard (H610M-HDV),LGA 1700,Intel,ASRock,H610,DDR4,2,,0,41
 motherboard,ASRock Z790 PG SONIC ATX LGA1700 Motherboard (Z790 PG SONIC),LGA 1700,Intel,ASRock,Z790,DDR5,4,,9,90
 motherboard,Gigabyte B760M DS3H Micro ATX LGA1700 Motherboard (B760M DS3H),LGA 1700,Intel,Gigabyte,B760,DDR5,4,,2,77
@@ -1204,7 +1204,7 @@ motherboard,ASRock Z690 Extreme WiFi 6E ATX LGA1700 Motherboard (Z690 EXTREME Wi
 motherboard,Gigabyte Z790 AORUS ELITE AX-W ATX LGA1700 Motherboard (Z790 AORUS ELITE AX-W),LGA 1700,Intel,Gigabyte,Z790,DDR5,4,,5,90
 motherboard,MSI MEG Z690 UNIFY ATX LGA1700 Motherboard (MEG Z690 UNIFY),LGA 1700,Intel,MSI,Z690,DDR5,4,,11,79
 motherboard,ASRock Z690 Phantom Gaming 4 ATX LGA1700 Motherboard (Z690 Phantom Gaming 4),LGA 1700,Intel,ASRock,Z690,DDR5,4,,7,79
-motherboard,Gigabyte H610M H DDR4 Micro ATX LGA1700 Motherboard (H610M H DDR4),LGA 1700,Intel,Gigabyte,H610,DDR5,2,,2,46
+motherboard,Gigabyte H610M H DDR4 Micro ATX LGA1700 Motherboard (H610M H DDR4),LGA 1700,Intel,Gigabyte,H610,DDR4,2,,2,46
 motherboard,Gigabyte B660 GAMING X AX DDR4 ATX LGA1700 Motherboard (B660 GAMING X AX DDR4),LGA 1700,Intel,Gigabyte,B660,DDR4,4,,,61
 motherboard,ASRock H670 PG Riptide ATX LGA1700 Motherboard (H670 PG Riptide),LGA 1700,Intel,ASRock,H670,DDR4,4,,7,66
 motherboard,Asus PROART B760-CREATOR D4 ATX LGA1700 Motherboard (PROART B760-CREATOR D4),LGA 1700,Intel,Asus,B760,DDR4,4,,3,71
@@ -1214,9 +1214,9 @@ motherboard,Asus ProArt B660-CREATOR D4 ATX LGA1700 Motherboard (ProArt B660-CRE
 motherboard,Asus ROG STRIX B760-G GAMING WIFI D4 Micro ATX LGA1700 Motherboard (ROG STRIX B760-G GAMING WIFI D4),LGA 1700,Intel,Asus,B760,DDR4,4,,2,70
 motherboard,MSI MAG B760M MORTAR MAX WIFI DDR4 Micro ATX LGA1700 Motherboard (MAG B760M MORTAR MAX WIFI DDR4),LGA 1700,Intel,MSI,B760,DDR4,4,,5,71
 motherboard,Asus PRIME Z690M-PLUS D4 Micro ATX LGA1700 Motherboard (PRIME Z690M-PLUS D4),LGA 1700,Intel,Asus,Z690,DDR4,4,,7,74
-motherboard,Gigabyte B760 GAMING X AX DDR4 ATX LGA1700 Motherboard (B760 GAMING X AX DDR4),LGA 1700,Intel,Gigabyte,B760,DDR5,4,,6,78
+motherboard,Gigabyte B760 GAMING X AX DDR4 ATX LGA1700 Motherboard (B760 GAMING X AX DDR4),LGA 1700,Intel,Gigabyte,B760,DDR4,4,,6,78
 motherboard,ASRock Z790 LiveMixer ATX LGA1700 Motherboard (Z790 LiveMixer),LGA 1700,Intel,ASRock,Z790,DDR5,4,,11,90
-motherboard,MSI PRO-B660M-B-DDR4 Micro ATX LGA1700 Motherboard (PRO-B660M-B-DDR4),LGA 1700,Intel,MSI,B660,DDR5,2,,2,61
+motherboard,MSI PRO-B660M-B-DDR4 Micro ATX LGA1700 Motherboard (PRO-B660M-B-DDR4),LGA 1700,Intel,MSI,B660,DDR4,2,,2,61
 motherboard,MSI PRO-B660M-P-WIFI-DDR4 Micro ATX LGA1700 Motherboard (PRO-B660M-P-WIFI-DDR4),LGA 1700,Intel,MSI,B660,DDR4,4,,2,61
 motherboard,Asus TUF GAMING Z790-PLUS D4 ATX LGA1700 Motherboard (TUF GAMING Z790-PLUS D4),LGA 1700,Intel,Asus,Z790,DDR4,4,,4,85
 motherboard,Gigabyte B760 DS3H ATX LGA1700 Motherboard (B760 DS3H),LGA 1700,Intel,Gigabyte,B760,DDR5,4,,2,77
@@ -1226,7 +1226,7 @@ motherboard,Gigabyte Z690 AORUS ELITE DDR4 ATX LGA1700 Motherboard (Z690 AORUS E
 motherboard,MSI PRO B660M-E DDR4 Micro ATX LGA1700 Motherboard (PRO B660M-E DDR4),LGA 1700,Intel,MSI,B660,DDR4,2,,2,58
 motherboard,Asus PRIME B760M-A Micro ATX LGA1700 Motherboard (PRIME B760M-A),LGA 1700,Intel,Asus,B760,DDR5,4,,2,77
 motherboard,ASRock Z790 PG Lightning/D4 ATX LGA1700 Motherboard (Z790 PG Lightning/D4),LGA 1700,Intel,ASRock,Z790,DDR4,4,,9,85
-motherboard,MSI PRO B760M-E DDR4 Micro ATX LGA1700 Motherboard (PRO B760M-E DDR4),LGA 1700,Intel,MSI,B760,DDR5,2,,2,74
+motherboard,MSI PRO B760M-E DDR4 Micro ATX LGA1700 Motherboard (PRO B760M-E DDR4),LGA 1700,Intel,MSI,B760,DDR4,2,,2,74
 motherboard,ASRock H610M-HDV/M.2 Micro ATX LGA1700 Motherboard (H610M-HDV/M.2),LGA 1700,Intel,ASRock,H610,DDR4,2,,3,44
 motherboard,Gigabyte Z690 AORUS PRO ATX LGA1700 Motherboard (Z690 AORUS PRO),LGA 1700,Intel,Gigabyte,Z690,DDR5,4,,4,79
 motherboard,Asus ROG STRIX B660-G GAMING WIFI Micro ATX LGA1700 Motherboard (ROG STRIX B660-G GAMING WIFI),LGA 1700,Intel,Asus,B660,DDR5,4,,4,65
@@ -1234,7 +1234,7 @@ motherboard,ASRock Z690 Phantom Gaming 4/D5 ATX LGA1700 Motherboard (Z690 Phanto
 motherboard,ASRock B660 Pro RS ATX LGA1700 Motherboard (B660 Pro RS),LGA 1700,Intel,ASRock,B660,DDR4,4,,7,62
 motherboard,ASRock Z690 Extreme ATX LGA1700 Motherboard (Z690 EXTREME),LGA 1700,Intel,ASRock,Z690,DDR4,4,,7,74
 motherboard,Asus PRIME Z690-P ATX LGA1700 Motherboard (PRIME Z690-P),LGA 1700,Intel,Asus,Z690,DDR5,4,,7,79
-motherboard,MSI MAG B660M MORTAR DDR4 Micro ATX LGA1700 Motherboard (MAG B660M MORTAR DDR4),LGA 1700,Intel,MSI,B660,DDR5,4,,4,65
+motherboard,MSI MAG B660M MORTAR DDR4 Micro ATX LGA1700 Motherboard (MAG B660M MORTAR DDR4),LGA 1700,Intel,MSI,B660,DDR4,4,,4,65
 motherboard,Gigabyte Z790 GAMING X ATX LGA1700 Motherboard (Z790 GAMING X),LGA 1700,Intel,Gigabyte,Z790,DDR5,4,,5,90
 motherboard,Asus ROG STRIX B760-G GAMING WIFI Micro ATX LGA1700 Motherboard (ROG STRIX B760-G GAMING WIFI),LGA 1700,Intel,Asus,B760,DDR5,4,,2,77
 motherboard,Asus PRIME B760M-A AX Micro ATX LGA1700 Motherboard (PRIME B760M-A AX),LGA 1700,Intel,Asus,B760,DDR5,4,,2,77
@@ -1251,9 +1251,9 @@ motherboard,Gigabyte B760 DS3H AX ATX LGA1700 Motherboard (B760 DS3H AX),LGA 170
 motherboard,Asus TUF GAMING B660M-E D4 Micro ATX LGA1700 Motherboard (TUF GAMING B660M-E D4),LGA 1700,Intel,Asus,B660,DDR4,4,,5,62
 motherboard,Asus TUF GAMING B660M-PLUS D4 Micro ATX LGA1700 Motherboard (TUF GAMING B660M-PLUS D4),LGA 1700,Intel,Asus,B660,DDR4,4,,4,62
 motherboard,Asus PRIME H610M-A D4-CSM Micro ATX LGA1700 Motherboard (PRIME H610M-A D4-CSM),LGA 1700,Intel,Asus,H610,DDR4,2,,5,44
-motherboard,Asus PRIME B760M-K D4 Micro ATX LGA1700 Motherboard (PRIME B760M-K D4),LGA 1700,Intel,Asus,B76,DDR4,2,,4,60
+motherboard,Asus PRIME B760M-K D4 Micro ATX LGA1700 Motherboard (PRIME B760M-K D4),LGA 1700,Intel,Asus,B760,DDR4,2,,4,60
 motherboard,Asus ProArt Z690-CREATOR WIFI ATX LGA1700 Motherboard (ProArt Z690-CREATOR WIFI),LGA 1700,Intel,Asus,Z690,DDR5,4,,9,79
-motherboard,Gigabyte Z790 AORUS ELITE DDR4 ATX LGA1700 Motherboard (Z790 AORUS ELITE DDR4),LGA 1700,Intel,Gigabyte,Z790,DDR5,4,,8,90
+motherboard,Gigabyte Z790 AORUS ELITE DDR4 ATX LGA1700 Motherboard (Z790 AORUS ELITE DDR4),LGA 1700,Intel,Gigabyte,Z790,DDR4,4,,8,90
 motherboard,Gigabyte H610M K DDR4 Micro ATX LGA1700 Motherboard (H610M K DDR4),LGA 1700,Intel,Gigabyte,H610,DDR4,2,,2,43
 motherboard,MSI MAG B660M MORTAR WIFI Micro ATX LGA1700 Motherboard (MAG B660M MORTAR WIFI),LGA 1700,Intel,MSI,B660,DDR4,4,,5,62
 motherboard,Gigabyte Z790M AORUS ELITE AX Micro ATX LGA1700 Motherboard (Z790M AORUS ELITE AX),LGA 1700,Intel,Gigabyte,Z790,DDR5,4,,4,90
@@ -1265,7 +1265,7 @@ motherboard,ASRock B660M Pro RS/ax Micro ATX LGA1700 Motherboard (B660M Pro RS/a
 motherboard,Asus ROG STRIX B660-A GAMING WIFI ATX LGA1700 Motherboard (ROG STRIX B660-A GAMING WIFI),LGA 1700,Intel,Asus,B660,DDR5,4,,4,65
 motherboard,Gigabyte H610M H Micro ATX LGA1700 Motherboard (H610M H),LGA 1700,Intel,Gigabyte,H610,DDR5,2,,2,46
 motherboard,Gigabyte B660 GAMING X DDR4 ATX LGA1700 Motherboard (B660 GAMING X DDR4),LGA 1700,Intel,Gigabyte,B660,DDR4,4,,6,62
-motherboard,Asus PRIME B760M-A AX D4 Micro ATX LGA1700 Motherboard (PRIME B760M-A AX D4),LGA 1700,Intel,Asus,B760,DDR5,4,,2,77
+motherboard,Asus PRIME B760M-A AX D4 Micro ATX LGA1700 Motherboard (PRIME B760M-A AX D4),LGA 1700,Intel,Asus,B760,DDR4,4,,2,77
 motherboard,Gigabyte B660M GAMING AC DDR4 Micro ATX LGA1700 Motherboard (B660M GAMING AC DDR4),LGA 1700,Intel,Gigabyte,B660,DDR4,2,,4,59
 motherboard,Gigabyte Z690M AORUS ELITE AX DDR4 Micro ATX LGA1700 Motherboard (Z690M AORUS ELITE AX DDR4),LGA 1700,Intel,Gigabyte,Z690,DDR4,4,,3,74
 motherboard,Gigabyte B760M GAMING X AX Micro ATX LGA1700 Motherboard (B760M GAMING X AX),LGA 1700,Intel,Gigabyte,B760,DDR4,4,,3,71
@@ -1276,7 +1276,7 @@ motherboard,MSI MEG Z690 UNIFY-X ATX LGA1700 Motherboard (MEG Z690 UNIFY-X),LGA 
 motherboard,Gigabyte Z690 GAMING X ATX LGA1700 Motherboard (Z690 GAMING X),LGA 1700,Intel,Gigabyte,Z690,DDR5,4,,4,79
 motherboard,ASRock Z690 Taichi Razer Edition ATX LGA1700 Motherboard (Z690 Taichi Razer Edition),LGA 1700,Intel,ASRock,Z690,DDR5,4,,6,79
 motherboard,MSI MAG B660 TOMAHAWK WIFI ATX LGA1700 Motherboard (MAG B660 TOMAHAWK WIFI),LGA 1700,Intel,MSI,B660,DDR5,4,,7,65
-motherboard,Gigabyte B660 AORUS Master DDR4 ATX LGA1700 Motherboard (B660 AORUS MASTER DDR4),LGA 1700,Intel,Gigabyte,B660,DDR5,4,,6,65
+motherboard,Gigabyte B660 AORUS Master DDR4 ATX LGA1700 Motherboard (B660 AORUS MASTER DDR4),LGA 1700,Intel,Gigabyte,B660,DDR4,4,,6,65
 motherboard,Asus Pro B760M-CT-CSM Micro ATX LGA1700 Motherboard (Pro B760M-CT-CSM),LGA 1700,Intel,Asus,B760,DDR5,4,,5,78
 motherboard,Gigabyte B660M GAMING DDR4 Micro ATX LGA1700 Motherboard (B660M GAMING DDR4),LGA 1700,Intel,Gigabyte,B660,DDR4,2,,4,59
 motherboard,ASRock H610M-HVS/M.2 R2.0 Micro ATX LGA1700 Motherboard (H610M-HVS/M.2 R2.0),LGA 1700,Intel,ASRock,H610,,2,,,46
@@ -1298,7 +1298,7 @@ motherboard,Gigabyte B760M H DDR4 Micro ATX LGA1700 Motherboard (B760M H DDR4),L
 motherboard,ASRock Z690 PG Velocita ATX LGA1700 Motherboard (Z690 PG Velocita),LGA 1700,Intel,ASRock,Z690,DDR5,4,,9,79
 motherboard,Gigabyte B660M GAMING X AX DDR4 Micro ATX LGA1700 Motherboard (B660M GAMING X AX DDR4),LGA 1700,Intel,Gigabyte,B660,DDR4,4,,4,62
 motherboard,MSI MAG Z690M MORTAR WIFI Micro ATX LGA1700 Motherboard (MAG Z690M MORTAR WIFI),LGA 1700,Intel,MSI,Z690,DDR5,4,,5,79
-motherboard,Gigabyte B760M AORUS ELITE AX DDR4 Micro ATX LGA1700 Motherboard (B760M AORUS ELITE AX DDR4),LGA 1700,Intel,Gigabyte,B760,DDR5,1,,3,75
+motherboard,Gigabyte B760M AORUS ELITE AX DDR4 Micro ATX LGA1700 Motherboard (B760M AORUS ELITE AX DDR4),LGA 1700,Intel,Gigabyte,B760,DDR4,4,,3,75
 motherboard,Gigabyte Z790M AORUS ELITE Micro ATX LGA1700 Motherboard (Z790M AORUS ELITE),LGA 1700,Intel,Gigabyte,Z790,DDR5,4,,4,90
 motherboard,MSI MAG B660 TOMAHAWK EVA e-PROJECT ATX LGA1700 Motherboard (MAG B660 TOMAHAWK EVA e-PROJECT),LGA 1700,Intel,MSI,B660,DDR5,4,,7,65
 motherboard,MSI MAG Z690 TORPEDO ATX LGA1700 Motherboard (MAG Z690 TORPEDO),LGA 1700,Intel,MSI,Z690,DDR5,4,,8,79
@@ -1309,7 +1309,7 @@ motherboard,Asus TUF GAMING B760M-PLUS Micro ATX LGA1700 Motherboard (TUF GAMING
 motherboard,MSI PRO Z790-P DDR4 ATX LGA1700 Motherboard (PRO Z790-P DDR4),LGA 1700,Intel,MSI,Z790,DDR4,4,,4,85
 motherboard,ASRock Z690M PG RIPTIDE/D5 Micro ATX LGA1700 Motherboard (Z690M PG RIPTIDE/D5),LGA 1700,Intel,ASRock,Z690,DDR5,4,,5,79
 motherboard,Gigabyte B760M AORUS PRO AX Micro ATX LGA1700 Motherboard (B760M AORUS PRO AX),LGA 1700,Intel,Gigabyte,B760,DDR5,4,,3,78
-motherboard,Gigabyte Z690 AORUS PRO DDR4 ATX LGA1700 Motherboard (Z690 AORUS PRO DDR4),LGA 1700,Intel,Gigabyte,Z690,DDR5,4,,4,79
+motherboard,Gigabyte Z690 AORUS PRO DDR4 ATX LGA1700 Motherboard (Z690 AORUS PRO DDR4),LGA 1700,Intel,Gigabyte,Z690,DDR4,4,,4,79
 motherboard,Asus Pro Q670M-C-CSM Micro ATX LGA1700 Motherboard (Pro Q670M-C-CSM),LGA 1700,Intel,Asus,Q670,DDR5,4,,5,69
 motherboard,Gigabyte B660-AORUS-ELITE-AX-DDR4 ATX LGA1700 Motherboard (B660-AORUS-ELITE-AX-DDR4),LGA 1700,Intel,Gigabyte,B660,DDR4,4,,,61
 motherboard,Asus PRIME B760M-A WIFI D4-CSM Micro ATX LGA1700 Motherboard (PRIME B760M-A WIFI D4-CSM),LGA 1700,Intel,Asus,B760,DDR4,4,,2,70
@@ -1318,11 +1318,11 @@ motherboard,Gigabyte Q670M D3H Micro ATX LGA1700 Motherboard (Q670M D3H),LGA 170
 motherboard,Colorful CVN Z790D5 GAMING FROZEN V20 ATX LGA1700 Motherboard (CVN Z790D5 GAMING FROZEN V20),LGA 1700,Intel,Colorful,Z790,DDR5,4,,4,90
 motherboard,Biostar B760MX2-E D4 Micro ATX LGA1700 Motherboard (B760MX2-E D4),LGA 1700,Intel,Biostar,B760,DDR4,2,,3,68
 motherboard,Biostar H610MH Micro ATX LGA1700 Motherboard (H610MH),LGA 1700,Intel,Biostar,H610,DDR4,2,,2,43
-motherboard,Gigabyte B760M AORUS PRO AX DDR4 Micro ATX LGA1700 Motherboard (B760M AORUS PRO AX DDR4),LGA 1700,Intel,Gigabyte,B760,DDR5,4,,3,78
+motherboard,Gigabyte B760M AORUS PRO AX DDR4 Micro ATX LGA1700 Motherboard (B760M AORUS PRO AX DDR4),LGA 1700,Intel,Gigabyte,B760,DDR4,4,,3,78
 motherboard,MSI PRO Z790-P ATX LGA1700 Motherboard (PRO Z790-P),LGA 1700,Intel,MSI,Z790,DDR4,4,,4,85
 motherboard,Gigabyte Z690M AORUS ELITE DDR4 Micro ATX LGA1700 Motherboard (Z690M AORUS ELITE DDR4),LGA 1700,Intel,Gigabyte,Z690,DDR4,4,,3,74
 motherboard,Gigabyte B760 AORUS MASTER DDR4 ATX LGA1700 Motherboard (B760 AORUS MASTER DDR4),LGA 1700,Intel,Gigabyte,B760,DDR4,4,,6,71
-motherboard,Gigabyte B760M D3H DDR4 Micro ATX LGA1700 Motherboard (B760M D3H DDR4),LGA 1700,Intel,Gigabyte,B760,DDR5,4,,2,77
+motherboard,Gigabyte B760M D3H DDR4 Micro ATX LGA1700 Motherboard (B760M D3H DDR4),LGA 1700,Intel,Gigabyte,B760,DDR4,4,,2,77
 motherboard,ASRock B760M PG Lightning Micro ATX LGA1700 Motherboard (B760M PG Lightning),LGA 1700,Intel,ASRock,B760,DDR4,4,,2,70
 motherboard,Gigabyte Z690 UD AX DDR4 V2 ATX LGA1700 Motherboard (Z690 UD AX DDR4 V2),LGA 1700,Intel,Gigabyte,Z690,DDR4,4,,3,74
 motherboard,Gigabyte B760M D2H DDR4 Micro ATX LGA1700 Motherboard (B760M D2H DDR4),LGA 1700,Intel,Gigabyte,B760,DDR4,2,,2,67
@@ -1339,7 +1339,7 @@ motherboard,ASRock Z790-C ATX LGA1700 Motherboard (Z790-C),LGA 1700,Intel,ASRock
 motherboard,Gigabyte Z690 AORUS ELITE ATX LGA1700 Motherboard (Z690 AORUS ELITE),LGA 1700,Intel,Gigabyte,Z690,DDR4,4,,4,74
 motherboard,Asus PRIME H610M-R D4-CSM Micro ATX LGA1700 Motherboard (PRIME H610M-R D4-CSM),LGA 1700,Intel,Asus,H610,DDR4,2,,2,43
 motherboard,ASRock B760M-HDVP Micro ATX LGA1700 Motherboard (B760M-HDVP),LGA 1700,Intel,ASRock,B760,DDR5,2,,2,74
-motherboard,ASRock B660M-HDVP/D5 Micro ATX LGA1700 Motherboard (B660M-HDVP/D5),LGA 1700,Intel,ASRock,B660,,2,,,61
+motherboard,ASRock B660M-HDVP/D5 Micro ATX LGA1700 Motherboard (B660M-HDVP/D5),LGA 1700,Intel,ASRock,B660,DDR5,2,,,61
 motherboard,ASRock B660M PG Riptide Micro ATX LGA1700 Motherboard (B660M PG Riptide),LGA 1700,Intel,ASRock,B660,DDR4,4,,3,62
 motherboard,Asus Prime B760M-K Micro ATX LGA1700 Motherboard (Prime B760M-K),LGA 1700,Intel,Asus,B760,DDR5,2,,2,74
 motherboard,Biostar Z690 VALKYRIE ATX LGA1700 Motherboard (Z690 VALKYRIE),LGA 1700,Intel,Biostar,Z690,DDR5,4,,8,79
@@ -1377,12 +1377,12 @@ motherboard,MSI PRO H610M-G Micro ATX LGA1700 Motherboard (PRO H610M-G),LGA 1700
 motherboard,Gigabyte B660M AORUS Pro Micro ATX LGA1700 Motherboard (B660M AORUS Pro),LGA 1700,Intel,Gigabyte,B660,,4,,,64
 motherboard,Biostar B660GTQ Micro ATX LGA1700 Motherboard (B660GTQ),LGA 1700,Intel,Biostar,B660,,4,,,64
 motherboard,Biostar B760MZ-E PRO Micro ATX LGA1700 Motherboard (B760MZ-E PRO),LGA 1700,Intel,Biostar,B760,DDR5,4,,4,78
-motherboard,Gigabyte B760M AORUS ELITE AX (rev. 1.2) Micro ATX LGA1700 Motherboard (B760M AORUS ELITE AX (rev. 1.2)),LGA 1700,Intel,Gigabyte,B760,DDR5,1,,3,75
+motherboard,Gigabyte B760M AORUS ELITE AX (rev. 1.2) Micro ATX LGA1700 Motherboard (B760M AORUS ELITE AX (rev. 1.2)),LGA 1700,Intel,Gigabyte,B760,DDR5,4,,3,75
 motherboard,Asus Pro H610M-C-CSM Micro ATX LGA1700 Motherboard (Pro H610M-C-CSM),LGA 1700,Intel,Asus,H610,,2,,,46
 motherboard,Asus PRIME H670-PLUS D4-CSM ATX LGA1700 Motherboard (PRIME H670-PLUS D4-CSM),LGA 1700,Intel,Asus,H670,DDR4,4,,,65
 motherboard,Gigabyte B660M GAMING X Micro ATX LGA1700 Motherboard (B660M GAMING X),LGA 1700,Intel,Gigabyte,B660,DDR4,4,,4,62
 motherboard,MSI PRO H610M-C EX Micro ATX LGA1700 Motherboard (PRO H610M-C EX),LGA 1700,Intel,MSI,H610,,2,,,46
-motherboard,Gigabyte B760M AORUS ELITE DDR4 Micro ATX LGA1700 Motherboard (B760M AORUS ELITE DDR4),LGA 1700,Intel,Gigabyte,B760,DDR5,4,,3,78
+motherboard,Gigabyte B760M AORUS ELITE DDR4 Micro ATX LGA1700 Motherboard (B760M AORUS ELITE DDR4),LGA 1700,Intel,Gigabyte,B760,DDR4,4,,3,78
 motherboard,Asus PRIME H610M-D D4-CSM Micro ATX LGA1700 Motherboard (PRIME H610M-D D4-CSM),LGA 1700,Intel,Asus,H610,DDR4,2,,2,43
 motherboard,Gigabyte B660M GAMING X AX Micro ATX LGA1700 Motherboard (B660M GAMING X AX),LGA 1700,Intel,Gigabyte,B660,DDR4,4,,4,62
 motherboard,Biostar B660MXC PRO Micro ATX LGA1700 Motherboard (B660MXC PRO),LGA 1700,Intel,Biostar,B660,DDR4,4,,4,62
@@ -1412,14 +1412,14 @@ motherboard,MSI PRO Z790-S WIFI ATX LGA1700 Motherboard (PRO Z790-S WIFI),LGA 17
 motherboard,Biostar H610MX-E Micro ATX LGA1700 Motherboard (H610MX-E),LGA 1700,Intel,Biostar,H610,DDR4,2,,3,44
 motherboard,Biostar B760A-SILVER ATX LGA1700 Motherboard (B760A-SILVER),LGA 1700,Intel,Biostar,B760,DDR5,4,,5,78
 motherboard,Asus PRIME H610M-A WIFI D4-CSM Micro ATX LGA1700 Motherboard (PRIME H610M-A WIFI D4-CSM),LGA 1700,Intel,Asus,H610,DDR4,2,,4,44
-motherboard,ASRock H610M-HDVP/D5 R2.0 Micro ATX LGA1700 Motherboard (H610M-HDVP/D5 R2.0),LGA 1700,Intel,ASRock,H610,,2,,,46
+motherboard,ASRock H610M-HDVP/D5 R2.0 Micro ATX LGA1700 Motherboard (H610M-HDVP/D5 R2.0),LGA 1700,Intel,ASRock,H610,DDR5,2,,,46
 motherboard,Asus PRIME H610M-A Micro ATX LGA1700 Motherboard (PRIME H610M-A),LGA 1700,Intel,Asus,H610,DDR5,2,,5,47
 motherboard,Asus PRO-B660M-C-CSM Micro ATX LGA1700 Motherboard (PRO-B660M-C-CSM),LGA 1700,Intel,Asus,B660,,4,,,64
 motherboard,Asus PRIME H770-PLUS-CSM ATX LGA1700 Motherboard (PRIME H770-PLUS-CSM),LGA 1700,Intel,Asus,H770,,4,,,80
 motherboard,Asus PRIME H610M-E Micro ATX LGA1700 Motherboard (PRIME H610M-E),LGA 1700,Intel,Asus,H610,DDR5,2,,4,47
-motherboard,ASRock H610M-HDVP/D5 Micro ATX LGA1700 Motherboard (H610M-HDVP/D5),LGA 1700,Intel,ASRock,H610,,2,,,46
+motherboard,ASRock H610M-HDVP/D5 Micro ATX LGA1700 Motherboard (H610M-HDVP/D5),LGA 1700,Intel,ASRock,H610,DDR5,2,,,46
 motherboard,MSI Z790-S01 ATX LGA1700 Motherboard (Z790-S01),LGA 1700,Intel,MSI,Z790,DDR5,4,,2,89
-motherboard,Gigabyte B760 AORUS ELITE DDR4 ATX LGA1700 Motherboard (B760 AORUS ELITE DDR4),LGA 1700,Intel,Gigabyte,B760,DDR5,4,,6,78
+motherboard,Gigabyte B760 AORUS ELITE DDR4 ATX LGA1700 Motherboard (B760 AORUS ELITE DDR4),LGA 1700,Intel,Gigabyte,B760,DDR4,4,,6,78
 motherboard,MSI PRO B760M-G Micro ATX LGA1700 Motherboard (PRO B760M-G),LGA 1700,Intel,MSI,B760,DDR4,2,,4,68
 motherboard,Gigabyte H610M S2 Micro ATX LGA1700 Motherboard (H610M S2),LGA 1700,Intel,Gigabyte,H610,,2,,,46
 motherboard,Gigabyte B760M GAMING WIFI Micro ATX LGA1700 Motherboard (B760M GAMING WIFI),LGA 1700,Intel,Gigabyte,B760,DDR5,2,,2,74
@@ -1440,7 +1440,7 @@ motherboard,Gigabyte B760M E Micro ATX LGA1700 Motherboard (B760M E),LGA 1700,In
 motherboard,MSI PRO B760M-B Micro ATX LGA1700 Motherboard (PRO B760M-B),LGA 1700,Intel,MSI,B760,DDR5,2,,2,74
 motherboard,Asus EX-H610M-V3 D4 Micro ATX LGA1700 Motherboard (EX-H610M-V3 D4),LGA 1700,Intel,Asus,H610,DDR4,2,,,43
 motherboard,Gigabyte B660M POWER DDR4 Micro ATX LGA1700 Motherboard (B660M POWER DDR4),LGA 1700,Intel,Gigabyte,B660,DDR4,2,,,58
-motherboard,Gigabyte Q670M D3H DDR4 (rev. 1.0) Micro ATX LGA1700 Motherboard (Q670M D3H DDR4 (rev. 1.0)),LGA 1700,Intel,Gigabyte,Q670,DDR5,4,,3,69
+motherboard,Gigabyte Q670M D3H DDR4 (rev. 1.0) Micro ATX LGA1700 Motherboard (Q670M D3H DDR4 (rev. 1.0)),LGA 1700,Intel,Gigabyte,Q670,DDR4,4,,3,69
 motherboard,Gigabyte H610M HD3P (rev. 1.0) Micro ATX LGA1700 Motherboard (H610M HD3P (rev. 1.0)),LGA 1700,Intel,Gigabyte,H610,,2,,,46
 motherboard,Gigabyte H610M HD3P (rev. 2.0) Micro ATX LGA1700 Motherboard (H610M HD3P (rev. 2.0)),LGA 1700,Intel,Gigabyte,H610,,2,,,46
 motherboard,Asus PRO H610M-C D4-CSM Micro ATX LGA1700 Motherboard (PRO H610M-C D4-CSM),LGA 1700,Intel,Asus,H610,DDR4,2,,,43
@@ -1457,7 +1457,7 @@ motherboard,Asus EX-B760M-V5 Micro ATX LGA1700 Motherboard (EX-B760M-V5),LGA 170
 motherboard,Asus EX-B760M-V5-CSM Micro ATX LGA1700 Motherboard (EX-B760M-V5-CSM),LGA 1700,Intel,Asus,B760,DDR5,2,,2,74
 motherboard,Gigabyte B760M D DDR4 Micro ATX LGA1700 Motherboard (B760M D DDR4),LGA 1700,Intel,Gigabyte,B760,DDR4,2,,,67
 motherboard,Asus Pro Q670M-CE D4-CSM Micro ATX LGA1700 Motherboard (Pro Q670M-CE D4-CSM),LGA 1700,Intel,Asus,Q670,DDR4,4,,,65
-motherboard,Biostar A620MT Micro ATX LGA1700 Motherboard (A620MT),LGA 1700,Intel,Biostar,A620,,2,,,70
+motherboard,Biostar A620MT Micro ATX LGA1700 Motherboard (A620MT),AM5,AMD,Biostar,A620,DDR5,2,,,70
 motherboard,Asus Pro H610M-CT2 D4-CSM Micro ATX LGA1700 Motherboard (Pro H610M-CT2 D4-CSM),LGA 1700,Intel,Asus,H610,DDR4,2,,,43
 motherboard,Asus PRIME H610M-A WIFI-CSM Micro ATX LGA1700 Motherboard (PRIME H610M-A WIFI-CSM),LGA 1700,Intel,Asus,H610,DDR5,2,,4,47
 motherboard,Asus ROG STRIX B760-I GAMING WIFI Mini ITX LGA1700 Motherboard (ROG STRIX B760-I GAMING WIFI),LGA 1700,Intel,Asus,B760,DDR5,2,,2,74
@@ -1466,7 +1466,7 @@ motherboard,ASRock Z790M-ITX WIFI Mini ITX LGA1700 Motherboard (Z790M-ITX WIFI),
 motherboard,MSI MPG Z790I EDGE WIFI Mini ITX LGA1700 Motherboard (MPG Z790I EDGE WIFI),LGA 1700,Intel,MSI,Z790,DDR5,2,,3,87
 motherboard,Asus PRIME H610I-PLUS D4-CSM Mini ITX LGA1700 Motherboard (PRIME H610I-PLUS D4-CSM),LGA 1700,Intel,Asus,H610,DDR4,2,,3,44
 motherboard,Asus ROG STRIX Z790-I GAMING WIFI Mini ITX LGA1700 Motherboard (ROG STRIX Z790-I GAMING WIFI),LGA 1700,Intel,Asus,Z790,DDR5,2,,3,87
-motherboard,Gigabyte B760I AORUS PRO DDR4 Mini ITX LGA1700 Motherboard (B760I AORUS PRO DDR4),LGA 1700,Intel,Gigabyte,B760,DDR5,2,,2,74
+motherboard,Gigabyte B760I AORUS PRO DDR4 Mini ITX LGA1700 Motherboard (B760I AORUS PRO DDR4),LGA 1700,Intel,Gigabyte,B760,DDR4,2,,2,74
 motherboard,Gigabyte B760I AORUS PRO Mini ITX LGA1700 Motherboard (B760I AORUS PRO),LGA 1700,Intel,Gigabyte,B760,DDR5,2,,2,74
 motherboard,Asus ROG STRIX B660-I GAMING WIFI Mini ITX LGA1700 Motherboard (ROG STRIX B660-I GAMING WIFI),LGA 1700,Intel,Asus,B660,DDR5,2,,4,62
 motherboard,MSI MPG B760I EDGE WIFI Mini ITX LGA1700 Motherboard (MPG B760I EDGE WIFI),LGA 1700,Intel,MSI,B760,DDR5,2,,2,74
@@ -1475,21 +1475,21 @@ motherboard,ASRock H610M-ITX/ac Mini ITX LGA1700 Motherboard (H610M-ITX/ac),LGA 
 motherboard,Asus ROG STRIX Z690-I GAMING WIFI Mini ITX LGA1700 Motherboard (ROG STRIX Z690-I GAMING WIFI),LGA 1700,Intel,Asus,Z690,DDR5,2,,4,76
 motherboard,Gigabyte H610I Mini ITX LGA1700 Motherboard (H610I),LGA 1700,Intel,Gigabyte,H610,DDR5,2,,1,45
 motherboard,ASRock H670M-ITX/ax Mini ITX LGA1700 Motherboard (H670M-ITX/ax),LGA 1700,Intel,ASRock,H670,DDR4,2,,3,63
-motherboard,Gigabyte H610I DDR4 Mini ITX LGA1700 Motherboard (H610I DDR4),LGA 1700,Intel,Gigabyte,H610,DDR5,2,,1,45
+motherboard,Gigabyte H610I DDR4 Mini ITX LGA1700 Motherboard (H610I DDR4),LGA 1700,Intel,Gigabyte,H610,DDR4,2,,1,45
 motherboard,ASRock B660M-ITX/ac Mini ITX LGA1700 Motherboard (B660M-ITX/ac),LGA 1700,Intel,ASRock,B660,DDR4,2,,2,58
 motherboard,ASRock Z790 PG-ITX/TB4 Mini ITX LGA1700 Motherboard (Z790 PG-ITX/TB4),LGA 1700,Intel,ASRock,Z790,DDR5,2,,4,87
 motherboard,Gigabyte Z790I AORUS ULTRA Mini ITX LGA1700 Motherboard (Z790I AORUS ULTRA),LGA 1700,Intel,Gigabyte,Z790,DDR5,2,,3,87
 motherboard,MSI MEG Z690I UNIFY Mini ITX LGA1700 Motherboard (MEG Z690I UNIFY),LGA 1700,Intel,MSI,Z690,DDR5,2,,4,76
-motherboard,MSI MPG B760I EDGE WIFI DDR4 Mini ITX LGA1700 Motherboard (MPG B760I EDGE WIFI DDR4),LGA 1700,Intel,MSI,B760,DDR5,2,,2,74
+motherboard,MSI MPG B760I EDGE WIFI DDR4 Mini ITX LGA1700 Motherboard (MPG B760I EDGE WIFI DDR4),LGA 1700,Intel,MSI,B760,DDR4,2,,2,74
 motherboard,ASRock Z690 Phantom Gaming-ITX/TB4 Mini ITX LGA1700 Motherboard (Z690 Phantom Gaming-ITX/TB4),LGA 1700,Intel,ASRock,Z690,DDR5,2,,3,76
-motherboard,Gigabyte B660I AORUS Pro DDR4 Mini ITX LGA1700 Motherboard (B660I AORUS Pro DDR4),LGA 1700,Intel,Gigabyte,B660,DDR4,4,,1,60
+motherboard,Gigabyte B660I AORUS Pro DDR4 Mini ITX LGA1700 Motherboard (B660I AORUS Pro DDR4),LGA 1700,Intel,Gigabyte,B660,DDR4,2,,1,60
 motherboard,Gigabyte Z690I AORUS ULTRA Mini ITX LGA1700 Motherboard (Z690I AORUS ULTRA),LGA 1700,Intel,Gigabyte,Z690,DDR4,2,,2,70
-motherboard,Gigabyte Z690I AORUS ULTRA PLUS DDR4 (rev. 1.0) Mini ITX LGA1700 Motherboard (Z690I AORUS ULTRA PLUS DDR4 (rev. 1.0)),LGA 1700,Intel,Gigabyte,Z690,DDR5,2,,2,75
+motherboard,Gigabyte Z690I AORUS ULTRA PLUS DDR4 (rev. 1.0) Mini ITX LGA1700 Motherboard (Z690I AORUS ULTRA PLUS DDR4 (rev. 1.0)),LGA 1700,Intel,Gigabyte,Z690,DDR4,2,,2,75
 motherboard,Gigabyte Z690I AORUS ULTRA DDR4 Mini ITX LGA1700 Motherboard (Z690I AORUS ULTRA DDR4),LGA 1700,Intel,Gigabyte,Z690,DDR4,2,,2,70
 motherboard,Gigabyte Z690I AORUS ULTRA PLUS (rev. 1.0) Mini ITX LGA1700 Motherboard (Z690I AORUS ULTRA PLUS (rev. 1.0)),LGA 1700,Intel,Gigabyte,Z690,DDR5,2,,2,75
 motherboard,ASRock H610M-ITX/eDP Mini ITX LGA1700 Motherboard (H610M-ITX/eDP),LGA 1700,Intel,ASRock,H610,DDR4,2,,2,43
 motherboard,Gigabyte Z690I AORUS ULTRA LITE Mini ITX LGA1700 Motherboard (Z690I AORUS ULTRA LITE (rev. 1.0)),LGA 1700,Intel,Gigabyte,Z690,DDR5,2,,2,75
-motherboard,Gigabyte Z690I AORUS ULTRA LITE DDR4 (rev. 1.0) Mini ITX LGA1700 Motherboard (Z690I AORUS ULTRA LITE DDR4 (rev. 1.0)),LGA 1700,Intel,Gigabyte,Z690,DDR5,2,,2,75
+motherboard,Gigabyte Z690I AORUS ULTRA LITE DDR4 (rev. 1.0) Mini ITX LGA1700 Motherboard (Z690I AORUS ULTRA LITE DDR4 (rev. 1.0)),LGA 1700,Intel,Gigabyte,Z690,DDR4,2,,2,75
 motherboard,Biostar B660T-SILVER Mini ITX LGA1700 Motherboard (B660T-SILVER),LGA 1700,Intel,Biostar,B660,DDR4,2,,3,59
 motherboard,Asus PRIME H610I-PLUS D4 Mini ITX LGA1700 Motherboard (PRIME H610I-PLUS D4),LGA 1700,Intel,Asus,H610,DDR4,2,,3,44
 motherboard,Biostar B660GTN Mini ITX LGA1700 Motherboard (B660GTN),LGA 1700,Intel,Biostar,B660,,2,,,61
@@ -1529,7 +1529,7 @@ motherboard,Gigabyte GA-770T-USB3 ATX AM3 Motherboard (GA-770T-USB3),AM3,AMD,Gig
 motherboard,Asus M4A79T DELUXE ATX AM3 Motherboard (M4A79T DELUXE),AM3,AMD,Asus,,DDR3,4,,,18
 motherboard,MSI 890FXA-GD70 ATX AM3 Motherboard (890FXA-GD70),AM3,AMD,MSI,890FX,DDR3,4,,,18
 motherboard,Asus M4A77T/USB3 ATX AM3 Motherboard (M4A77T/USB3),AM3,AMD,Asus,,DDR3,4,,,18
-motherboard,Gigabyte GA-890FXA-UD7 XL ATX AM3 Motherboard (GA-890FXA-UD7),AM3,AMD,Gigabyte,890FX,DDR3,,,,18
+motherboard,Gigabyte GA-890FXA-UD7 XL ATX AM3 Motherboard (GA-890FXA-UD7),AM3,AMD,Gigabyte,890FX,DDR3,4,,,18
 motherboard,MSI GF615M-P33 Micro ATX AM3 Motherboard (GF615M-P33),AM3,AMD,MSI,,DDR3,2,,,15
 motherboard,Biostar A780L3B Micro ATX AM3 Motherboard (A780L3B),AM3,AMD,Biostar,760G,DDR3,2,,0,13
 motherboard,MSI 785GM-P45 Micro ATX AM3 Motherboard (785GM-P45),AM3,AMD,MSI,785G,DDR3,4,,,18
@@ -2245,7 +2245,7 @@ motherboard,Biostar B350M Micro ATX AM4 Motherboard (B350M),AM4,AMD,Biostar,B350
 motherboard,MSI A320M PRO-M2 Micro ATX AM4 Motherboard (A320M PRO-M2),AM4,AMD,MSI,A320,DDR4,2,,2,34
 motherboard,Gigabyte A520I AC Mini ITX AM4 Motherboard (A520I AC),AM4,AMD,Gigabyte,A520,DDR4,2,,1,43
 motherboard,Gigabyte B550I AORUS PRO AX Mini ITX AM4 Motherboard (B550I AORUS PRO AX),AM4,AMD,Gigabyte,B550,DDR4,2,,2,66
-motherboard,ASRock B550M-ITX/ac Mini ITX AM4 Motherboard (B550M-ITX/ac),AM4,AMD,ASRock,B550,DDR4,4,,3,70
+motherboard,ASRock B550M-ITX/ac Mini ITX AM4 Motherboard (B550M-ITX/ac),AM4,AMD,ASRock,B550,DDR4,2,,3,70
 motherboard,ASRock B550 Phantom Gaming-ITX/ax Mini ITX AM4 Motherboard (B550 Phantom Gaming-ITX/ax),AM4,AMD,ASRock,B550,DDR4,2,,3,67
 motherboard,ASRock A520M-ITX/ac Mini ITX AM4 Motherboard (A520M-ITX/ac),AM4,AMD,ASRock,A520,DDR4,2,,2,44
 motherboard,ASRock Fatal1ty B450 Gaming-ITX/ac Mini ITX AM4 Motherboard (B450 GAMING-ITX/AC),AM4,AMD,ASRock,B450,DDR4,2,,1,57
@@ -2412,10 +2412,10 @@ motherboard,Gigabyte X399 DESIGNARE EX ATX sTR4 Motherboard (X399 DESIGNARE EX),
 motherboard,Gigabyte X399 AORUS Gaming 7 ATX sTR4 Motherboard (X399 AORUS Gaming 7),X399,AMD,Gigabyte,X399,DDR4,8,,,50
 motherboard,ASRock Fatal1ty X399 Professional Gaming ATX sTR4 Motherboard (X399 Professional Gaming),X399,AMD,ASRock,X399,DDR4,8,,,50
 motherboard,Asus Prime TRX40-Pro ATX sTRX4 Motherboard (Prime TRX40-Pro),TRX40,AMD,Asus,TRX40,DDR4,8,,,72
-motherboard,Gigabyte TRX40 AORUS XTREME XL ATX sTRX4 Motherboard (TRX40 AORUS XTREME),TRX40,AMD,Gigabyte,TRX40,DDR4,,,,72
+motherboard,Gigabyte TRX40 AORUS XTREME XL ATX sTRX4 Motherboard (TRX40 AORUS XTREME),TRX40,AMD,Gigabyte,TRX40,DDR4,8,,,72
 motherboard,Asus ROG Strix TRX40-E Gaming ATX sTRX4 Motherboard (Strix TRX40-E Gaming),TRX40,AMD,Asus,TRX40,DDR4,8,,,72
 motherboard,MSI TRX40 PRO 10G ATX sTRX4 Motherboard (TRX40 PRO 10G),TRX40,AMD,MSI,TRX40,DDR4,8,,,72
-motherboard,Gigabyte TRX40 DESIGNARE XL ATX sTRX4 Motherboard (TRX40 DESIGNARE),TRX40,AMD,Gigabyte,TRX40,DDR4,,,,72
+motherboard,Gigabyte TRX40 DESIGNARE XL ATX sTRX4 Motherboard (TRX40 DESIGNARE),TRX40,AMD,Gigabyte,TRX40,DDR4,8,,,72
 motherboard,ASRock TRX40 Creator ATX sTRX4 Motherboard (TRX40 Creator),TRX40,AMD,ASRock,TRX40,DDR4,8,,,72
 motherboard,Asus ROG STRIX TRX40-XE GAMING ATX sTRX4 Motherboard (ROG STRIX TRX40-XE GAMING),TRX40,AMD,Asus,TRX40,DDR4,8,,,72
 motherboard,Gigabyte TRX40 AORUS PRO WIFI ATX sTRX4 Motherboard (TRX40 AORUS PRO WIFI),TRX40,AMD,Gigabyte,TRX40,DDR4,8,,,72
@@ -2437,7 +2437,7 @@ motherboard,ASRock Z890 Phantom Gaming Nova WiFi DDR5 ATX,LGA 1851,Intel,ASRock,
 motherboard,Gigabyte Z890 AORUS ELITE X ICE DDR5 ATX,LGA 1851,Intel,Gigabyte,Z890,DDR5,4,,8,96
 motherboard,ASUS B760M-AYW WIFI II,LGA 1700,Intel,Asus,B760,DDR5,2,,2,74
 motherboard,MSI B850M MAG MORTAR WIFI AM5 DDR5 Micro ATX,AM5,AMD,MSI,B850,DDR5,4,,3,90
-motherboard,SAPPHIRE NITRO+ X870EA PhantomLink Edition AM5 DDR5 ATX,AM5,AMD,Sapphire,X870E,DDR5,,,,97
+motherboard,SAPPHIRE NITRO+ X870EA PhantomLink Edition AM5 DDR5 ATX,AM5,AMD,Sapphire,X870E,DDR5,4,,,97
 motherboard,ASUS ROG STRIX B850-I GAMING WIFI7 W AM5 DDR5 Mini-ITX,AM5,AMD,Asus,B850,DDR5,2,,2,86
 motherboard,ASUS TUF GAMING B760M-PLUS WIFI II,LGA 1700,Intel,Asus,B760,DDR5,4,,3,78
 motherboard,Asus Z890 ROG MAXIMUS HERO BTF LGA1851 DDR5 ATX,LGA 1851,Intel,Asus,Z890,DDR5,4,,10,96
@@ -2551,7 +2551,7 @@ motherboard,MSI B850M GAMING PLUS WIFI DDR5 Micro ATX,AM5,AMD,MSI,B850,DDR5,4,,2
 motherboard,Asus B860 PRIME-PLUS-CSM DDR5 ATX,LGA 1851,Intel,Asus,B860,DDR5,4,,6,84
 motherboard,Asus ROG STRIX Z890-F GAMING WIFI DDR5 ATX,LGA 1851,Intel,Asus,Z890,DDR5,4,,8,96
 motherboard,NZXT X870E N9 AM5 DDR5 ATX,AM5,AMD,NZXT,X870E,DDR5,4,,5,98
-motherboard,SAPPHIRE PURE B850A WIFI 7 AM5 DDR5 ATX,AM5,AMD,Sapphire,B850,DDR5,,,,89
+motherboard,SAPPHIRE PURE B850A WIFI 7 AM5 DDR5 ATX,AM5,AMD,Sapphire,B850,DDR5,4,,,89
 motherboard,MSI Z790 GAMING PLUS WIFI7 DDR5 ATX,LGA 1700,Intel,MSI,Z790,DDR5,4,,4,90
 motherboard,GIGABYTE B850M AORUS STEALTH ICE,AM5,AMD,Gigabyte,B850,DDR5,4,,3,90
 motherboard,Gigabyte B860M D3HP DDR5 Micro ATX,LGA 1851,Intel,Gigabyte,B860,DDR5,4,,2,83
@@ -2823,7 +2823,7 @@ motherboard,ASRock B760M Pro-A DDR5 Micro ATX,LGA 1700,Intel,ASRock,B760,DDR5,4,
 motherboard,Gigabyte Z890 AORUS ELITE WIFI7 DDR5 ATX,LGA 1851,Intel,Gigabyte,Z890,DDR5,4,,8,96
 motherboard,ASRock B860 Pro-A WiFi LGA1851 DDR5 ATX,LGA 1851,Intel,ASRock,B860,DDR5,4,,5,84
 motherboard,MSI B850 GAMING PLUS WIFI6E AM5 DDR5 ATX,AM5,AMD,MSI,B850,DDR5,4,,2,89
-motherboard,SAPPHIRE PURE B850M WIFI AM5 DDR5 Micro ATX,AM5,AMD,Sapphire,B850,DDR5,,,,89
+motherboard,SAPPHIRE PURE B850M WIFI AM5 DDR5 Micro ATX,AM5,AMD,Sapphire,B850,DDR5,4,,,89
 motherboard,MSI Z890 PRO-P DDR5 ATX,LGA 1851,Intel,MSI,Z890,DDR5,4,,4,96
 motherboard,ASRock B860M Pro RS LGA1851 DDR5 Micro ATX,LGA 1851,Intel,ASRock,B860,DDR5,4,,5,84
 motherboard,Asus B860 M-E-CSM LGA1851 DDR5 Micro ATX,LGA 1851,Intel,Asus,B860,DDR5,2,,3,81
@@ -2844,7 +2844,7 @@ motherboard,MAXSUN Z890 Terminator Z890-A WIFI DDR5 ATX,LGA 1851,Intel,MAXSUN,Z8
 motherboard,MSI Z790 MPG CARBON MAX WIFI II LGA 1700 DDR5 ATX,LGA 1700,Intel,MSI,Z790,DDR5,4,,5,90
 motherboard,GIGABYTE B850M AORUS STEALTH,AM5,AMD,Gigabyte,B850,DDR5,4,,3,90
 motherboard,MSI X870E MAG TOMAHAWK WIFI AM5 DDR5 ATX,AM5,AMD,MSI,X870E,DDR5,4,,4,98
-motherboard,Gigabyte X870 AORUS ELITE X3D ICE ATX AM5 DDR5 ATX,AM5,AMD,Gigabyte,X870,DDR5,6,,4,95
+motherboard,Gigabyte X870 AORUS ELITE X3D ICE ATX AM5 DDR5 ATX,AM5,AMD,Gigabyte,X870,DDR5,4,,4,95
 motherboard,ASUS ROG STRIX B850-A GAMING WIFI,AM5,AMD,Asus,B850,DDR5,4,,4,90
 motherboard,MSI B850M GAMING PLUS WIFI6E AM5 DDR5 Micro ATX,AM5,AMD,MSI,B850,DDR5,4,,2,89
 motherboard,MSI MEG X870E ACE MAX,AM5,AMD,MSI,X870E,DDR5,4,,5,98
@@ -2920,7 +2920,7 @@ motherboard,MSI H810 PRO H810M-B WIFI6E LGA1851 DDR5 Micro ATX,LGA 1851,Intel,MS
 motherboard,MSI B850 MPOWER AM5 DDR5 Micro ATX,AM5,AMD,MSI,B850,DDR5,2,,4,87
 motherboard,MSI MPG Z890 EDGE TI WIFI,LGA 1851,Intel,MSI,Z890,DDR5,4,,5,96
 motherboard,MSI X870 GAMING PLUS WIFI AM5 DDR5 ATX,AM5,AMD,MSI,X870,DDR5,4,,3,95
-motherboard,SAPPHIRE NITRO+ X870EA PhantomLink Polar Edition AM5 DDR5 ATX,AM5,AMD,Sapphire,X870E,DDR5,,,,97
+motherboard,SAPPHIRE NITRO+ X870EA PhantomLink Polar Edition AM5 DDR5 ATX,AM5,AMD,Sapphire,X870E,DDR5,4,,,97
 motherboard,ASRock B760 Pro RS WiFi White LGA1700 DDR5 ATX,LGA 1700,Intel,ASRock,B760,DDR5,4,,4,78
 motherboard,MSI B850M GAMING WIFI6E,AM5,AMD,MSI,B850,DDR5,4,,2,89
 motherboard,Asus TUF GAMING X870 PLUS WIFI AM5 DDR5 ATX,AM5,AMD,Asus,X870,DDR5,4,,4,95
