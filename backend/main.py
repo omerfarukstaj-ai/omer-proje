@@ -183,54 +183,92 @@ def normalized_text(value: str) -> str:
 def is_relevant_product(name: str, query: str) -> bool:
     product = normalized_text(name)
     wanted = normalized_text(query)
-    tokens = [x for x in wanted.split() if len(x) > 1 and x not in {"ekran", "karti", "kart", "gpu"}]
+    if not product or not wanted:
+        return False
+
+    # A component search must never return a complete computer or bundle.
+    excluded = re.compile(
+        r"\\b(laptop|notebook|dizustu|masaustu bilgisayar|hazir sistem|gaming pc|"
+        r"oyun bilgisayari|desktop pc|all in one|aio|mini pc|barebone|"
+        r"anakartli sistem|islemcili sistem|kasa toplama|monitor)\\b"
+    )
+    if excluded.search(product):
+        return False
+
+    tokens = [x for x in wanted.split()
+              if len(x) > 1 and x not in {"ekran", "karti", "kart", "gpu"}]
     if not tokens or not all(token in product for token in tokens):
         return False
 
-    # Do not mix laptop/complete-PC listings into component searches.
-    gpu_query = bool(re.search(r"\b(rtx|gtx|geforce|radeon|rx)\b", wanted))
-    if gpu_query and re.search(r"\b(laptop|notebook|dizustu|masaustu bilgisayar|hazir sistem|sistem tavsiyesi)\b", product):
+    gpu_query = bool(re.search(r"\\b(rtx|gtx|geforce|radeon|rx)\\b", wanted))
+    if gpu_query and re.search(r"\\b(bilgisayar|computer|sistem|system|pc)\\b", product):
         return False
 
-    # RTX 5070 and RTX 5070 Ti are different products.
-    query_ti = bool(re.search(r"(?:\bti\b|\d{3,4}ti\b)", wanted))
-    product_ti = bool(re.search(r"(?:\bti\b|\d{3,4}ti\b)", product))
-    if re.search(r"\b(rtx|gtx|rx)\s*\d{3,4}\b", wanted) and query_ti != product_ti:
+    # RTX 5070 and RTX 5070 Ti are different products, including 5070Ti spelling.
+    query_ti = bool(re.search(r"(?:\\bti\\b|\\d{3,4}ti\\b)", wanted))
+    product_ti = bool(re.search(r"(?:\\bti\\b|\\d{3,4}ti\\b)", product))
+    if re.search(r"\\b(rtx|gtx|rx)\\s*\\d{3,4}\\b", wanted) and query_ti != product_ti:
         return False
     return True
 
 
-async def find_store_product_urls(query: str, domain: str) -> list[str]:
+async def find_store_product_urls(query: str, domain: str) -> dict[str, Any]:
     config = STORES[domain]
     timeout = httpx.Timeout(12.0, connect=5.0)
     found: dict[str, str] = {}
+    diagnostics: dict[str, Any] = {"store": config["name"], "status": "not_started",
+                                   "http_status": None, "candidate_links": 0, "matched_links": 0}
     try:
         async with httpx.AsyncClient(timeout=timeout, follow_redirects=True,
-                                     headers={"User-Agent": USER_AGENT, "Accept-Language": "tr-TR,tr;q=0.9"}) as client:
+                                     headers={"User-Agent": USER_AGENT,
+                                              "Accept-Language": "tr-TR,tr;q=0.9",
+                                              "Accept": "text/html,application/xhtml+xml"}) as client:
             search_url = config["search"].format(query=quote_plus(query))
             response = await client.get(search_url)
+            diagnostics["http_status"] = response.status_code
             response.raise_for_status()
             soup = BeautifulSoup(response.text, "html.parser")
+
+            # Store templates vary: inspect image alt text and nearby product-card containers.
             for anchor in soup.select("a[href]"):
                 href = urljoin(str(response.url), anchor.get("href", ""))
                 parsed = urlparse(href)
                 if not parsed.hostname or not (parsed.hostname == domain or parsed.hostname.endswith("." + domain)):
                     continue
                 path = parsed.path.lower()
-                if path in {"", "/"} or any(x in path for x in ("/arama", "/search", "/kategori", "/category", "/sepet", "/cart", "/uye", "/login", "/hesabim")):
+                if path in {"", "/"} or any(x in path for x in (
+                    "/arama", "/search", "/kategori", "/category", "/sepet", "/cart",
+                    "/uye", "/login", "/hesabim", "/marka", "/blog"
+                )):
                     continue
-                # Search result links must visibly identify the requested product.
-                label = " ".join([anchor.get_text(" ", strip=True), anchor.get("title", ""), anchor.get("aria-label", "")])
-                parent = anchor.find_parent(["article", "li"])
-                if parent:
-                    label += " " + parent.get_text(" ", strip=True)[:500]
-                if not is_relevant_product(label, query):
+                diagnostics["candidate_links"] += 1
+                labels = [anchor.get_text(" ", strip=True), anchor.get("title", ""),
+                          anchor.get("aria-label", "")]
+                labels.extend(img.get("alt", "") for img in anchor.select("img[alt]"))
+                for node in [anchor, *list(anchor.parents)[:4]]:
+                    if not hasattr(node, "get"):
+                        continue
+                    classes = " ".join(node.get("class", []))
+                    marker = (classes + " " + str(node.get("id", ""))).casefold()
+                    if any(word in marker for word in ("product", "urun", "item", "card", "listing")):
+                        labels.append(node.get_text(" ", strip=True)[:900])
+                if not is_relevant_product(" ".join(x for x in labels if x), query):
                     continue
                 canonical = canonical_product_url(href)
                 found[canonical] = canonical
-    except (httpx.HTTPError, ValueError):
-        return []
-    return list(found.values())[:12]
+
+            diagnostics["matched_links"] = len(found)
+            diagnostics["status"] = "matches_found" if found else "no_matching_product_links"
+    except httpx.TimeoutException:
+        diagnostics["status"] = "timeout"
+    except httpx.HTTPStatusError as exc:
+        diagnostics["status"] = "http_error"
+        diagnostics["http_status"] = exc.response.status_code
+    except httpx.HTTPError as exc:
+        diagnostics["status"] = "network_error:" + type(exc).__name__
+    except ValueError:
+        diagnostics["status"] = "invalid_response"
+    return {"urls": list(found.values())[:12], "diagnostics": diagnostics}
 
 
 async def fetch_offer(url: str, query: str | None = None) -> dict[str, Any] | None:
@@ -312,12 +350,22 @@ async def search_products(q: str = Query(min_length=2, max_length=100)):
     query = q.strip()
     terms = await gemini_search_terms(query)
     # Search all configured stores and normalized terms concurrently, with bounded timeouts.
-    jobs = [find_store_product_urls(term, domain) for domain in STORES for term in terms]
-    batches = await asyncio.gather(*jobs, return_exceptions=True)
+    jobs = [(term, domain, find_store_product_urls(term, domain))
+            for domain in STORES for term in terms]
+    batches = await asyncio.gather(*(job[2] for job in jobs), return_exceptions=True)
     urls: list[str] = []
-    for batch in batches:
-        if isinstance(batch, list):
-            urls.extend(batch)
+    search_diagnostics: dict[str, dict[str, Any]] = {}
+    for (_, domain, _), batch in zip(jobs, batches):
+        store_name = STORES[domain]["name"]
+        if isinstance(batch, dict):
+            urls.extend(batch["urls"])
+            current = batch["diagnostics"]
+            previous = search_diagnostics.get(store_name)
+            if previous is None or current.get("matched_links", 0) > previous.get("matched_links", 0):
+                search_diagnostics[store_name] = current
+        else:
+            search_diagnostics[store_name] = {"store": store_name, "status": "search_failed",
+                                              "error": type(batch).__name__}
     urls = list(dict.fromkeys(canonical_product_url(url) for url in urls))[:40]
 
     semaphore = asyncio.Semaphore(8)
@@ -346,6 +394,7 @@ async def search_products(q: str = Query(min_length=2, max_length=100)):
         "stores_checked": list(store_counts.keys()),
         "store_results": store_counts,
         "candidate_pages": len(urls),
+        "store_diagnostics": search_diagnostics,
         "offers": offers,
         "message": "Eşleşen ürünlerde doğrulanabilir fiyat bulunamadı. Mağaza arama sayfaları veya JSON-LD verileri erişime kapalı olabilir." if not offers else None
     }
