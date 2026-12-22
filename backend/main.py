@@ -188,9 +188,9 @@ def is_relevant_product(name: str, query: str) -> bool:
 
     # A component search must never return a complete computer or bundle.
     excluded = re.compile(
-        r"\\b(laptop|notebook|dizustu|masaustu bilgisayar|hazir sistem|gaming pc|"
+        r"\b(laptop|notebook|dizustu|masaustu bilgisayar|hazir sistem|gaming pc|"
         r"oyun bilgisayari|desktop pc|all in one|aio|mini pc|barebone|"
-        r"anakartli sistem|islemcili sistem|kasa toplama|monitor)\\b"
+        r"anakartli sistem|islemcili sistem|kasa toplama|monitor)\b"
     )
     if excluded.search(product):
         return False
@@ -200,14 +200,14 @@ def is_relevant_product(name: str, query: str) -> bool:
     if not tokens or not all(token in product for token in tokens):
         return False
 
-    gpu_query = bool(re.search(r"\\b(rtx|gtx|geforce|radeon|rx)\\b", wanted))
-    if gpu_query and re.search(r"\\b(bilgisayar|computer|sistem|system|pc)\\b", product):
+    gpu_query = bool(re.search(r"\b(rtx|gtx|geforce|radeon|rx)\b", wanted))
+    if gpu_query and re.search(r"\b(bilgisayar|computer|sistem|system|pc)\b", product):
         return False
 
     # RTX 5070 and RTX 5070 Ti are different products, including 5070Ti spelling.
-    query_ti = bool(re.search(r"(?:\\bti\\b|\\d{3,4}ti\\b)", wanted))
-    product_ti = bool(re.search(r"(?:\\bti\\b|\\d{3,4}ti\\b)", product))
-    if re.search(r"\\b(rtx|gtx|rx)\\s*\\d{3,4}\\b", wanted) and query_ti != product_ti:
+    query_ti = bool(re.search(r"(?:\bti\b|\d{3,4}ti\b)", wanted))
+    product_ti = bool(re.search(r"(?:\bti\b|\d{3,4}ti\b)", product))
+    if re.search(r"\b(rtx|gtx|rx)\s*\d{3,4}\b", wanted) and query_ti != product_ti:
         return False
     return True
 
