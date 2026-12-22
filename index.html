@@ -3,20 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PC Uyumluluk, Puanlama ve Darboğaz Testi</title>
-  <link rel="stylesheet" href="style.css">
+  <title>PC Uyumluluk &amp; Darboğaz Testi</title>
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
   <main>
-    <header>
-      <h1>PC Uyumluluk, Puanlama &amp; Darboğaz Testi</h1>
-      <p>Parçaları seç, sonucu anında gör</p>
-    </header>
-    <div class="g" id="pick"></div>
-    <div class="res">Hedef çözünürlük (darboğaz için): <span id="res"></span></div>
+    <h1>PC Uyumluluk &amp; Darboğaz Testi</h1>
+    <label class="panel only"><input type="checkbox" id="only"> Sadece uyumlu parçaları göster</label>
+    <div class="panel g" id="pick"></div>
+    <div class="res" id="res" role="group" aria-label="Hedef çözünürlük"></div>
     <div id="out" aria-live="polite"></div>
   </main>
-  <script src="data.js"></script>
-  <script src="app.js"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>
