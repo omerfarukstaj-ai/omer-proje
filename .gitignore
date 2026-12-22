@@ -17,3 +17,7 @@ backend/.env
 .idea/
 .DS_Store
 Thumbs.db
+
+# Local browser profile and app data
+backend/browser-profile/
+backend/data/
