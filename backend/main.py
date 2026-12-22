@@ -243,7 +243,7 @@ async def find_store_product_urls(query: str, domain: str) -> dict[str, Any]:
     found: dict[str, str] = {}
     diagnostics: dict[str, Any] = {"store": config["name"], "status": "not_started",
                                    "http_status": None, "candidate_links": 0, "matched_links": 0,
-                                   "search_url": config["search"].format(query=quote_plus(query)),
+                                   "search_url": config["search"],
                                    "attempted_urls": [], "attempted_statuses": []}
     try:
         if domain == "vatanbilgisayar.com":
