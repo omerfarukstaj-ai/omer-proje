@@ -20,6 +20,7 @@ from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, HttpUrl
+from playwright.async_api import async_playwright, BrowserContext
 
 load_dotenv()
 DATABASE_PATH = Path(os.getenv("DATABASE_PATH", "./prices.sqlite3"))
@@ -33,8 +34,30 @@ STORES = {
     "vatanbilgisayar.com": {"name": "Vatan Bilgisayar", "search": "https://www.vatanbilgisayar.com/arama/?q={query}"},
     "sinerji.gen.tr": {"name": "Sinerji", "search": "https://www.sinerji.gen.tr/search?search={query}"},
 }
-USER_AGENT = "Mozilla/5.0 (compatible; OmerProjePriceResearch/0.2; public product metadata reader)"
+USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36"
+USE_PLAYWRIGHT = os.getenv("USE_PLAYWRIGHT", "false").strip().lower() in {"1", "true", "yes"}
+PLAYWRIGHT_HEADLESS = os.getenv("PLAYWRIGHT_HEADLESS", "true").strip().lower() in {"1", "true", "yes"}
+BROWSER_PROFILE = Path(os.getenv("BROWSER_PROFILE", "./browser-profile"))
+playwright_manager = None
+browser_context: BrowserContext | None = None
 scheduler = AsyncIOScheduler()
+
+
+async def fetch_page_html(url: str, timeout_ms: int = 20000) -> tuple[str, int | None, str]:
+    """Read public store pages with a normal local Chromium browser when enabled."""
+    if USE_PLAYWRIGHT and browser_context is not None:
+        page = await browser_context.new_page()
+        try:
+            response = await page.goto(url, wait_until="domcontentloaded", timeout=timeout_ms)
+            await page.wait_for_timeout(1000)
+            return await page.content(), (response.status if response else None), page.url
+        finally:
+            await page.close()
+    timeout = httpx.Timeout(timeout_ms / 1000, connect=5.0)
+    async with httpx.AsyncClient(timeout=timeout, follow_redirects=True,
+                                 headers={"User-Agent": USER_AGENT, "Accept-Language": "tr-TR,tr;q=0.9"}) as client:
+        response = await client.get(url)
+        return response.text, response.status_code, str(response.url)
 
 
 def db() -> sqlite3.Connection:
@@ -217,80 +240,58 @@ def is_relevant_product(name: str, query: str) -> bool:
 
 async def find_store_product_urls(query: str, domain: str) -> dict[str, Any]:
     config = STORES[domain]
-    timeout = httpx.Timeout(12.0, connect=5.0)
     found: dict[str, str] = {}
     diagnostics: dict[str, Any] = {"store": config["name"], "status": "not_started",
                                    "http_status": None, "candidate_links": 0, "matched_links": 0,
                                    "search_url": config["search"].format(query=quote_plus(query))}
     try:
-        async with httpx.AsyncClient(timeout=timeout, follow_redirects=True,
-                                     headers={"User-Agent": USER_AGENT,
-                                              "Accept-Language": "tr-TR,tr;q=0.9",
-                                              "Accept": "text/html,application/xhtml+xml"}) as client:
-            search_urls = [config["search"].format(query=quote_plus(query))]
-            normalized_query = normalized_text(query)
-            # Verified category/filter pages are more reliable than guessed search routes.
-            if normalized_query in {"rtx 5070", "geforce rtx 5070"}:
-                if domain == "incehesap.com":
-                    search_urls.insert(0, "https://www.incehesap.com/ekran-karti-fiyatlari/ozellik-96566/")
-                elif domain == "itopya.com":
-                    search_urls.insert(0, "https://www.itopya.com/ekran-karti_k11?grafikislemcisi=geforce-rtx-5070-q7612")
-
-            response = None
-            for search_url in search_urls:
-                try:
-                    candidate_response = await client.get(search_url)
-                    diagnostics["http_status"] = candidate_response.status_code
-                    candidate_response.raise_for_status()
-                    if len(candidate_response.text) > 1000:
-                        response = candidate_response
-                        break
-                except httpx.HTTPError:
+        search_urls = [config["search"].format(query=quote_plus(query))]
+        if normalized_text(query) in {"rtx 5070", "geforce rtx 5070"}:
+            if domain == "incehesap.com":
+                search_urls.insert(0, "https://www.incehesap.com/ekran-karti-fiyatlari/ozellik-96566/")
+            elif domain == "itopya.com":
+                search_urls.insert(0, "https://www.itopya.com/ekran-karti_k11?grafikislemcisi=geforce-rtx-5070-q7612")
+        html, response_url = "", search_urls[0]
+        for search_url in search_urls:
+            try:
+                page_html, status, final_url = await fetch_page_html(search_url)
+                diagnostics["http_status"] = status
+                if status is not None and status >= 400:
                     continue
-            if response is None:
-                diagnostics["status"] = "search_page_unavailable"
-                return {"urls": [], "diagnostics": diagnostics}
-            soup = BeautifulSoup(response.text, "html.parser")
-
-            # Store templates vary: inspect image alt text and nearby product-card containers.
-            for anchor in soup.select("a[href]"):
-                href = urljoin(str(response.url), anchor.get("href", ""))
-                parsed = urlparse(href)
-                if not parsed.hostname or not (parsed.hostname == domain or parsed.hostname.endswith("." + domain)):
+                if len(page_html) > 500:
+                    html, response_url = page_html, final_url
+                    break
+            except Exception as exc:
+                diagnostics["last_error"] = type(exc).__name__
+        if not html:
+            diagnostics["status"] = "search_page_unavailable"
+            return {"urls": [], "diagnostics": diagnostics}
+        soup = BeautifulSoup(html, "html.parser")
+        for anchor in soup.select("a[href]"):
+            href = urljoin(response_url, anchor.get("href", ""))
+            parsed = urlparse(href)
+            if not parsed.hostname or not (parsed.hostname == domain or parsed.hostname.endswith("." + domain)):
+                continue
+            path = parsed.path.lower()
+            if path in {"", "/"} or any(x in path for x in ("/arama", "/search", "/kategori", "/category", "/sepet", "/cart", "/uye", "/login", "/hesabim", "/marka", "/blog")):
+                continue
+            diagnostics["candidate_links"] += 1
+            labels = [anchor.get_text(" ", strip=True), anchor.get("title", ""), anchor.get("aria-label", "")]
+            labels.extend(img.get("alt", "") for img in anchor.select("img[alt]"))
+            for node in [anchor, *list(anchor.parents)[:4]]:
+                if not hasattr(node, "get"):
                     continue
-                path = parsed.path.lower()
-                if path in {"", "/"} or any(x in path for x in (
-                    "/arama", "/search", "/kategori", "/category", "/sepet", "/cart",
-                    "/uye", "/login", "/hesabim", "/marka", "/blog"
-                )):
-                    continue
-                diagnostics["candidate_links"] += 1
-                labels = [anchor.get_text(" ", strip=True), anchor.get("title", ""),
-                          anchor.get("aria-label", "")]
-                labels.extend(img.get("alt", "") for img in anchor.select("img[alt]"))
-                for node in [anchor, *list(anchor.parents)[:4]]:
-                    if not hasattr(node, "get"):
-                        continue
-                    classes = " ".join(node.get("class", []))
-                    marker = (classes + " " + str(node.get("id", ""))).casefold()
-                    if any(word in marker for word in ("product", "urun", "item", "card", "listing")):
-                        labels.append(node.get_text(" ", strip=True)[:900])
-                if not is_relevant_product(" ".join(x for x in labels if x), query):
-                    continue
+                marker = (" ".join(node.get("class", [])) + " " + str(node.get("id", ""))).casefold()
+                if any(word in marker for word in ("product", "urun", "item", "card", "listing")):
+                    labels.append(node.get_text(" ", strip=True)[:900])
+            if is_relevant_product(" ".join(x for x in labels if x), query):
                 canonical = canonical_product_url(href)
                 found[canonical] = canonical
-
-            diagnostics["matched_links"] = len(found)
-            diagnostics["status"] = "matches_found" if found else "no_matching_product_links"
-    except httpx.TimeoutException:
-        diagnostics["status"] = "timeout"
-    except httpx.HTTPStatusError as exc:
-        diagnostics["status"] = "http_error"
-        diagnostics["http_status"] = exc.response.status_code
-    except httpx.HTTPError as exc:
-        diagnostics["status"] = "network_error:" + type(exc).__name__
-    except ValueError:
-        diagnostics["status"] = "invalid_response"
+        diagnostics["matched_links"] = len(found)
+        diagnostics["status"] = "matches_found" if found else "no_matching_product_links"
+    except Exception as exc:
+        diagnostics["status"] = "browser_or_network_error"
+        diagnostics["last_error"] = type(exc).__name__
     return {"urls": list(found.values())[:12], "diagnostics": diagnostics}
 
 
@@ -298,24 +299,20 @@ async def fetch_offer(url: str, query: str | None = None) -> dict[str, Any] | No
     store = store_for_url(url)
     if not store:
         return None
-    timeout = httpx.Timeout(12.0, connect=5.0)
     try:
-        async with httpx.AsyncClient(timeout=timeout, follow_redirects=True,
-                                     headers={"User-Agent": USER_AGENT}) as client:
-            response = await client.get(url)
-            response.raise_for_status()
-            final_url = canonical_product_url(str(response.url))
-            final_store = store_for_url(final_url)
-            if not final_store:
-                return None
-            parsed = parse_product_page(response.text, final_url, final_store)
-            for offer in parsed:
-                if query and not is_relevant_product(offer["product_name"], query):
-                    continue
-                return offer
+        html, status, final_url = await fetch_page_html(url)
+        if status is not None and status >= 400:
             return None
-    except (httpx.HTTPError, ValueError):
+        final_url = canonical_product_url(final_url)
+        final_store = store_for_url(final_url)
+        if not final_store:
+            return None
+        for offer in parse_product_page(html, final_url, final_store):
+            if not query or is_relevant_product(offer["product_name"], query):
+                return offer
+    except Exception:
         return None
+    return None
 
 
 def save_offer(offer: dict[str, Any]) -> None:
@@ -350,11 +347,26 @@ class TrackRequest(BaseModel):
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
+    global playwright_manager, browser_context
     init_db()
+    if USE_PLAYWRIGHT:
+        try:
+            playwright_manager = await async_playwright().start()
+            BROWSER_PROFILE.mkdir(parents=True, exist_ok=True)
+            browser_context = await playwright_manager.chromium.launch_persistent_context(
+                user_data_dir=str(BROWSER_PROFILE.resolve()), headless=PLAYWRIGHT_HEADLESS,
+                viewport={"width": 1440, "height": 1000}, locale="tr-TR", timezone_id="Europe/Istanbul")
+        except Exception as exc:
+            browser_context = None
+            print(f"Playwright başlatılamadı; HTTPX kullanılacak: {type(exc).__name__}")
     scheduler.add_job(refresh_tracked, "interval", hours=REFRESH_HOURS, id="refresh_prices", replace_existing=True)
     scheduler.start()
     yield
     scheduler.shutdown(wait=False)
+    if browser_context is not None:
+        await browser_context.close()
+    if playwright_manager is not None:
+        await playwright_manager.stop()
 
 
 app = FastAPI(title="Omer Proje - Donanım Fiyat API", version="0.2.0", lifespan=lifespan)
@@ -365,7 +377,7 @@ app.add_middleware(CORSMiddleware, allow_origins=origins, allow_methods=["GET", 
 @app.get("/health")
 def health():
     return {"status": "ok", "stores": [x["name"] for x in STORES.values()],
-            "ai": GEMINI_MODEL, "gemini_configured": bool(GEMINI_API_KEY)}
+            "ai": GEMINI_MODEL, "gemini_configured": bool(GEMINI_API_KEY), "browser_mode": "playwright" if browser_context is not None else "httpx"}
 
 
 @app.get("/api/search")
@@ -375,7 +387,11 @@ async def search_products(q: str = Query(min_length=2, max_length=100)):
     # Search all configured stores and normalized terms concurrently, with bounded timeouts.
     jobs = [(term, domain, find_store_product_urls(term, domain))
             for domain in STORES for term in terms]
-    batches = await asyncio.gather(*(job[2] for job in jobs), return_exceptions=True)
+    search_limit = asyncio.Semaphore(4)
+    async def limited_search(coro):
+        async with search_limit:
+            return await coro
+    batches = await asyncio.gather(*(limited_search(job[2]) for job in jobs), return_exceptions=True)
     urls: list[str] = []
     search_diagnostics: dict[str, dict[str, Any]] = {}
     for (_, domain, _), batch in zip(jobs, batches):
