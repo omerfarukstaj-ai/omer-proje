@@ -1,0 +1,52 @@
+// Backend adresini dağıtım ortamında window.PRICE_API_BASE ile tanımlayabilirsin.
+const API_BASE = (window.PRICE_API_BASE || "http://localhost:8000").replace(/\/$/, "");
+const form = document.querySelector("#search-form");
+const queryInput = document.querySelector("#query");
+const button = document.querySelector("#search-button");
+const statusEl = document.querySelector("#status");
+const resultsEl = document.querySelector("#results");
+const money = value => new Intl.NumberFormat("tr-TR", {style:"currency",currency:"TRY",maximumFractionDigits:2}).format(value);
+const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+form.addEventListener("submit", async event => {
+  event.preventDefault();
+  const query = queryInput.value.trim();
+  if (query.length < 2) return;
+  button.disabled = true;
+  button.textContent = "Aranıyor…";
+  statusEl.textContent = "Mağazalar aranıyor; ürün sayfalarındaki fiyat ve stok bilgileri kontrol ediliyor.";
+  resultsEl.replaceChildren();
+  try {
+    const response = await fetch(`${API_BASE}/api/search?q=${encodeURIComponent(query)}`);
+    const payload = await response.json();
+    if (!response.ok) throw new Error(payload.detail || "Arama servisi hata verdi.");
+    const offers = [...(payload.offers || [])].sort((a,b) => (a.price ?? Infinity) - (b.price ?? Infinity));
+    if (!offers.length) {
+      statusEl.textContent = payload.message || "Bu arama için okunabilir fiyat bulunamadı.";
+      return;
+    }
+    statusEl.textContent = `${offers.length} teklif bulundu. En düşük fiyat en üstte gösteriliyor.`;
+    const groups = new Map();
+    for (const offer of offers) {
+      const key = offer.product_name || query;
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(offer);
+    }
+    for (const [name, items] of groups) {
+      const section = document.createElement("section");
+      section.className = "result-group";
+      section.innerHTML = `<h2>${escapeHtml(name)}</h2>` + items.map(item => `
+        <article class="offer">
+          <div><h3>${escapeHtml(item.store)}</h3><div class="store">${item.availability ? escapeHtml(item.availability) : "Stok bilgisi belirtilmemiş"} · ${item.currency || "TRY"}</div></div>
+          <div class="price">${item.price == null ? "Fiyat yok" : money(item.price)}</div>
+          <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">Mağaza ürün sayfasını aç ↗</a>
+        </article>`).join("");
+      resultsEl.append(section);
+    }
+  } catch (error) {
+    statusEl.textContent = `Bağlantı kurulamadı: ${error.message}. Backend servisini çalıştırıp API adresini kontrol et.`;
+  } finally {
+    button.disabled = false;
+    button.textContent = "Fiyatları Ara";
+  }
+});
