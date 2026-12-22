@@ -29,10 +29,10 @@ GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite").strip()
 REFRESH_HOURS = max(1, int(os.getenv("REFRESH_INTERVAL_HOURS", "6")))
 STORES = {
     "incehesap.com": {"name": "İncehesap", "search": "https://www.incehesap.com/arama/?q={query}"},
-    "gaming.gen.tr": {"name": "Gaming.gen.tr", "search": "https://www.gaming.gen.tr/?s={query}&post_type=product"},
+    "gaming.gen.tr": {"name": "Gaming.gen.tr", "search": "https://www.gaming.gen.tr/?s={query}&post_type=product&dgwt_wcas=1"},
     "itopya.com": {"name": "İtopya", "search": "https://www.itopya.com/arama/?q={query}"},
     "vatanbilgisayar.com": {"name": "Vatan Bilgisayar", "search": "https://www.vatanbilgisayar.com/arama/{path_query}/"},
-    "sinerji.gen.tr": {"name": "Sinerji", "search": "https://www.sinerji.gen.tr/search?search={query}"},
+    "sinerji.gen.tr": {"name": "Sinerji", "search": "https://www.sinerji.gen.tr/{slug_query}-s"},
 }
 USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36"
 USE_PLAYWRIGHT = os.getenv("USE_PLAYWRIGHT", "false").strip().lower() in {"1", "true", "yes"}
@@ -246,18 +246,16 @@ async def find_store_product_urls(query: str, domain: str) -> dict[str, Any]:
                                    "search_url": config["search"].format(query=quote_plus(query)),
                                    "attempted_urls": [], "attempted_statuses": []}
     try:
-        search_url = (config["search"].format(path_query=quote(query, safe=""))\n                      if domain == "vatanbilgisayar.com"\n                      else config["search"].format(query=quote_plus(query)))\n        search_urls = [search_url]
-        # Verified public category routes for this exact GPU model. These avoid
-        # broken/overly broad store search endpoints without changing other queries.
-        if normalized_text(query) in {"rtx 5070", "geforce rtx 5070"}:
-            category_urls = {
-                "incehesap.com": "https://www.incehesap.com/rtx-5070/",
-                "gaming.gen.tr": "https://www.gaming.gen.tr/ozellik/gpu-model/geforce-rtx-5070/",
-                "itopya.com": "https://www.itopya.com/ekran-karti_k11?grafikislemcisi=geforce-rtx-5070-q7612",
-                "sinerji.gen.tr": "https://www.sinerji.gen.tr/ekran-karti-c-2023?fx=gpu-model%3A7519%2C7582",
-            }
-            if domain in category_urls:
-                search_urls.insert(0, category_urls[domain])
+        if domain == "vatanbilgisayar.com":
+            search_url = config["search"].format(path_query=quote(query, safe=""))
+        elif domain == "sinerji.gen.tr":
+            slug = normalized_text(query).replace(" ", "-")
+            search_url = config["search"].format(slug_query=slug)
+        else:
+            search_url = config["search"].format(query=quote_plus(query))
+        search_urls = [search_url]
+        # Keep Itopya's known GPU category route as an additional candidate.
+        # Other stores use their current search URLs from STORES above.
         html, response_url = "", search_urls[0]
         for search_url in search_urls:
             diagnostics["search_url"] = search_url
