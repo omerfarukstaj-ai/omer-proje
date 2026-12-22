@@ -6,6 +6,25 @@ const button = document.querySelector("#search-button");
 const statusEl = document.querySelector("#status");
 const resultsEl = document.querySelector("#results");
 const money = value => new Intl.NumberFormat("tr-TR", {style:"currency",currency:"TRY",maximumFractionDigits:2}).format(value);
+
+function renderStoreSearchLinks(diagnostics) {
+  const entries = Object.values(diagnostics || {}).filter(item => item.search_url);
+  if (!entries.length) return;
+  const wrap = document.createElement("div");
+  wrap.className = "store-search-fallback";
+  const heading = document.createElement("p");
+  heading.textContent = "Otomatik erişilemeyen mağazalarda aramayı doğrudan aç:";
+  wrap.append(heading);
+  for (const item of entries) {
+    const link = document.createElement("a");
+    link.href = item.search_url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = item.store + " mağazasında ara";
+    wrap.append(link);
+  }
+  resultsEl.append(wrap);
+}
 const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 form.addEventListener("submit", async event => {
@@ -22,6 +41,7 @@ form.addEventListener("submit", async event => {
     if (!response.ok) throw new Error(payload.detail || "Arama servisi hata verdi.");
     const offers = [...(payload.offers || [])].sort((a,b) => (a.price ?? Infinity) - (b.price ?? Infinity));
     const diagnostics = payload.store_diagnostics || {};
+    renderStoreSearchLinks(diagnostics);
     const storeSummary = Object.values(diagnostics)
       .map(item => `${item.store}: ${item.status}${item.http_status ? ` (HTTP ${item.http_status})` : ""}`)
       .join(" · ");
