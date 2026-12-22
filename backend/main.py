@@ -306,25 +306,66 @@ async def find_store_product_urls(query: str, domain: str) -> dict[str, Any]:
     return {"urls": list(found.values())[:12], "diagnostics": diagnostics}
 
 
-async def fetch_offer(url: str, query: str | None = None) -> dict[str, Any] | None:
+async def inspect_offer(url: str, query: str | None = None) -> tuple[dict[str, Any] | None, dict[str, Any]]:
     store = store_for_url(url)
+    diagnostic: dict[str, Any] = {
+        "store": store, "url": url, "status": "not_started",
+        "http_status": None, "html_length": 0,
+        "jsonld_blocks": 0, "product_nodes": 0, "offers_with_price": 0,
+        "rejected_by_query": 0,
+    }
     if not store:
-        return None
+        diagnostic["status"] = "unsupported_domain"
+        return None, diagnostic
     try:
         html, status, final_url = await fetch_page_html(url)
+        diagnostic["http_status"] = status
+        diagnostic["final_url"] = canonical_product_url(final_url)
+        diagnostic["html_length"] = len(html)
         if status is not None and status >= 400:
-            return None
+            diagnostic["status"] = "product_page_http_error"
+            return None, diagnostic
         final_url = canonical_product_url(final_url)
         final_store = store_for_url(final_url)
         if not final_store:
-            return None
-        for offer in parse_product_page(html, final_url, final_store):
+            diagnostic["status"] = "redirected_outside_supported_stores"
+            return None, diagnostic
+        soup = BeautifulSoup(html, "html.parser")
+        scripts = soup.select('script[type="application/ld+json"]')
+        diagnostic["jsonld_blocks"] = len(scripts)
+        offers = parse_product_page(html, final_url, final_store)
+        diagnostic["product_nodes"] = sum(
+            1 for script in scripts
+            for node in _safe_jsonld_nodes(script.string or script.get_text())
+        )
+        diagnostic["offers_with_price"] = len(offers)
+        for offer in offers:
             if not query or is_relevant_product(offer["product_name"], query):
-                return offer
-    except Exception:
-        return None
-    return None
+                diagnostic["status"] = "offer_found"
+                return offer, diagnostic
+            diagnostic["rejected_by_query"] += 1
+        diagnostic["status"] = (
+            "query_mismatch" if diagnostic["offers_with_price"]
+            else "no_product_jsonld" if not scripts
+            else "no_offer_price"
+        )
+        return None, diagnostic
+    except Exception as exc:
+        diagnostic["status"] = "product_page_error"
+        diagnostic["error"] = type(exc).__name__
+        return None, diagnostic
 
+
+def _safe_jsonld_nodes(raw: str):
+    try:
+        yield from iter_jsonld(json.loads(raw))
+    except (json.JSONDecodeError, TypeError):
+        return
+
+
+async def fetch_offer(url: str, query: str | None = None) -> dict[str, Any] | None:
+    offer, _ = await inspect_offer(url, query)
+    return offer
 
 def save_offer(offer: dict[str, Any]) -> None:
     with db() as conn:
@@ -395,44 +436,110 @@ def health():
 async def search_products(q: str = Query(min_length=2, max_length=100)):
     query = q.strip()
     terms = await gemini_search_terms(query)
-    # Search all configured stores and normalized terms concurrently, with bounded timeouts.
     jobs = [(term, domain, find_store_product_urls(term, domain))
             for domain in STORES for term in terms]
-    search_limit = asyncio.Semaphore(4)
+    # Keep store traffic deliberately low; aggressive parallel requests can trigger blocks.
+    search_limit = asyncio.Semaphore(2)
     async def limited_search(coro):
         async with search_limit:
             return await coro
     batches = await asyncio.gather(*(limited_search(job[2]) for job in jobs), return_exceptions=True)
-    urls: list[str] = []
+
+    urls_by_store: dict[str, list[str]] = {item["name"]: [] for item in STORES.values()}
     search_diagnostics: dict[str, dict[str, Any]] = {}
-    for (_, domain, _), batch in zip(jobs, batches):
+    for (term, domain, _), batch in zip(jobs, batches):
         store_name = STORES[domain]["name"]
+        if store_name not in search_diagnostics:
+            search_diagnostics[store_name] = {
+                "store": store_name, "status": "search_not_completed",
+                "search_attempts": [], "attempted_urls": [],
+                "attempted_statuses": [], "candidate_links": 0,
+                "matched_links": 0,
+            }
+        diag = search_diagnostics[store_name]
         if isinstance(batch, dict):
-            urls.extend(batch["urls"])
             current = batch["diagnostics"]
-            previous = search_diagnostics.get(store_name)
-            if previous is None or current.get("matched_links", 0) > previous.get("matched_links", 0):
-                search_diagnostics[store_name] = current
+            diag["search_attempts"].append({
+                "term": term, "status": current.get("status"),
+                "http_status": current.get("http_status"),
+                "search_url": current.get("search_url"),
+                "candidate_links": current.get("candidate_links", 0),
+                "matched_links": current.get("matched_links", 0),
+                "attempted_statuses": current.get("attempted_statuses", []),
+                "last_error": current.get("last_error"),
+            })
+            diag["attempted_urls"].extend(current.get("attempted_urls", []))
+            diag["attempted_statuses"].extend(current.get("attempted_statuses", []))
+            diag["candidate_links"] += current.get("candidate_links", 0)
+            diag["matched_links"] += current.get("matched_links", 0)
+            urls_by_store[store_name].extend(batch["urls"])
         else:
-            search_diagnostics[store_name] = {"store": store_name, "status": "search_failed",
-                                              "error": type(batch).__name__}
-    urls = list(dict.fromkeys(canonical_product_url(url) for url in urls))[:40]
+            diag["search_attempts"].append({
+                "term": term, "status": "search_failed",
+                "error": type(batch).__name__,
+            })
 
-    semaphore = asyncio.Semaphore(8)
+    all_urls: list[str] = []
+    url_owner: dict[str, str] = {}
+    for store_name, store_urls in urls_by_store.items():
+        for url in store_urls:
+            canonical = canonical_product_url(url)
+            if canonical not in url_owner:
+                url_owner[canonical] = store_name
+                all_urls.append(canonical)
+    all_urls = all_urls[:60]
+
+    fetch_limit = asyncio.Semaphore(2)
     async def limited_fetch(url: str):
-        async with semaphore:
-            return await fetch_offer(url, query)
+        async with fetch_limit:
+            result = await inspect_offer(url, query)
+            await asyncio.sleep(0.25)
+            return result
+    fetch_results = await asyncio.gather(
+        *(limited_fetch(url) for url in all_urls), return_exceptions=True
+    )
 
-    results = await asyncio.gather(*(limited_fetch(url) for url in urls), return_exceptions=True)
-    offers = [
-        item for item in results
-        if isinstance(item, dict)
-        and item.get("price") is not None
-        and is_relevant_product(str(item.get("product_name", "")), query)
-    ]
-    # De-duplicate the same store/product even if search pages expose tracking variants.
+    offers: list[dict[str, Any]] = []
+    for url, result in zip(all_urls, fetch_results):
+        store_name = url_owner.get(url) or store_for_url(url) or "Unknown"
+        diag = search_diagnostics.setdefault(store_name, {
+            "store": store_name, "search_attempts": [], "attempted_urls": [],
+            "attempted_statuses": [], "candidate_links": 0, "matched_links": 0,
+        })
+        if "product_pages" not in diag:
+            diag["product_pages"] = []
+        if isinstance(result, tuple):
+            offer, page_diag = result
+            diag["product_pages"].append(page_diag)
+            if offer:
+                offers.append(offer)
+        else:
+            diag["product_pages"].append({
+                "url": url, "status": "product_fetch_exception",
+                "error": type(result).__name__,
+            })
+
+    for store_name, diag in search_diagnostics.items():
+        pages = diag.get("product_pages", [])
+        diag["product_pages_checked"] = len(pages)
+        diag["offers_found"] = sum(1 for page in pages if page.get("status") == "offer_found")
+        diag["product_http_errors"] = sum(1 for page in pages if page.get("status") == "product_page_http_error")
+        diag["jsonld_missing"] = sum(1 for page in pages if page.get("status") == "no_product_jsonld")
+        diag["jsonld_without_price"] = sum(1 for page in pages if page.get("status") == "no_offer_price")
+        diag["query_mismatches"] = sum(1 for page in pages if page.get("status") == "query_mismatch")
+        diag["product_page_errors"] = sum(1 for page in pages if page.get("status") in {"product_page_error", "product_fetch_exception"})
+        attempts = diag.get("search_attempts", [])
+        diag["status"] = (
+            "offers_found" if diag["offers_found"] else
+            "product_pages_no_valid_offer" if pages else
+            "search_page_unavailable" if attempts and all(x.get("status") == "search_page_unavailable" for x in attempts) else
+            "no_matching_product_links" if attempts else "search_failed"
+        )
+
     unique: dict[tuple[str, str], dict[str, Any]] = {}
     for offer in offers:
+        if offer.get("price") is None or not is_relevant_product(str(offer.get("product_name", "")), query):
+            continue
         key = (offer["store"], normalized_text(offer["product_name"]))
         current = unique.get(key)
         if current is None or offer["price"] < current["price"]:
@@ -448,12 +555,11 @@ async def search_products(q: str = Query(min_length=2, max_length=100)):
         "search_terms": terms,
         "stores_checked": list(store_counts.keys()),
         "store_results": store_counts,
-        "candidate_pages": len(urls),
+        "candidate_pages": len(all_urls),
         "store_diagnostics": search_diagnostics,
         "offers": offers,
-        "message": "Eşleşen ürünlerde doğrulanabilir fiyat bulunamadı. Mağaza arama sayfaları veya JSON-LD verileri erişime kapalı olabilir." if not offers else None
+        "message": "Arama ve ürün sayfası aşamalarında doğrulanabilir fiyat bulunamadı. Ayrıntılı mağaza teşhislerini kontrol et." if not offers else None
     }
-
 
 @app.post("/api/track")
 async def track_product(request: TrackRequest):
