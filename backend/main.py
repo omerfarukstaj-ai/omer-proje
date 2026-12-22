@@ -223,10 +223,29 @@ async def find_store_product_urls(query: str, domain: str) -> dict[str, Any]:
                                      headers={"User-Agent": USER_AGENT,
                                               "Accept-Language": "tr-TR,tr;q=0.9",
                                               "Accept": "text/html,application/xhtml+xml"}) as client:
-            search_url = config["search"].format(query=quote_plus(query))
-            response = await client.get(search_url)
-            diagnostics["http_status"] = response.status_code
-            response.raise_for_status()
+            search_urls = [config["search"].format(query=quote_plus(query))]
+            normalized_query = normalized_text(query)
+            # Verified category/filter pages are more reliable than guessed search routes.
+            if normalized_query in {"rtx 5070", "geforce rtx 5070"}:
+                if domain == "incehesap.com":
+                    search_urls.insert(0, "https://www.incehesap.com/ekran-karti-fiyatlari/ozellik-96566/")
+                elif domain == "itopya.com":
+                    search_urls.insert(0, "https://www.itopya.com/ekran-karti_k11?grafikislemcisi=geforce-rtx-5070-q7612")
+
+            response = None
+            for search_url in search_urls:
+                try:
+                    candidate_response = await client.get(search_url)
+                    diagnostics["http_status"] = candidate_response.status_code
+                    candidate_response.raise_for_status()
+                    if len(candidate_response.text) > 1000:
+                        response = candidate_response
+                        break
+                except httpx.HTTPError:
+                    continue
+            if response is None:
+                diagnostics["status"] = "search_page_unavailable"
+                return {"urls": [], "diagnostics": diagnostics}
             soup = BeautifulSoup(response.text, "html.parser")
 
             # Store templates vary: inspect image alt text and nearby product-card containers.
