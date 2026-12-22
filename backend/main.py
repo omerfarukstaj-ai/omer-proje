@@ -10,7 +10,7 @@ from datetime import datetime, timezone
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from typing import Any
-from urllib.parse import urlparse
+from urllib.parse import urljoin, urlparse, quote_plus
 from uuid import uuid4
 
 import httpx
@@ -23,16 +23,17 @@ from pydantic import BaseModel, HttpUrl
 
 load_dotenv()
 DATABASE_PATH = Path(os.getenv("DATABASE_PATH", "./prices.sqlite3"))
-BRAVE_API_KEY = os.getenv("BRAVE_SEARCH_API_KEY", "").strip()
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite").strip()
 REFRESH_HOURS = max(1, int(os.getenv("REFRESH_INTERVAL_HOURS", "6")))
 STORES = {
-    "incehesap.com": "İncehesap",
-    "gaming.gen.tr": "Gaming.gen.tr",
-    "itopya.com": "İtopya",
-    "vatanbilgisayar.com": "Vatan Bilgisayar",
-    "sinerji.gen.tr": "Sinerji",
+    "incehesap.com": {"name": "İncehesap", "search": "https://www.incehesap.com/arama/?q={query}"},
+    "gaming.gen.tr": {"name": "Gaming.gen.tr", "search": "https://www.gaming.gen.tr/?s={query}&post_type=product"},
+    "itopya.com": {"name": "İtopya", "search": "https://www.itopya.com/arama/?q={query}"},
+    "vatanbilgisayar.com": {"name": "Vatan Bilgisayar", "search": "https://www.vatanbilgisayar.com/arama/?q={query}"},
+    "sinerji.gen.tr": {"name": "Sinerji", "search": "https://www.sinerji.gen.tr/search?search={query}"},
 }
-USER_AGENT = "OmerProjePriceResearch/0.1 (+public product metadata reader)"
+USER_AGENT = "Mozilla/5.0 (compatible; OmerProjePriceResearch/0.2; public product metadata reader)"
 scheduler = AsyncIOScheduler()
 
 
@@ -59,12 +60,12 @@ def init_db() -> None:
 
 def store_for_url(url: str) -> str | None:
     parsed = urlparse(url)
-    if parsed.scheme != "https" or not parsed.hostname:
+    if parsed.scheme not in {"https", "http"} or not parsed.hostname:
         return None
     host = parsed.hostname.lower().rstrip(".")
-    for domain, name in STORES.items():
+    for domain, data in STORES.items():
         if host == domain or host.endswith("." + domain):
-            return name
+            return data["name"]
     return None
 
 
@@ -105,9 +106,9 @@ def parse_product_page(html: str, url: str, store: str) -> list[dict[str, Any]]:
             node_type = node.get("@type", [])
             if isinstance(node_type, str):
                 node_type = [node_type]
-            if not any(t.lower() in {"product", "individualproduct"} for t in node_type):
+            if not any(str(t).lower() in {"product", "individualproduct"} for t in node_type):
                 continue
-            name = node.get("name") or soup.title.get_text(" ", strip=True) if soup.title else node.get("name")
+            name = node.get("name") or (soup.title.get_text(" ", strip=True) if soup.title else "Ürün")
             raw_offers = node.get("offers", [])
             if isinstance(raw_offers, dict):
                 raw_offers = [raw_offers]
@@ -129,13 +130,82 @@ def parse_product_page(html: str, url: str, store: str) -> list[dict[str, Any]]:
     return offers
 
 
+async def gemini_search_terms(query: str) -> list[str]:
+    """Gemini only normalizes/expands the user's query; it does not invent products or prices."""
+    if not GEMINI_API_KEY:
+        raise HTTPException(status_code=503, detail="GEMINI_API_KEY ayarlanmamış. Render Environment bölümüne Gemini API anahtarını ekle.")
+    prompt = (
+        "Bir Türkiye bilgisayar donanımı ürün arama yardımcısısın. Kullanıcı sorgusunu mağaza içi aramada "
+        "kullanılacak en fazla 3 kısa Türkçe/teknik arama ifadesine dönüştür. Marka/model/VRAM gibi "
+        "ayırt edici özellikleri koru; yeni ürün modeli uydurma. Sadece JSON döndür: "
+        '{"queries":["..."]}. Kullanıcı sorgusu: ' + json.dumps(query, ensure_ascii=False)
+    )
+    endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent"
+    headers = {"x-goog-api-key": GEMINI_API_KEY, "Content-Type": "application/json"}
+    body = {
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": {"temperature": 0.1, "responseMimeType": "application/json",
+                             "responseSchema": {"type": "OBJECT", "properties": {
+                                 "queries": {"type": "ARRAY", "items": {"type": "STRING"}}},
+                                 "required": ["queries"]}}
+    }
+    try:
+        async with httpx.AsyncClient(timeout=20.0) as client:
+            response = await client.post(endpoint, headers=headers, json=body)
+            if response.status_code == 429:
+                raise HTTPException(status_code=429, detail="Gemini ücretsiz kota sınırına ulaşıldı. Biraz sonra tekrar dene.")
+            if response.status_code in (400, 403, 404):
+                raise HTTPException(status_code=502, detail=f"Gemini API isteği reddedildi (HTTP {response.status_code}). GEMINI_MODEL ve API erişimini kontrol et.")
+            response.raise_for_status()
+            payload = response.json()
+        text = payload["candidates"][0]["content"]["parts"][0]["text"]
+        parsed = json.loads(text)
+        terms = [str(x).strip()[:100] for x in parsed.get("queries", []) if str(x).strip()]
+        return list(dict.fromkeys([query, *terms]))[:3]
+    except HTTPException:
+        raise
+    except (httpx.HTTPError, KeyError, IndexError, json.JSONDecodeError, TypeError):
+        # Search remains usable with the original query if AI parsing is temporarily unavailable.
+        return [query]
+
+
+async def find_store_product_urls(query: str) -> list[str]:
+    found: list[str] = []
+    timeout = httpx.Timeout(15.0, connect=7.0)
+    async with httpx.AsyncClient(timeout=timeout, follow_redirects=True,
+                                 headers={"User-Agent": USER_AGENT, "Accept-Language": "tr-TR,tr;q=0.9"}) as client:
+        for domain, config in STORES.items():
+            for term in [query]:
+                search_url = config["search"].format(query=quote_plus(term))
+                try:
+                    response = await client.get(search_url)
+                    if response.status_code >= 400:
+                        continue
+                    soup = BeautifulSoup(response.text, "html.parser")
+                    for anchor in soup.select("a[href]"):
+                        href = urljoin(str(response.url), anchor.get("href", ""))
+                        parsed = urlparse(href)
+                        if not parsed.hostname or not (parsed.hostname == domain or parsed.hostname.endswith("." + domain)):
+                            continue
+                        path = parsed.path.lower()
+                        if path in {"", "/"} or any(x in path for x in ("/arama", "/search", "/kategori", "/category", "/sepet", "/cart", "/uye", "/login")):
+                            continue
+                        if href.split("#")[0] not in found:
+                            found.append(href.split("#")[0])
+                    break
+                except httpx.HTTPError:
+                    continue
+    return found[:30]
+
+
 async def fetch_offer(url: str) -> dict[str, Any] | None:
     store = store_for_url(url)
     if not store:
         return None
-    timeout = httpx.Timeout(12.0, connect=6.0)
+    timeout = httpx.Timeout(15.0, connect=7.0)
     try:
-        async with httpx.AsyncClient(timeout=timeout, follow_redirects=True, headers={"User-Agent": USER_AGENT}) as client:
+        async with httpx.AsyncClient(timeout=timeout, follow_redirects=True,
+                                     headers={"User-Agent": USER_AGENT}) as client:
             response = await client.get(url)
             response.raise_for_status()
             final_url = str(response.url)
@@ -146,26 +216,6 @@ async def fetch_offer(url: str) -> dict[str, Any] | None:
             return parsed[0] if parsed else None
     except (httpx.HTTPError, ValueError):
         return None
-
-
-async def search_brave(query: str) -> list[str]:
-    if not BRAVE_API_KEY:
-        raise HTTPException(status_code=503, detail="BRAVE_SEARCH_API_KEY ayarlanmamış. backend/.env dosyasına API anahtarı ekle.")
-    domains = " OR ".join(f"site:{domain}" for domain in STORES)
-    headers = {"Accept": "application/json", "X-Subscription-Token": BRAVE_API_KEY}
-    params = {"q": f"{query} ({domains})", "count": 20, "country": "TR", "search_lang": "tr"}
-    async with httpx.AsyncClient(timeout=15.0, headers=headers) as client:
-        response = await client.get("https://api.search.brave.com/res/v1/web/search", params=params)
-        if response.status_code == 429:
-            raise HTTPException(status_code=429, detail="Arama sağlayıcısı istek sınırına ulaştı. Biraz sonra tekrar dene.")
-        response.raise_for_status()
-        payload = response.json()
-    urls = []
-    for item in payload.get("web", {}).get("results", []):
-        candidate = item.get("url")
-        if candidate and store_for_url(candidate) and candidate not in urls:
-            urls.append(candidate)
-    return urls[:15]
 
 
 def save_offer(offer: dict[str, Any]) -> None:
@@ -207,23 +257,27 @@ async def lifespan(_: FastAPI):
     scheduler.shutdown(wait=False)
 
 
-app = FastAPI(title="Omer Proje - Donanım Fiyat API", version="0.1.0", lifespan=lifespan)
+app = FastAPI(title="Omer Proje - Donanım Fiyat API", version="0.2.0", lifespan=lifespan)
 origins = [x.strip() for x in os.getenv("CORS_ORIGINS", "http://localhost:5500,http://127.0.0.1:5500").split(",") if x.strip()]
 app.add_middleware(CORSMiddleware, allow_origins=origins, allow_methods=["GET", "POST"], allow_headers=["Content-Type"])
 
 
 @app.get("/health")
 def health():
-    return {"status": "ok", "stores": list(STORES.values())}
+    return {"status": "ok", "stores": [x["name"] for x in STORES.values()],
+            "ai": GEMINI_MODEL, "gemini_configured": bool(GEMINI_API_KEY)}
 
 
 @app.get("/api/search")
 async def search_products(q: str = Query(min_length=2, max_length=100)):
-    try:
-        urls = await search_brave(q.strip())
-    except httpx.HTTPStatusError as exc:
-        raise HTTPException(status_code=502, detail=f"Arama sağlayıcısı HTTP {exc.response.status_code} döndürdü.") from exc
-    semaphore = asyncio.Semaphore(5)
+    terms = await gemini_search_terms(q.strip())
+    urls: list[str] = []
+    for term in terms:
+        urls.extend(await find_store_product_urls(term))
+        if len(set(urls)) >= 30:
+            break
+    urls = list(dict.fromkeys(urls))[:30]
+    semaphore = asyncio.Semaphore(6)
 
     async def limited_fetch(url: str):
         async with semaphore:
@@ -234,7 +288,8 @@ async def search_products(q: str = Query(min_length=2, max_length=100)):
     offers.sort(key=lambda item: item["price"])
     for offer in offers:
         save_offer(offer)
-    return {"query": q, "offers": offers, "message": "Yapılandırılmış fiyat verisi bulunamadı." if not offers else None}
+    return {"query": q, "search_terms": terms, "offers": offers,
+            "message": "Mağaza arama sayfalarından ürün bulundu ancak okunabilir JSON-LD fiyat verisi alınamadı." if not offers else None}
 
 
 @app.post("/api/track")
