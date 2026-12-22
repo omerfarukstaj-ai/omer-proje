@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: omer-proje-price-api
+    runtime: python
+    plan: free
+    region: frankfurt
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: BRAVE_SEARCH_API_KEY
+        sync: false
+      - key: CORS_ORIGINS
+        value: "*"
+      - key: REFRESH_INTERVAL_HOURS
+        value: "6"
+      - key: DATABASE_PATH
+        value: "./prices.sqlite3"
