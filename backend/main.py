@@ -156,7 +156,7 @@ def parse_product_page(html: str, url: str, store: str) -> list[dict[str, Any]]:
 async def gemini_search_terms(query: str) -> list[str]:
     """Gemini only normalizes/expands the user's query; it does not invent products or prices."""
     if not GEMINI_API_KEY:
-        raise HTTPException(status_code=503, detail="GEMINI_API_KEY ayarlanmamış. Render Environment bölümüne Gemini API anahtarını ekle.")
+        raise HTTPException(status_code=503, detail="GEMINI_API_KEY ayarlanmamış. backend/.env dosyasına Gemini API anahtarını ekle.")
     prompt = (
         "Bir Türkiye bilgisayar donanımı ürün arama yardımcısısın. Kullanıcı sorgusunu mağaza içi aramada "
         "kullanılacak en fazla 3 kısa Türkçe/teknik arama ifadesine dönüştür. Marka/model/VRAM gibi "
