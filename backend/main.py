@@ -220,7 +220,8 @@ async def find_store_product_urls(query: str, domain: str) -> dict[str, Any]:
     timeout = httpx.Timeout(12.0, connect=5.0)
     found: dict[str, str] = {}
     diagnostics: dict[str, Any] = {"store": config["name"], "status": "not_started",
-                                   "http_status": None, "candidate_links": 0, "matched_links": 0}
+                                   "http_status": None, "candidate_links": 0, "matched_links": 0,
+                                   "search_url": config["search"].format(query=quote_plus(query))}
     try:
         async with httpx.AsyncClient(timeout=timeout, follow_redirects=True,
                                      headers={"User-Agent": USER_AGENT,
