@@ -1,0 +1,26 @@
+:root{color-scheme:dark;--bg:#0f172a;--card:#1e293b;--in:#0f172a;--line:#475569;--fg:#f1f5f9;--mut:#94a3b8;--ac:#38bdf8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 system-ui,Segoe UI,sans-serif;padding:env(safe-area-inset-top,0) 12px env(safe-area-inset-bottom,0)}
+main{max-width:632px;margin:12px auto;background:var(--card);border:1px solid #334155;border-radius:16px;padding:24px}
+h1{margin:0;text-align:center;color:var(--ac);font-size:21px}header p{margin:4px 0 22px;text-align:center;color:var(--mut)}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px 14px}
+label{font-weight:600;font-size:13px;display:grid;gap:5px;min-width:0}
+input,select{width:100%;background:var(--in);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:9px;font:inherit;font-weight:400}
+input{padding:5px 9px;font-size:12px}
+:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+.res{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0}
+button{background:var(--in);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font:600 13px system-ui;cursor:pointer}
+button[aria-pressed=true]{background:#0284c7;border-color:var(--ac)}
+.box{border:1px solid;border-left-width:5px;border-radius:12px;padding:14px 16px;margin-top:16px}
+.box b.h{display:block;font-size:15px;margin-bottom:4px}
+.ok{border-color:#22c55e;background:#12352b;color:#bbf7d0}
+.warn{border-color:#f59e0b;background:#3f3629;color:#fde68a}
+.bad{border-color:#ef4444;background:#3d2735;color:#fecaca}
+.score{background:var(--in);border:1px solid #334155;border-radius:12px;padding:16px;margin-top:16px}
+.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #334155;padding-bottom:10px;margin-bottom:6px;color:var(--mut)}
+.n{font-size:32px;font-weight:800;color:var(--ac)}
+.badge{background:#0284c7;color:#fff;border-radius:99px;padding:5px 14px;font-weight:700}
+.row{display:flex;justify-content:space-between;margin-top:8px;font-size:12px}
+.bar{height:6px;background:var(--card);border-radius:9px}
+.bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#0284c7,var(--ac))}
+small{display:block;color:var(--mut);margin-top:10px}hr{border:0;border-top:1px solid #ffffff22}
+.box small.psu{color:inherit;font-weight:600}

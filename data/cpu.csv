@@ -1,0 +1,515 @@
+﻿name,brand,socket,speed,core_count,thread_count,power,cache,score
+Intel Core i3-7350K 4.2 GHz Dual-Core Processor (BX80677I37350K),Intel,LGA 1151,4.2,2,4,50,,22
+Intel Core i3-7100 3.9 GHz Dual-Core Processor (BX80677I37100),Intel,LGA 1151,3.9,2,4,50,,22
+Intel Core i3-7320 4.1 GHz Dual-Core Processor (BX80677I37320),Intel,LGA 1151,4.1,2,4,50,,22
+Intel Core i3-7100 3.9 GHz Dual-Core OEM/Tray Processor (CM8067703014612),Intel,LGA 1151,3.9,2,4,50,,22
+Intel Core i3-7100T 3.4 GHz Dual-Core OEM/Tray Processor (CM8067703015913),Intel,LGA 1151,3.4,2,4,50,3.0,18
+Intel Core i3-7300 4 GHz Dual-Core Processor (BX80677I37300),Intel,LGA 1151,4.0,2,4,50,,22
+Intel Core i3-7100T 3.4 GHz Dual-Core Processor (BX80677I37100T),Intel,LGA 1151,3.4,2,4,50,3.0,18
+Intel Core i3-7350K 4.2 GHz Dual-Core OEM/Tray Processor (CM8067703014431),Intel,LGA 1151,4.2,2,4,50,,22
+Intel Core i3-7300T 3.5 GHz Dual-Core Processor (BX80677I37300T),Intel,LGA 1151,3.5,2,4,50,,18
+Intel Core i3-7101TE 3.4 GHz Dual-Core OEM/Tray Processor (CM8067702867061),Intel,LGA 1151,3.4,2,4,50,,22
+Intel Core i3-7300T 3.5 GHz Dual-Core Processor (BXC80677I37300T),Intel,LGA 1151,3.5,2,4,50,,18
+Intel Core i3-7300T 3.5 GHz Dual-Core OEM/Tray Processor (CM8067703015810),Intel,LGA 1151,3.5,2,4,50,,18
+Intel Core i3-7100T 3.4 GHz Dual-Core Processor (BXC80677I37100T),Intel,LGA 1151,3.4,2,4,50,3.0,18
+Intel Core i3-7300 4 GHz Dual-Core OEM/Tray Processor (CM8067703014426),Intel,LGA 1151,4.0,2,4,50,,22
+Intel Core i3-7320 4.1 GHz Dual-Core OEM/Tray Processor (CM8067703014425),Intel,LGA 1151,4.1,2,4,50,,22
+Intel Core i5-7400 3 GHz Quad-Core Processor (BX80677I57400),Intel,LGA 1151,3.0,4,4,50,6.0,25
+Intel Core i5-7500 3.4 GHz Quad-Core Processor (BX80677I57500),Intel,LGA 1151,3.4,4,4,50,6.0,25
+Intel Core i5-7600K 3.8 GHz Quad-Core Processor (BX80677I57600K),Intel,LGA 1151,3.8,4,4,50,6.0,25
+Intel Core i5-7600 3.5 GHz Quad-Core Processor (BX80677I57600),Intel,LGA 1151,3.5,4,4,50,6.0,25
+Intel Core i5-7640X 4 GHz Quad-Core Processor (BX80677I57640X),Intel,LGA 1151,4.0,4,4,50,6.0,25
+Intel Core i5-750 2.66 GHz Quad-Core Processor (BX80605I5750),Intel,LGA 1151,2.66,4,4,50,,15
+Intel Core i5-7400 3 GHz Quad-Core OEM/Tray Processor (CM8067702867050),Intel,LGA 1151,3.0,4,4,50,6.0,25
+Intel Core i5-7500 3.4 GHz Quad-Core OEM/Tray Processor (CM8067702868012),Intel,LGA 1151,3.4,4,4,50,6.0,25
+Intel Core i5-7600K 3.8 GHz Quad-Core OEM/Tray Processor (CM8067702868219),Intel,LGA 1151,3.8,4,4,50,6.0,25
+Intel Core i5-7500T 2.7 GHz Quad-Core OEM/Tray Processor (CM8067702868115),Intel,LGA 1151,2.7,4,4,50,6.0,21
+Intel Core i5-760 2.8 GHz Quad-Core Processor (BX80605I5760),Intel,LGA 1151,2.8,4,4,50,,15
+Intel Core i5-7600T 2.8 GHz Quad-Core Processor (BX80677I57600T),Intel,LGA 1151,2.8,4,4,50,6.0,21
+Intel Core i5-7600 3.5 GHz Quad-Core OEM/Tray Processor (CM8067702868011),Intel,LGA 1151,3.5,4,4,50,6.0,25
+Intel Core i5-7400T 2.4 GHz Quad-Core Processor (BX80677I57400T),Intel,LGA 1151,2.4,4,4,50,6.0,21
+Intel Core i5-7400T 2.4 GHz Quad-Core OEM/Tray Processor (CM8067702867915),Intel,LGA 1151,2.4,4,4,50,6.0,21
+Intel Core i5-7600T 2.8 GHz Quad-Core OEM/Tray Processor (CM8067702868117),Intel,LGA 1151,2.8,4,4,50,6.0,21
+Intel Core i5-750 2.66 GHz Quad-Core OEM/Tray Processor (BV80605001911AP),Intel,LGA 1151,2.66,4,4,50,,15
+Intel Core i5-7500T 2.7 GHz Quad-Core Processor (BX80677I57500T),Intel,LGA 1151,2.7,4,4,50,6.0,21
+Intel Core i5-7640X 4 GHz Quad-Core OEM/Tray Processor (CM8067702868730),Intel,LGA 1151,4.0,4,4,50,6.0,25
+Intel Core i5-750S 2.4 GHz Quad-Core Processor (BX80605I5750S),Intel,LGA 1151,2.4,4,4,50,,15
+Intel Core i5-7400T 2.4 GHz Quad-Core Processor (BXC80677I57400T),Intel,LGA 1151,2.4,4,4,50,6.0,21
+Intel Core i5-7600T 2.8 GHz Quad-Core Processor (BXC80677I57600T),Intel,LGA 1151,2.8,4,4,50,6.0,21
+Intel Core i5-7640X 4 GHz Quad-Core Processor (BXC80677I57640X),Intel,LGA 1151,4.0,4,4,50,6.0,25
+Intel Core i5-750S 2.4 GHz Quad-Core OEM/Tray Processor (BV80605003213AH),Intel,LGA 1151,2.4,4,4,50,,15
+Intel Core i5-7500T 2.7 GHz Quad-Core Processor (BXC80677I57500T),Intel,LGA 1151,2.7,4,4,50,6.0,21
+Intel Core i7-7700K 4.2 GHz Quad-Core Processor (BX80677I77700K),Intel,LGA 1151,4.2,4,8,65,8.0,38
+Intel Core i7-7700 3.6 GHz Quad-Core Processor (BX80677I77700),Intel,LGA 1151,3.6,4,8,65,8.0,38
+Intel Core i7-7740X 4.3 GHz Quad-Core Processor (BX80677I77740X),Intel,LGA 1151,4.3,4,8,65,8.0,38
+Intel Core i7-7700 3.6 GHz Quad-Core OEM/Tray Processor (CM8067702868314),Intel,LGA 1151,3.6,4,8,65,8.0,38
+Intel Core i7-7700K 4.2 GHz Quad-Core OEM/Tray Processor (CM8067702868535),Intel,LGA 1151,4.2,4,8,65,8.0,38
+Intel Core i7-7820X 3.6 GHz 8-Core Processor (BX80673I77820X),Intel,LGA 1151,3.6,4,8,65,11.0,38
+Intel Core i7-7700T 2.9 GHz Quad-Core OEM/Tray Processor (CM8067702868416),Intel,LGA 1151,2.9,4,8,65,8.0,34
+Intel Core i7-7800X 3.5 GHz 6-Core Processor (BX80673I77800X),Intel,LGA 1151,3.5,4,8,65,8.25,38
+Intel Core i7-7800X 3.5 GHz 6-Core OEM/Tray Processor (CD8067303287002),Intel,LGA 1151,3.5,4,8,65,8.25,38
+Intel Core i7-7700T 2.9 GHz Quad-Core Processor (BX80677I77700T),Intel,LGA 1151,2.9,4,8,65,8.0,34
+Intel Core i7-7740X 4.3 GHz Quad-Core OEM/Tray Processor (CM8067702868631),Intel,LGA 1151,4.3,4,8,65,8.0,38
+Intel Core i7-7820X 3.6 GHz 8-Core OEM/Tray Processor (CD8067303611000),Intel,LGA 1151,3.6,4,8,65,11.0,38
+Intel Core i7-7800X 3.5 GHz 6-Core Processor (BXC80673I77800X),Intel,LGA 1151,3.5,4,8,65,8.25,38
+Intel Core i7-7700T 2.9 GHz Quad-Core Processor (BXC80677I77700T),Intel,LGA 1151,2.9,4,8,65,8.0,34
+Intel Core i7-7820X 3.6 GHz 8-Core Processor (BXC80673I77820X),Intel,LGA 1151,3.6,4,8,65,11.0,38
+Intel Core i7-7740X 4.3 GHz Quad-Core Processor (BXC80677I77740X),Intel,LGA 1151,4.3,4,8,65,8.0,38
+Intel Core i9-7900X 3.3 GHz 10-Core Processor (BX80673I97900X),Intel,LGA 1151,3.3,10,20,150,13.75,52
+Intel Core i9-7960X 2.8 GHz 16-Core OEM/Tray Processor (CD8067303734802),Intel,LGA 1151,2.8,10,20,150,22.0,52
+Intel Core i9-7920X 2.9 GHz 12-Core Processor (BX80673I97920X),Intel,LGA 1151,2.9,10,20,150,16.5,52
+Intel Core i9-7980XE 2.6 GHz 18-Core Processor (BX80673I97980X),Intel,LGA 1151,2.6,10,20,150,24.75,52
+Intel Core i9-7960X 2.8 GHz 16-Core Processor (BX80673I97960X),Intel,LGA 1151,2.8,10,20,150,22.0,52
+Intel Core i9-7900X 3.3 GHz 10-Core OEM/Tray Processor (CD8067303286804),Intel,LGA 1151,3.3,10,20,150,13.75,52
+Intel Core i9-7980XE 2.6 GHz 18-Core OEM/Tray Processor (CD8067303734902),Intel,LGA 1151,2.6,10,20,150,24.75,52
+Intel Core i9-7940X 3.1 GHz 14-Core Processor (BX80673I97940X),Intel,LGA 1151,3.1,10,20,150,19.25,52
+Intel Core i9-7920X 2.9 GHz 12-Core OEM/Tray Processor (CD8067303753300),Intel,LGA 1151,2.9,10,20,150,16.5,52
+Intel Core i9-7940X 3.1 GHz 14-Core OEM/Tray Processor (CD8067303734701),Intel,LGA 1151,3.1,10,20,150,19.25,52
+Intel Core i9-7900X 3.3 GHz 10-Core Processor (BXC80673I97900X),Intel,LGA 1151,3.3,10,20,150,13.75,52
+Intel Core i3-8100 3.6 GHz Quad-Core Processor (BX80684I38100),Intel,LGA 1151,3.6,4,4,50,6.0,25
+Intel Core i3-8350K 4 GHz Quad-Core Processor (BX80684I38350K),Intel,LGA 1151,4.0,4,4,50,8.0,28
+Intel Core i3-8100 3.6 GHz Quad-Core OEM/Tray Processor (CM8068403377308),Intel,LGA 1151,3.6,4,4,50,6.0,25
+Intel Core i3-8100T 3.1 GHz Quad-Core OEM/Tray Processor (CM8068403377415),Intel,LGA 1151,3.1,4,4,50,,21
+Intel Core i3-8300 3.7 GHz Quad-Core Processor (BX80684I38300),Intel,LGA 1151,3.7,4,4,50,,25
+Intel Core i3-8350K 4 GHz Quad-Core OEM/Tray Processor (CM8068403376809),Intel,LGA 1151,4.0,4,4,50,8.0,28
+Intel Core i3-8300T 3.2 GHz Quad-Core OEM/Tray Processor (CM8068403377212),Intel,LGA 1151,3.2,4,4,50,,21
+Intel Core i3-8300 3.7 GHz Quad-Core OEM/Tray Processor (CM8068403377111),Intel,LGA 1151,3.7,4,4,50,,25
+Intel Core i5-8400 2.8 GHz 6-Core Processor (BX80684I58400),Intel,LGA 1151,2.8,6,6,50,9.0,35
+Intel Core i5-8600K 3.6 GHz 6-Core Processor (BX80684I58600K),Intel,LGA 1151,3.6,6,6,50,9.0,38
+Intel Core i5-8500 3 GHz 6-Core Processor (BX80684I58500),Intel,LGA 1151,3.0,6,6,50,9.0,35
+Intel Core i5-8400 2.8 GHz 6-Core OEM/Tray Processor (CM8068403358811),Intel,LGA 1151,2.8,6,6,50,9.0,35
+Intel Core i5-8600 3.1 GHz 6-Core Processor (BX80684I58600),Intel,LGA 1151,3.1,6,6,50,9.0,35
+Intel Core i5-8500T 2.1 GHz 6-Core OEM/Tray Processor (CM8068403362509),Intel,LGA 1151,2.1,6,6,50,9.0,31
+Intel Core i5-8600K 3.6 GHz 6-Core OEM/Tray Processor (CM8068403358508),Intel,LGA 1151,3.6,6,6,50,9.0,38
+Intel Core i5-8500 3 GHz 6-Core OEM/Tray Processor (CM8068403362607),Intel,LGA 1151,3.0,6,6,50,9.0,35
+Intel Core i5-8400T 1.7 GHz 6-Core OEM/Tray Processor (CM8068403358913),Intel,LGA 1151,1.7,6,6,50,9.0,31
+Intel Core i5-8600 3.1 GHz 6-Core OEM/Tray Processor (CM8068403358607),Intel,LGA 1151,3.1,6,6,50,9.0,35
+Intel Core i5-8600T 2.3 GHz 6-Core OEM/Tray Processor (CM8068403358708),Intel,LGA 1151,2.3,6,6,50,9.0,31
+Intel Core i7-8700K 3.7 GHz 6-Core Processor (BX80684I78700K),Intel,LGA 1151,3.7,6,12,65,12.0,45
+Intel Core i7-8700 3.2 GHz 6-Core Processor (BX80684I78700),Intel,LGA 1151,3.2,6,12,65,12.0,42
+Intel Core i7-8700K 3.7 GHz 6-Core OEM/Tray Processor (CM8068403358220),Intel,LGA 1151,3.7,6,12,65,12.0,45
+Intel Core i7-8700 3.2 GHz 6-Core OEM/Tray Processor (CM8068403358316),Intel,LGA 1151,3.2,6,12,65,12.0,42
+Intel Core i7-8086K 4 GHz 6-Core Processor (BX80684I78086K),Intel,LGA 1151,4.0,6,12,65,12.0,45
+Intel Core i7-860 2.8 GHz Quad-Core Processor (BX80605I7860),Intel,LGA 1151,2.8,6,12,65,,20
+Intel Core i7-870 2.93 GHz Quad-Core Processor (BX80605I7870),Intel,LGA 1151,2.93,6,12,65,,20
+Intel Core i7-8700T 2.4 GHz 6-Core OEM/Tray Processor (CM8068403358413),Intel,LGA 1151,2.4,6,12,65,12.0,38
+Intel Core i7-870 2.93 GHz Quad-Core OEM/Tray Processor (BV80605001905AI),Intel,LGA 1151,2.93,6,12,65,,20
+Intel Core i7-860 2.8 GHz Quad-Core OEM/Tray Processor (BV80605001908AK),Intel,LGA 1151,2.8,6,12,65,,20
+Intel Core i7-875K 2.93 GHz Quad-Core Processor (BX80605I7875K),Intel,LGA 1151,2.93,6,12,65,,20
+Intel Core i7-880 3.06 GHz Quad-Core OEM/Tray Processor (BV80605002505AG),Intel,LGA 1151,3.06,6,12,65,,20
+Intel Core i7-860S 2.53 GHz Quad-Core Processor (BX80605I7860S),Intel,LGA 1151,2.53,6,12,65,,20
+Intel Core i7-870S 2.667 GHz Quad-Core OEM/Tray Processor (BV80605004494AB),Intel,LGA 1151,2.667,6,12,65,,20
+Intel Core i7-870S 2.667 GHz Quad-Core Processor (BX80605I7870S),Intel,LGA 1151,2.667,6,12,65,,20
+Intel Core i7-860S 2.53 GHz Quad-Core OEM/Tray Processor (BV80605003210AD),Intel,LGA 1151,2.53,6,12,65,,20
+Intel Core i3-9100F 3.6 GHz Quad-Core Processor (BX80684i39100F),Intel,LGA 1151,3.6,4,4,50,6.0,27
+Intel Core i3-9100 3.6 GHz Quad-Core Processor (BX80684I39100),Intel,LGA 1151,3.6,4,4,50,6.0,27
+Intel Core i3-9350KF 4 GHz Quad-Core Processor (BX80684I39350KF),Intel,LGA 1151,4.0,4,4,50,8.0,30
+Intel Core i3-9100T 3.1 GHz Quad-Core OEM/Tray Processor (CM8068403377425),Intel,LGA 1151,3.1,4,4,50,6.0,23
+Intel Core i3-9300 3.7 GHz Quad-Core Processor (BX80684I39300),Intel,LGA 1151,3.7,4,4,50,8.0,27
+Intel Core i3-9300 3.7 GHz Quad-Core OEM/Tray Processor (CM8068403377117),Intel,LGA 1151,3.7,4,4,50,8.0,27
+Intel Core i3-9350K 4 GHz Quad-Core OEM/Tray Processor (CM8068403376821),Intel,LGA 1151,4.0,4,4,50,8.0,30
+Intel Core i3-9320 3.7 GHz Quad-Core Processor (BX80684I39320),Intel,LGA 1151,3.7,4,4,50,8.0,27
+Intel Core i3-9320 3.7 GHz Quad-Core OEM/Tray Processor (CM8068403376914),Intel,LGA 1151,3.7,4,4,50,8.0,27
+Intel Core i3-9350K 4 GHz Quad-Core Processor (BX80684I39350K),Intel,LGA 1151,4.0,4,4,50,8.0,30
+Intel Core i5-9400F 2.9 GHz 6-Core Processor (BX80684I59400F),Intel,LGA 1151,2.9,6,6,50,9.0,36
+Intel Core i5-9600K 3.7 GHz 6-Core Processor (BX80684I59600K),Intel,LGA 1151,3.7,6,6,50,9.0,39
+Intel Core i5-9400 2.9 GHz 6-Core Processor (BX80684I59400),Intel,LGA 1151,2.9,6,6,50,9.0,36
+Intel Core i5-9600KF 3.7 GHz 6-Core Processor (BX80684I59600KF),Intel,LGA 1151,3.7,6,6,50,9.0,39
+Intel Core i5-9400F 2.9 GHz 6-Core OEM/Tray Processor (CM8068403358819),Intel,LGA 1151,2.9,6,6,50,9.0,36
+Intel Core i5-9500 3 GHz 6-Core Processor (BX80684I59500),Intel,LGA 1151,3.0,6,6,50,9.0,36
+Intel Core i5-9600K 3.7 GHz 6-Core OEM/Tray Processor (CM8068403874404),Intel,LGA 1151,3.7,6,6,50,9.0,39
+Intel Core i5-9600 3.1 GHz 6-Core Processor (BX80684I59600),Intel,LGA 1151,3.1,6,6,50,9.0,36
+Intel Core i5-9600KF 3.7 GHz 6-Core OEM/Tray Processor (CM8068403874410),Intel,LGA 1151,3.7,6,6,50,9.0,39
+Intel Core i5-9500F 3 GHz 6-Core Processor (BX80684I59500F),Intel,LGA 1151,3.0,6,6,50,9.0,36
+Intel Core i5-9400 2.9 GHz 6-Core OEM/Tray Processor (CM8068403875504),Intel,LGA 1151,2.9,6,6,50,9.0,36
+Intel Core i5-9500 3 GHz 6-Core OEM/Tray Processor (CM8068403362610),Intel,LGA 1151,3.0,6,6,50,9.0,36
+Intel Core i5-9600K 3.7 GHz 6-Core OEM/Tray Processor (CM8068403874405),Intel,LGA 1151,3.7,6,6,50,9.0,39
+Intel Core i5-9500T 2.2 GHz 6-Core OEM/Tray Processor (CM8068403362510),Intel,LGA 1151,2.2,6,6,50,9.0,32
+Intel Core i5-9400 2.9 GHz 6-Core OEM/Tray Processor (CM8068403875505),Intel,LGA 1151,2.9,6,6,50,9.0,36
+Intel Core i5-9400 2.9 GHz 6-Core OEM/Tray Processor (CM8068403358816),Intel,LGA 1151,2.9,6,6,50,9.0,36
+Intel Core i5-9400T 1.8 GHz 6-Core OEM/Tray Processor (CM8068403358915),Intel,LGA 1151,1.8,6,6,50,9.0,32
+Intel Core i5-9600T 2.3 GHz 6-Core OEM/Tray Processor (CM8068403358709),Intel,LGA 1151,2.3,6,6,50,9.0,32
+Intel Core i5-9500F 3 GHz 6-Core OEM/Tray Processor (CM8068403362616),Intel,LGA 1151,3.0,6,6,50,9.0,36
+Intel Core i5-9600 3.1 GHz 6-Core OEM/Tray Processor (CM8068403358610),Intel,LGA 1151,3.1,6,6,50,9.0,36
+Intel Core i5-9500F 3 GHz 6-Core OEM/Tray Processor (CM8068403875414),Intel,LGA 1151,3.0,6,6,50,9.0,36
+Intel Core i7-9700K 3.6 GHz 8-Core Processor (BX80684I79700K),Intel,LGA 1151,3.6,8,8,65,12.0,48
+Intel Core i7-9700 3 GHz 8-Core Processor (BX80684I79700),Intel,LGA 1151,3.0,8,8,65,12.0,45
+Intel Core i7-9700F 3 GHz 8-Core Processor (BX80684I79700F),Intel,LGA 1151,3.0,8,8,65,12.0,45
+Intel Core i7-9700KF 3.6 GHz 8-Core Processor (BX80684I79700KF),Intel,LGA 1151,3.6,8,8,65,12.0,48
+Intel Core i7-920 2.66 GHz Quad-Core Processor (BX80601920),Intel,LGA 1151,2.66,8,8,65,,20
+Intel Core i7-9700K 3.6 GHz 8-Core OEM/Tray Processor (CM8068403874212),Intel,LGA 1151,3.6,8,8,65,12.0,48
+Intel Core i7-9700 3 GHz 8-Core OEM/Tray Processor (CM8068403874521),Intel,LGA 1151,3.0,8,8,65,12.0,45
+Intel Core i7-9700F 3 GHz 8-Core OEM/Tray Processor (CM8068403874523),Intel,LGA 1151,3.0,8,8,65,12.0,45
+Intel Core i7-9800X 3.8 GHz 8-Core Processor (BX80673I79800X),Intel,LGA 1151,3.8,8,8,65,16.5,45
+Intel Core i7-980X Extreme Edition 3.33 GHz 6-Core Processor (BX80613I7980X),Intel,LGA 1151,3.33,8,8,65,,20
+Intel Core i7-950 3.06 GHz Quad-Core Processor (BX80601950),Intel,LGA 1151,3.06,8,8,65,,20
+Intel Core i7-940 2.93 GHz Quad-Core Processor (BX80601940),Intel,LGA 1151,2.93,8,8,65,,20
+Intel Core i7-930 2.8 GHz Quad-Core Processor (BX80601930),Intel,LGA 1151,2.8,8,8,65,,20
+Intel Core i7-960 3.2 GHz Quad-Core Processor (BX80601960),Intel,LGA 1151,3.2,8,8,65,,20
+Intel Core i7-990X Extreme Edition 3.467 GHz 6-Core Processor (BX80613I7990X),Intel,LGA 1151,3.467,8,8,65,,20
+Intel Core i7-980 3.333 GHz 6-Core Processor (BX80613I7980),Intel,LGA 1151,3.333,8,8,65,,20
+Intel Core i7-970 3.2 GHz 6-Core Processor (BX80613I7970),Intel,LGA 1151,3.2,8,8,65,,20
+Intel Core i7-975 Extreme Edition 3.33 GHz Quad-Core Processor (BX80601975),Intel,LGA 1151,3.33,8,8,65,,20
+Intel Core i7-9800X 3.8 GHz 8-Core OEM/Tray Processor (CD8067304126100),Intel,LGA 1151,3.8,8,8,65,16.5,45
+Intel Core i7-920 2.66 GHz Quad-Core OEM/Tray Processor (AT80601000741AA),Intel,LGA 1151,2.66,8,8,65,,20
+Intel Core i7-9700T 2 GHz 8-Core OEM/Tray Processor (CM8068403874912),Intel,LGA 1151,2.0,8,8,65,12.0,41
+Intel Core i7-965 Extreme Edition 3.2 GHz Quad-Core Processor (BX80601965),Intel,LGA 1151,3.2,8,8,65,,20
+Intel Core i7-930 2.8 GHz Quad-Core OEM/Tray Processor (AT80601000897AA),Intel,LGA 1151,2.8,8,8,65,,20
+Intel Core i7-940 2.93 GHz Quad-Core OEM/Tray Processor (AT80601000921AA),Intel,LGA 1151,2.93,8,8,65,,20
+Intel Core i7-965 Extreme Edition 3.2 GHz Quad-Core OEM/Tray Processor (AT80601000918AA),Intel,LGA 1151,3.2,8,8,65,,20
+Intel Core i9-9900K 3.6 GHz 8-Core Processor (BX80684I99900K),Intel,LGA 1151,3.6,8,16,125,16.0,52
+Intel Core i9-9900KF 3.6 GHz 8-Core Processor (BX80684I99900KF),Intel,LGA 1151,3.6,8,16,125,16.0,52
+Intel Core i9-9900KS 4 GHz 8-Core Processor (BX80684I99900KS),Intel,LGA 1151,4.0,8,16,125,16.0,52
+Intel Core i9-9900K (Standard Folding Box) 3.6 GHz 8-Core Processor (BX806849900K),Intel,LGA 1151,3.6,8,16,125,,52
+Intel Core i9-9900K 3.6 GHz 8-Core OEM/Tray Processor (CM8068403873914),Intel,LGA 1151,3.6,8,16,125,16.0,52
+Intel Core i9-9900 3.1 GHz 8-Core Processor (BX80684I99900),Intel,LGA 1151,3.1,8,16,125,16.0,52
+Intel Core i9-9980XE 3 GHz 18-Core OEM/Tray Processor (CD8067304126600),Intel,LGA 1151,3.0,8,16,125,24.75,52
+Intel Core i9-9980XE 3 GHz 18-Core Processor (BX80673I99980X),Intel,LGA 1151,3.0,8,16,125,24.75,52
+Intel Core i9-9900T 2.1 GHz 8-Core OEM/Tray Processor (CM8068403874122),Intel,LGA 1151,2.1,8,16,125,16.0,52
+Intel Core i9-9960X 3.1 GHz 16-Core OEM/Tray Processor (CD8067304126500),Intel,LGA 1151,3.1,8,16,125,22.0,52
+Intel Core i9-9900X 3.5 GHz 10-Core Processor (BX80673I99900X),Intel,LGA 1151,3.5,8,16,125,19.25,52
+Intel Core i9-9900 3.1 GHz 8-Core OEM/Tray Processor (CM8068403874032),Intel,LGA 1151,3.1,8,16,125,16.0,52
+Intel Core i9-9820X 3.3 GHz 10-Core Processor (BX80673I99820X),Intel,LGA 1151,3.3,8,16,125,16.5,52
+Intel Core i9-9940X 3.3 GHz 14-Core OEM/Tray Processor (CD8067304175600),Intel,LGA 1151,3.3,8,16,125,19.25,52
+Intel Core i9-9900X 3.5 GHz 10-Core Processor (CD8067304126200),Intel,LGA 1151,3.5,8,16,125,19.25,52
+Intel Core i9-9940X 3.3 GHz 14-Core Processor (BX80673I99940X),Intel,LGA 1151,3.3,8,16,125,19.25,52
+Intel Core i9-9920X 3.5 GHz 12-Core OEM/Tray Processor (CD8067304126300),Intel,LGA 1151,3.5,8,16,125,19.25,52
+Intel Core i9-9920X 3.5 GHz 12-Core Processor (BX80673I99920X),Intel,LGA 1151,3.5,8,16,125,19.25,52
+Intel Core i9-9960X 3.1 GHz 16-Core Processor (BX80673I99960X),Intel,LGA 1151,3.1,8,16,125,22.0,52
+Intel Core i9-9820X 3.3 GHz 10-Core OEM/Tray Processor (CD8067304126901),Intel,LGA 1151,3.3,8,16,125,16.5,52
+Intel Core i3-10100F 3.6 GHz Quad-Core Processor (BX8070110100F),Intel,LGA 1200,3.6,4,8,50,6.0,34
+Intel Core i3-10105F 3.7 GHz Quad-Core Processor (BX8070110105F),Intel,LGA 1200,3.7,4,8,50,6.0,35
+Intel Core i3-10100 3.6 GHz Quad-Core Processor (BX8070110100),Intel,LGA 1200,3.6,4,8,50,6.0,34
+Intel Core i3-10105 3.7 GHz Quad-Core Processor (BX8070110105),Intel,LGA 1200,3.7,4,8,50,6.0,35
+Intel Core i3-10100T 3 GHz Quad-Core OEM/Tray Processor (CM8070104291412),Intel,LGA 1200,3.0,4,8,50,6.0,30
+Intel Core i3-10300 3.7 GHz Quad-Core Processor (BX8070110300),Intel,LGA 1200,3.7,4,8,50,8.0,36
+Intel Core i3-10305 3.8 GHz Quad-Core Processor (BX8070110305),Intel,LGA 1200,3.8,4,8,50,8.0,36
+Intel Core i3-10320 3.8 GHz Quad-Core Processor (BX8070110320),Intel,LGA 1200,3.8,4,8,50,8.0,37
+Intel Core i3-10325 3.9 GHz Quad-Core Processor (BX8070110325),Intel,LGA 1200,3.9,4,8,50,8.0,37
+Intel Core i5-10400F 2.9 GHz 6-Core Processor (BX8070110400F),Intel,LGA 1200,2.9,6,12,65,12.0,42
+Intel Core i5-10400 2.9 GHz 6-Core Processor (BX8070110400),Intel,LGA 1200,2.9,6,12,65,12.0,42
+Intel Core i5-10600K 4.1 GHz 6-Core Processor (BX8070110600K),Intel,LGA 1200,4.1,6,12,65,12.0,46
+Intel Core i5-10600KF 4.1 GHz 6-Core Processor (BX8070110600KF),Intel,LGA 1200,4.1,6,12,65,12.0,46
+Intel Core i5-10500 3.1 GHz 6-Core Processor (BX8070110500),Intel,LGA 1200,3.1,6,12,65,12.0,43
+Intel Core i5-10600 3.3 GHz 6-Core Processor (BX8070110600),Intel,LGA 1200,3.3,6,12,65,12.0,45
+Intel Core i5-10600K 4.1 GHz 6-Core Processor (BX8070110600KA),Intel,LGA 1200,4.1,6,12,65,12.0,46
+Intel Core i7-10700K 3.8 GHz 8-Core Processor (BX8070110700K),Intel,LGA 1200,3.8,8,16,65,16.0,52
+Intel Core i7-10700F 2.9 GHz 8-Core Processor (BX8070110700F),Intel,LGA 1200,2.9,8,16,65,16.0,50
+Intel Core i7-10700 2.9 GHz 8-Core Processor (BX8070110700),Intel,LGA 1200,2.9,8,16,65,16.0,50
+Intel Core i7-10700KF 3.8 GHz 8-Core Processor (BX8070110700KF),Intel,LGA 1200,3.8,8,16,65,16.0,52
+Intel Core i7-10700K Avengers Collector's Edition 3.8 GHz 8-Core Processor (BX8070110700KA),Intel,LGA 1200,3.8,8,16,65,,52
+Intel Core i9-10900K 3.7 GHz 10-Core Processor (BX8070110900K),Intel,LGA 1200,3.7,10,20,125,20.0,57
+Intel Core i9-10850K 3.6 GHz 10-Core Processor (BX8070110850K),Intel,LGA 1200,3.6,10,20,125,20.0,55
+Intel Core i9-10900KF 3.7 GHz 10-Core Processor (BX8070110900KF),Intel,LGA 1200,3.7,10,20,125,20.0,57
+Intel Core i9-10980XE 3 GHz 18-Core Processor (BX8069510980XE),Intel,LGA 1200,3.0,10,20,125,24.75,64
+Intel Core i9-10900X 3.7 GHz 10-Core Processor (BX8069510900X),Intel,LGA 1200,3.7,10,20,125,19.25,54
+Intel Core i9-10900 2.8 GHz 10-Core Processor (BX8070110900),Intel,LGA 1200,2.8,10,20,125,20.0,54
+Intel Core i9-10900F 2.8 GHz 10-Core Processor (BX8070110900F),Intel,LGA 1200,2.8,10,20,125,20.0,54
+Intel Core i9-10920X 3.5 GHz 12-Core Processor (BX8069510920X),Intel,LGA 1200,3.5,10,20,125,19.25,58
+Intel Core i9-10940X 3.3 GHz 14-Core Processor (BX8069510940X),Intel,LGA 1200,3.3,10,20,125,19.25,60
+Intel Core i9-10900K 3.7 GHz 10-Core Processor (BX8070110900KA),Intel,LGA 1200,3.7,10,20,125,20.0,57
+Intel Core i9-10850K 3.6 GHz 10-Core OEM/Tray Processor (CM8070104608302),Intel,LGA 1200,3.6,10,20,125,20.0,55
+Intel Core i9-10850KA Avengers Limited Edition 3.6 GHz 10-Core Processor (BX8070110850KA),Intel,LGA 1200,3.6,10,20,125,,55
+Intel Core i5-11400F 2.6 GHz 6-Core Processor (BX8070811400F),Intel,LGA 1200,2.6,6,12,50,12.0,48
+Intel Core i5-11600K 3.9 GHz 6-Core Processor (BX8070811600K),Intel,LGA 1200,3.9,6,12,50,12.0,52
+Intel Core i5-11400 2.6 GHz 6-Core Processor (BX8070811400),Intel,LGA 1200,2.6,6,12,50,12.0,48
+Intel Core i5-11600KF 3.9 GHz 6-Core Processor (BX8070811600KF),Intel,LGA 1200,3.9,6,12,50,12.0,52
+Intel Core i5-11500 2.7 GHz 6-Core Processor (BX8070811500),Intel,LGA 1200,2.7,6,12,50,12.0,49
+Intel Core i5-11600 2.8 GHz 6-Core Processor (BX8070811600),Intel,LGA 1200,2.8,6,12,50,12.0,50
+Intel Core i7-11700K 3.6 GHz 8-Core Processor (BX8070811700K),Intel,LGA 1200,3.6,8,16,65,16.0,56
+Intel Core i7-11700 2.5 GHz 8-Core Processor (BX8070811700),Intel,LGA 1200,2.5,8,16,65,16.0,54
+Intel Core i7-11700F 2.5 GHz 8-Core Processor (BX8070811700F),Intel,LGA 1200,2.5,8,16,65,16.0,54
+Intel Core i7-11700KF 3.6 GHz 8-Core Processor (BX8070811700KF),Intel,LGA 1200,3.6,8,16,65,16.0,56
+Intel Core i9-11900K 3.5 GHz 8-Core Processor (BX8070811900K),Intel,LGA 1200,3.5,8,16,125,16.0,58
+Intel Core i9-11900KF 3.5 GHz 8-Core Processor (BX8070811900KF),Intel,LGA 1200,3.5,8,16,125,16.0,58
+Intel Core i9-11900 2.5 GHz 8-Core Processor (BX8070811900),Intel,LGA 1200,2.5,8,16,125,16.0,56
+Intel Core i9-11900F 2.5 GHz 8-Core Processor (BX8070811900F),Intel,LGA 1200,2.5,8,16,125,16.0,56
+Intel Core i3-12100F 3.3 GHz Quad-Core Processor (BX8071512100F),Intel,LGA 1700,3.3,4,8,50,12.0,48
+Intel Core i3-12100 3.3 GHz Quad-Core Processor (BX8071512100),Intel,LGA 1700,3.3,4,8,50,12.0,48
+Intel Core i5-12400F 2.5 GHz 6-Core Processor (BX8071512400F),Intel,LGA 1700,2.5,6,12,80,18.0,62
+Intel Core i5-12600K 3.7 GHz 10-Core Processor (BX8071512600K),Intel,LGA 1700,3.7,6,12,80,20.0,66
+Intel Core i5-12400 2.5 GHz 6-Core Processor (BX8071512400),Intel,LGA 1700,2.5,6,12,80,18.0,62
+Intel Core i5-12600KF 3.7 GHz 10-Core Processor (BX8071512600KF),Intel,LGA 1700,3.7,6,12,80,20.0,66
+Intel Core i5-12500 3 GHz 6-Core Processor (BX8071512500),Intel,LGA 1700,3.0,6,12,80,18.0,63
+Intel Core i5-12600 3.3 GHz 6-Core Processor (BX8071512600),Intel,LGA 1700,3.3,6,12,80,18.0,64
+Intel Core i7-12700K 3.6 GHz 12-Core Processor (BX8071512700K),Intel,LGA 1700,3.6,12,20,115,25.0,72
+Intel Core i7-12700KF 3.6 GHz 12-Core Processor (BX8071512700KF),Intel,LGA 1700,3.6,12,20,115,25.0,72
+Intel Core i7-12700F 2.1 GHz 12-Core Processor (BX8071512700F),Intel,LGA 1700,2.1,12,20,115,25.0,70
+Intel Core i7-12700 2.1 GHz 12-Core Processor (BX8071512700),Intel,LGA 1700,2.1,12,20,115,25.0,70
+Intel Core i9-12900K 3.2 GHz 16-Core Processor (BX8071512900K),Intel,LGA 1700,3.2,16,24,150,30.0,78
+Intel Core i9-12900KF 3.2 GHz 16-Core Processor (BX8071512900KF),Intel,LGA 1700,3.2,16,24,150,30.0,78
+Intel Core i9-12900KS 3.4 GHz 16-Core Processor (BX8071512900KS),Intel,LGA 1700,3.4,16,24,150,30.0,78
+Intel Core i9-12900F 2.4 GHz 16-Core Processor (BX8071512900F),Intel,LGA 1700,2.4,16,24,150,30.0,74
+Intel Core i9-12900 2.4 GHz 16-Core Processor (BX8071512900),Intel,LGA 1700,2.4,16,24,150,30.0,74
+Intel Core i3-13100F 3.4 GHz Quad-Core Processor (BX8071513100F),Intel,LGA 1700,3.4,4,8,50,12.0,50
+Intel Core i3-13100 3.4 GHz Quad-Core Processor (BX8071513100),Intel,LGA 1700,3.4,4,8,50,12.0,50
+Intel Core i3-13100T 2.5 GHz Quad-Core OEM/Tray Processor (CM8071505092101),Intel,LGA 1700,2.5,4,8,50,12.0,46
+Intel Core i5-13600K 3.5 GHz 14-Core Processor (BX8071513600K),Intel,LGA 1700,3.5,10,16,80,24.0,75
+Intel Core i5-13400F 2.5 GHz 10-Core Processor (BX8071513400F),Intel,LGA 1700,2.5,10,16,80,20.0,66
+Intel Core i5-13600KF 3.5 GHz 14-Core Processor (BX8071513600KF),Intel,LGA 1700,3.5,10,16,80,24.0,75
+Intel Core i5-13500 2.5 GHz 14-Core Processor (BX8071513500),Intel,LGA 1700,2.5,10,16,80,24.0,68
+Intel Core i5-13400 2.5 GHz 10-Core Processor (BX8071513400),Intel,LGA 1700,2.5,10,16,80,20.0,66
+Intel Core i5-13600 2.7 GHz 14-Core Processor (BX8071513600),Intel,LGA 1700,2.7,10,16,80,24.0,70
+Intel Core i5-13500T 1.6 GHz 14-Core OEM/Tray Processor (CM8071505092901),Intel,LGA 1700,1.6,10,16,80,24.0,64
+Intel Core i7-13700K 3.4 GHz 16-Core Processor (BX8071513700K),Intel,LGA 1700,3.4,16,24,200,30.0,80
+Intel Core i7-13700KF 3.4 GHz 16-Core Processor (BX8071513700KF),Intel,LGA 1700,3.4,16,24,200,30.0,80
+Intel Core i9-13900KF 3 GHz 24-Core Processor (BX8071513900KF),Intel,LGA 1700,3.0,16,24,200,36.0,87
+Intel Core i7-13700F 2.1 GHz 16-Core Processor (BX8071513700F),Intel,LGA 1700,2.1,16,24,200,30.0,77
+Intel Core i7-13700 2.1 GHz 16-Core Processor (BX8071513700),Intel,LGA 1700,2.1,16,24,200,30.0,77
+Intel Core i7-13700T 1.4 GHz 16-Core OEM/Tray Processor (CM8071504820903),Intel,LGA 1700,1.4,16,24,200,30.0,73
+Intel Core i9-13900K 3 GHz 24-Core Processor (BX8071513900K),Intel,LGA 1700,3.0,24,32,250,36.0,87
+Intel Core i9-13900KS 3 GHz 24-Core Processor (BX8071513900KS),Intel,LGA 1700,3.0,24,32,250,36.0,87
+Intel Core i9-13900 2 GHz 24-Core Processor (BX8071513900),Intel,LGA 1700,2.0,24,32,250,36.0,84
+Intel Core i9-13900F 2 GHz 24-Core Processor (BX8071513900F),Intel,LGA 1700,2.0,24,32,250,36.0,84
+Intel Core i9-13900T 1.1 GHz 24-Core OEM/Tray Processor (CM8071504820403),Intel,LGA 1700,1.1,24,32,250,36.0,80
+AMD Athlon II X2 240 2.8 GHz Dual-Core OEM/Tray Processor (ADX240OCK23GQ),AMD,AM3,2.8,2,2,65,,8
+AMD Athlon II X2 250 3 GHz Dual-Core Processor (ADX250OCGMBOX),AMD,AM3,3.0,2,2,65,,8
+AMD Athlon II X2 270 3.4 GHz Dual-Core Processor (ADX270OCGMBOX),AMD,AM3,3.4,2,2,65,,8
+AMD Athlon II X2 220 2.8 GHz Dual-Core OEM/Tray Processor (ADX220OCK22GM),AMD,AM3,2.8,2,2,65,,8
+AMD Athlon II X2 245 2.9 GHz Dual-Core Processor (ADX245OCGQBOX),AMD,AM3,2.9,2,2,65,,8
+AMD Athlon II X2 215 2.7 GHz Dual-Core OEM/Tray Processor (ADX215OCK22GQ),AMD,AM3,2.7,2,2,65,,8
+AMD Athlon II X2 250 3 GHz Dual-Core Processor (ADX250OCGQBOX),AMD,AM3,3.0,2,2,65,,8
+AMD Athlon II X2 255 3.1 GHz Dual-Core Processor (ADX255OCGQBOX),AMD,AM3,3.1,2,2,65,,8
+AMD Athlon II X2 240 2.8 GHz Dual-Core Processor (ADX240OCGQBOX),AMD,AM3,2.8,2,2,65,,8
+AMD Athlon II X2 260 3.2 GHz Dual-Core Processor (ADX260OCGMBOX),AMD,AM3,3.2,2,2,65,,8
+AMD Athlon II X2 240e 2.8 GHz Dual-Core Processor (AD240EHDGQBOX),AMD,AM3,2.8,2,2,65,,8
+AMD Athlon II X2 265 3.2 GHz Dual-Core Processor (ADX265OCGMBOX),AMD,AM3,3.2,2,2,65,,8
+AMD Athlon II X2 260 3.2 GHz Dual-Core OEM/Tray Processor (ADX260OCK23GM),AMD,AM3,3.2,2,2,65,,8
+AMD Athlon II X2 235e 2.7 GHz Dual-Core Processor (AD235EHDGQBOX),AMD,AM3,2.7,2,2,65,,8
+AMD Athlon II X2 260u 1.8 GHz Dual-Core OEM/Tray Processor (AD260USCK23GQ),AMD,AM3,1.8,2,2,65,,8
+AMD Athlon II X2 255 3.1 GHz Dual-Core Processor (ADX255OCGMBOX),AMD,AM3,3.1,2,2,65,,8
+AMD Athlon II X2 245 2.9 GHz Dual-Core OEM/Tray Processor (ADX245OCK23GM),AMD,AM3,2.9,2,2,65,,8
+AMD Athlon II X2 250 3 GHz Dual-Core OEM/Tray Processor (ADX250OCK23GM),AMD,AM3,3.0,2,2,65,,8
+AMD Athlon II X2 221 2.8 GHz Dual-Core Processor (AD221XOJGXBOX),AMD,AM3,2.8,2,2,65,,8
+AMD Athlon II X2 221 2.8 GHz Dual-Core OEM/Tray Processor (AD221XOJZ22GX),AMD,AM3,2.8,2,2,65,,8
+AMD Athlon II X2 245e 2.9 GHz Dual-Core Processor (AD245EHDGMBOX),AMD,AM3,2.9,2,2,65,,8
+AMD Athlon II X2 250u 1.6 GHz Dual-Core OEM/Tray Processor (AD250USCK23GQ),AMD,AM3,1.6,2,2,65,,8
+AMD Athlon II X2 245 2.9 GHz Dual-Core Processor (ADX245OCGMBOX),AMD,AM3,2.9,2,2,65,,8
+AMD Athlon II X3 435 2.9 GHz Triple-Core Processor (ADX435WFGIBOX),AMD,AM3,2.9,3,2,95,,10
+AMD Athlon II X3 450 3.2 GHz Triple-Core Processor (ADX450WFGMBOX),AMD,AM3,3.2,3,2,95,,10
+AMD Athlon II X3 425 2.7 GHz Triple-Core Processor (ADX425WFGIBOX),AMD,AM3,2.7,3,2,95,,10
+AMD Athlon II X3 400e 2.2 GHz Triple-Core Processor (AD400EHDGIBOX),AMD,AM3,2.2,3,2,95,,10
+AMD Athlon II X3 435 2.9 GHz Triple-Core Processor (ADX435WFGMBOX),AMD,AM3,2.9,3,2,95,,10
+AMD Athlon II X3 415e 2.5 GHz Triple-Core Processor (AD415EHDGMBOX),AMD,AM3,2.5,3,2,95,,10
+AMD Athlon II X3 455 3.3 GHz Triple-Core Processor (ADX455WFGMBOX),AMD,AM3,3.3,3,2,95,,10
+AMD Athlon II X3 460 3.4 GHz Triple-Core Processor (ADX460WFGMBOX),AMD,AM3,3.4,3,2,95,,10
+AMD Athlon II X3 440 3 GHz Triple-Core OEM/Tray Processor (ADX440WFK32GM),AMD,AM3,3.0,3,2,95,,10
+AMD Athlon II X3 440 3 GHz Triple-Core Processor (ADX440WFGIBOX),AMD,AM3,3.0,3,2,95,,10
+AMD Athlon II X3 440 3 GHz Triple-Core Processor (ADX440WFGMBOX),AMD,AM3,3.0,3,2,95,,10
+AMD Athlon II X3 445 3.1 GHz Triple-Core Processor (ADX445WFGMBOX),AMD,AM3,3.1,3,2,95,,10
+AMD Athlon II X3 405e 2.3 GHz Triple-Core Processor (AD405EHDGIBOX),AMD,AM3,2.3,3,2,95,,10
+AMD Athlon II X3 405e 2.3 GHz Triple-Core Processor (AD405EHDGMBOX),AMD,AM3,2.3,3,2,95,,10
+AMD Athlon II X3 425 2.7 GHz Triple-Core OEM/Tray Processor (ADX425WFK32GI),AMD,AM3,2.7,3,2,95,,10
+AMD Athlon II X4 640 3 GHz Quad-Core OEM/Tray Processor (ADX640WFK42GM),AMD,AM3,3.0,4,4,95,,12
+AMD Athlon II X4 630 2.8 GHz Quad-Core OEM/Tray Processor (ADX630WFK42GM),AMD,AM3,2.8,4,4,95,,12
+AMD Athlon II X4 640 3 GHz Quad-Core Processor (ADX640WFGMBOX),AMD,AM3,3.0,4,4,95,,12
+AMD Athlon II X4 620 2.6 GHz Quad-Core OEM/Tray Processor (ADX620WFK42GI),AMD,AM3,2.6,4,4,95,,12
+AMD Athlon II X4 635 2.9 GHz Quad-Core OEM/Tray Processor (ADX635WFK42GM),AMD,AM3,2.9,4,4,95,,12
+AMD Athlon II X4 630 2.8 GHz Quad-Core Processor (ADX630WFGIBOX),AMD,AM3,2.8,4,4,95,,12
+AMD Athlon II X4 651K 3 GHz Quad-Core Processor (AD651KWNGXBOX),AMD,AM3,3.0,4,4,95,,12
+AMD Athlon II X4 645 3.1 GHz Quad-Core OEM/Tray Processor (ADX645WFK42GM),AMD,AM3,3.1,4,4,95,,12
+AMD Athlon II X4 631 2.6 GHz Quad-Core Processor (AD631XWNGXBOX),AMD,AM3,2.6,4,4,95,,12
+AMD Athlon II X4 651 3 GHz Quad-Core Processor (AD651XWNGXBOX),AMD,AM3,3.0,4,4,95,,12
+AMD Athlon II X4 620 2.6 GHz Quad-Core Processor (ADX620WFGIBOX),AMD,AM3,2.6,4,4,95,,12
+AMD Athlon II X4 610e 2.4 GHz Quad-Core Processor (AD610EDGMBOX),AMD,AM3,2.4,4,4,95,,12
+AMD Athlon II X4 630 2.8 GHz Quad-Core OEM/Tray Processor (ADX630WFK42GI),AMD,AM3,2.8,4,4,95,,12
+AMD Athlon II X4 645 3.1 GHz Quad-Core Processor (ADX645WFGMBOX),AMD,AM3,3.1,4,4,95,,12
+AMD Athlon II X4 630 2.8 GHz Quad-Core Processor (ADX630WFGMBOX),AMD,AM3,2.8,4,4,95,,12
+AMD Athlon II X4 641 2.8 GHz Quad-Core Processor (AD641XWNGXBOX),AMD,AM3,2.8,4,4,95,,12
+AMD Athlon II X4 638 2.7 GHz Quad-Core Processor (AD638XOJGXBOX),AMD,AM3,2.7,4,4,95,,12
+AMD Athlon II X4 635 2.9 GHz Quad-Core Processor (ADX635WFGIBOX),AMD,AM3,2.9,4,4,95,,12
+AMD Athlon II X4 635 2.9 GHz Quad-Core Processor (ADX635WFGMBOX),AMD,AM3,2.9,4,4,95,,12
+AMD Athlon II X4 600e 2.2 GHz Quad-Core Processor (AD600EHDGIBOX),AMD,AM3,2.2,4,4,95,,12
+AMD Athlon II X4 605e 2.3 GHz Quad-Core Processor (AD605EHDGIBOX),AMD,AM3,2.3,4,4,95,,12
+AMD Athlon II X4 610e 2.4 GHz Quad-Core Processor (AD610EHDGMBOX),AMD,AM3,2.4,4,4,95,,12
+AMD Athlon II X4 651 3 GHz Quad-Core OEM/Tray Processor (AD651XWNZ43GX),AMD,AM3,3.0,4,4,95,,12
+AMD Athlon II X4 638 2.7 GHz Quad-Core OEM/Tray Processor (AD638XOJZ43GX),AMD,AM3,2.7,4,4,95,,12
+AMD Phenom II X2 555 Black 3.2 GHz Dual-Core Processor (HDZ555WFGMBOX),AMD,AM3,3.2,2,2,80,,8
+AMD Phenom II X2 B59 3.4 GHz Dual-Core OEM/Tray Processor (HDXB59WFK2DGM),AMD,AM3,3.4,2,2,80,,8
+AMD Phenom II X2 550 3.1 GHz Dual-Core Processor (HDX550WFGMBOX),AMD,AM3,3.1,2,2,80,,12
+AMD Phenom II X2 545 3 GHz Dual-Core OEM/Tray Processor (HDX545WFK2DGI),AMD,AM3,3.0,2,2,80,,12
+AMD Phenom II X2 560 Black 3.3 GHz Dual-Core Processor (HDZ560WFGMBOX),AMD,AM3,3.3,2,2,80,,8
+AMD Phenom II X2 550 Black 3.1 GHz Dual-Core Processor (HDZ550WFGIBOX),AMD,AM3,3.1,2,2,80,,8
+AMD Phenom II X2 565 Black 3.4 GHz Dual-Core Processor (HDZ565WFGMBOX),AMD,AM3,3.4,2,2,80,,8
+AMD Phenom II X2 545 3 GHz Dual-Core Processor (HDX545WFGIBOX),AMD,AM3,3.0,2,2,80,,12
+AMD Phenom II X3 705e 2.5 GHz Triple-Core Processor (HD705EOCGIBOX),AMD,AM3,2.5,3,3,95,,10
+AMD Phenom II X3 720 Black 2.8 GHz Triple-Core OEM/Tray Processor (HDZ720WFK3DGI),AMD,AM3,2.8,3,3,95,,10
+AMD Phenom II X3 740 Black 3 GHz Triple-Core Processor (HDZ740WFGIBOX),AMD,AM3,3.0,3,3,95,,10
+AMD Phenom II X3 710 2.6 GHz Triple-Core Processor (HDX710WFGIBOX),AMD,AM3,2.6,3,3,95,,12
+AMD Phenom II X3 720 2.8 GHz Triple-Core Processor (HDX720WFGIBOX),AMD,AM3,2.8,3,3,95,,12
+AMD Phenom II X3 720 Black 2.8 GHz Triple-Core Processor (HDZ720WFGIBOX),AMD,AM3,2.8,3,3,95,,10
+AMD Phenom II X3 715 Black 2.8 GHz Triple-Core OEM/Tray Processor (HDZ715WCJ3DGI),AMD,AM3,2.8,3,3,95,,10
+AMD Phenom II X4 965 Black 3.4 GHz Quad-Core Processor (HDZ965FBGMBOX),AMD,AM3,3.4,4,4,95,,13
+AMD Phenom II X4 955 3.2 GHz Quad-Core OEM/Tray Processor (HDX955WFK4DGM),AMD,AM3,3.2,4,4,95,,12
+AMD Phenom II X4 820 2.8 GHz Quad-Core OEM/Tray Processor (HDX820WFK4FGI),AMD,AM3,2.8,4,4,95,,12
+AMD Phenom II X4 955 Black 3.2 GHz Quad-Core Processor (HDZ955FBGMBOX),AMD,AM3,3.2,4,4,95,,13
+AMD Phenom II X4 945 3 GHz Quad-Core Processor (HDX945WFGMBOX),AMD,AM3,3.0,4,4,95,,12
+AMD Phenom II X4 940 Black 3 GHz Quad-Core OEM/Tray Processor (HDZ940XCJ4DGI),AMD,AM3,3.0,4,4,95,,13
+AMD Phenom II X4 840 3.2 GHz Quad-Core Processor (HDX840WFGMBOX),AMD,AM3,3.2,4,4,95,,12
+AMD Phenom II X4 810 2.6 GHz Quad-Core Processor (HDX810WFGIBOX),AMD,AM3,2.6,4,4,95,,12
+AMD Phenom II X4 920 2.8 GHz Quad-Core Processor (HDX920XCGIBOX),AMD,AM3,2.8,4,4,95,,12
+AMD Phenom II X4 925 2.8 GHz Quad-Core Processor (HDX925WFGMBOX),AMD,AM3,2.8,4,4,95,,12
+AMD Phenom II X4 940 Black 3 GHz Quad-Core Processor (HDZ940XCGIBOX),AMD,AM3,3.0,4,4,95,,13
+AMD Phenom II X4 970 Black 3.5 GHz Quad-Core Processor (HDZ970FBGMBOX),AMD,AM3,3.5,4,4,95,,13
+AMD Phenom II X4 965 3.4 GHz Quad-Core OEM/Tray Processor (HDX965FBK4DGM),AMD,AM3,3.4,4,4,95,,12
+AMD Phenom II X4 830 2.8 GHz Quad-Core OEM/Tray Processor (HDX830WFK4DGM),AMD,AM3,2.8,4,4,95,,12
+AMD Phenom II X4 960T Black 3 GHz Quad-Core Processor (HD96ZTWFGRBOX),AMD,AM3,3.0,4,4,95,,13
+AMD Phenom II X4 840 3.2 GHz Quad-Core OEM/Tray Processor (HDX840WFK42GM),AMD,AM3,3.2,4,4,95,,12
+AMD Phenom II X4 910 2.6 GHz Quad-Core Processor (HDX910WFGIBOX),AMD,AM3,2.6,4,4,95,,12
+AMD Phenom II X4 945 3 GHz Quad-Core Processor (HDX945WFGIBOX),AMD,AM3,3.0,4,4,95,,12
+AMD Phenom II X4 955 Black 3.2 GHz Quad-Core Processor (HDZ955FBGIBOX),AMD,AM3,3.2,4,4,95,,13
+AMD Phenom II X4 975 3.6 GHz Quad-Core Processor (HDZ975FBGMBOX),AMD,AM3,3.6,4,4,95,,13
+AMD Phenom II X4 955 3.2 GHz Quad-Core OEM/Tray Processor (HDX955FBK4DGM),AMD,AM3,3.2,4,4,95,,12
+AMD Phenom II X4 980 Black 3.7 GHz Quad-Core Processor (HDZ980FBGMBOX),AMD,AM3,3.7,4,4,95,,13
+AMD Phenom II X4 975 3.6 GHz Quad-Core OEM/Tray Processor (HDZ975FBK4DGM),AMD,AM3,3.6,4,4,95,,13
+AMD Phenom II X4 805 2.5 GHz Quad-Core Processor (HDX805WFGIBOX),AMD,AM3,2.5,4,4,95,,12
+AMD Phenom II X4 945 3 GHz Quad-Core Processor (HDX945FBGIBOX),AMD,AM3,3.0,4,4,95,,12
+AMD Phenom II X4 955 3.2 GHz Quad-Core OEM/Tray Processor (HDX955FBK4DGI),AMD,AM3,3.2,4,4,95,,12
+AMD Phenom II X4 925 2.8 GHz Quad-Core OEM/Tray Processor (HDX925WFK4DGM),AMD,AM3,2.8,4,4,95,,12
+AMD Phenom II X4 925 2.8 GHz Quad-Core Processor (HDX925WFGIBOX),AMD,AM3,2.8,4,4,95,,12
+AMD Phenom II X4 905e 2.5 GHz Quad-Core Processor (HD905EOCGIBOX),AMD,AM3,2.5,4,4,95,,13
+AMD Phenom II X4 910e 2.6 GHz Quad-Core Processor (HD910EOCGMBOX),AMD,AM3,2.6,4,4,95,,13
+AMD Phenom II X4 965 Black (140W) 3.4 GHz Quad-Core Processor (HDZ965FBGIBOX),AMD,AM3,3.4,4,4,95,,13
+AMD Phenom II X4 960T Black 3 GHz Quad-Core OEM/Tray Processor (HD96ZTWFK4DGR),AMD,AM3,3.0,4,4,95,,13
+AMD Phenom II X4 970 3.5 GHz Quad-Core OEM/Tray Processor (HDZ970FBK4DGM),AMD,AM3,3.5,4,4,95,,13
+AMD Phenom II X4 980 Black 3.7 GHz Quad-Core OEM/Tray Processor (HDZ980FBK4DGM),AMD,AM3,3.7,4,4,95,,13
+AMD Phenom II X4 B99 3.3 GHz Quad-Core OEM/Tray Processor (HDXB99WFK4DGM),AMD,AM3,3.3,4,4,95,,13
+AMD Phenom II X6 1035T 2.6 GHz 6-Core OEM/Tray Processor (HDT35TWFK6DGR),AMD,AM3,2.6,6,6,125,,16
+AMD Phenom II X6 1090T Black 3.2 GHz 6-Core Processor (HDT90ZFBGRBOX),AMD,AM3,3.2,6,6,125,,16
+AMD Phenom II X6 1100T Black 3.3 GHz 6-Core Processor (HDE00ZFBGRBOX),AMD,AM3,3.3,6,6,125,,16
+AMD Phenom II X6 1055T 2.8 GHz 6-Core Processor (HDT55TFBGRBOX),AMD,AM3,2.8,6,6,125,,16
+AMD Phenom II X6 1045T 2.7 GHz 6-Core Processor (HDT45TWFGRBOX),AMD,AM3,2.7,6,6,125,,16
+AMD Phenom II X6 1075T 3 GHz 6-Core Processor (HDT75TFBGRBOX),AMD,AM3,3.0,6,6,125,,16
+AMD Phenom II X6 1065T 2.7 GHz 6-Core OEM/Tray Processor (HDT65TWFK6DGR),AMD,AM3,2.7,6,6,125,,16
+AMD Phenom II X6 1100T Black 3.3 GHz 6-Core OEM/Tray Processor (HDE00ZFBK6DGR),AMD,AM3,3.3,6,6,125,,16
+AMD Phenom II X6 1055T 2.8 GHz 6-Core Processor (HDT55TWFGRBOX),AMD,AM3,2.8,6,6,125,,16
+AMD Phenom II X6 1065T 2.7 GHz 6-Core Processor (HDT65TWFRBOX),AMD,AM3,2.7,6,6,125,,16
+AMD Threadripper 1900X 3.8 GHz 8-Core Processor (YD190XA8AEWOF),AMD,X399,3.8,8,16,180,,38
+AMD Threadripper 2920X 3.5 GHz 12-Core Processor (YD292XA8AFWOF),AMD,X399,3.5,12,24,180,,48
+AMD Threadripper 2920X 3.5 GHz 12-Core OEM/Tray Processor (YD292XA8UC9AF),AMD,X399,3.5,12,24,180,,48
+AMD Threadripper 2950X 3.5 GHz 16-Core Processor (YD295XA8AFWOF),AMD,X399,3.5,16,32,180,,53
+AMD Threadripper 2950X 3.5 GHz 16-Core OEM/Tray Processor (YD295XA8UGAAF),AMD,X399,3.5,16,32,180,,53
+AMD Threadripper 2970WX 3 GHz 24-Core Processor (YD297XAZAFWOF),AMD,X399,3.0,24,48,250,,55
+AMD Threadripper 2970WX 3 GHz 24-Core OEM/Tray Processor (YD297XAZUHCAF),AMD,X399,3.0,24,48,250,,55
+AMD Threadripper 2990WX 3 GHz 32-Core Processor (YD299XAZAFWOF),AMD,X399,3.0,32,64,250,,58
+AMD Threadripper 2990WX 3 GHz 32-Core OEM/Tray Processor (YD299XAZUIHAF),AMD,X399,3.0,32,64,250,,58
+AMD Threadripper 1920X 3.5 GHz 12-Core Processor (YD192XA8AEWOF),AMD,TRX40,3.5,12,24,280,,44
+AMD Threadripper 1950X 3.4 GHz 16-Core Processor (YD195XA8AEWOF),AMD,TRX40,3.4,16,32,280,,48
+AMD Threadripper 3970X 3.7 GHz 32-Core Processor (100-100000011WOF),AMD,TRX40,3.7,32,64,280,,74
+AMD Threadripper 3990X 2.9 GHz 64-Core Processor (100-100000163WOF),AMD,TRX40,2.9,64,128,280,,76
+AMD Ryzen 3 1300X 3.5 GHz Quad-Core Processor (YD130XBBAEBOX),AMD,AM4,3.5,4,4,65,8.0,24
+AMD Ryzen 3 1200 (14nm) 3.1 GHz Quad-Core Processor (YD1200BBAEBOX),AMD,AM4,3.1,4,4,65,,22
+AMD Ryzen 3 1200 (12nm) 3.1 GHz Quad-Core Processor (YD1200BBAFBOX),AMD,AM4,3.1,4,4,65,,22
+AMD Ryzen 3 1200 (12nm) 3.1 GHz Quad-Core OEM/Tray Processor (YD1200BBM4KAF),AMD,AM4,3.1,4,4,65,,22
+AMD Ryzen 5 1400 3.2 GHz Quad-Core Processor (YD1400BBAEBOX),AMD,AM4,3.2,4,8,65,8.0,27
+AMD Ryzen 5 1500X 3.5 GHz Quad-Core Processor (YD150XBBAEBOX),AMD,AM4,3.5,4,8,65,16.0,29
+AMD Ryzen 5 1600 (14nm) 3.2 GHz 6-Core Processor (YD1600BBAEBOX),AMD,AM4,3.2,4,8,65,,34
+AMD Ryzen 5 1600 (12nm) 3.2 GHz 6-Core Processor (YD1600BBAFBOX),AMD,AM4,3.2,4,8,65,,34
+AMD Ryzen 5 1600X 3.6 GHz 6-Core Processor (YD160XBCAEWOF),AMD,AM4,3.6,4,8,65,16.0,35
+AMD Ryzen 7 1700 3 GHz 8-Core Processor (YD1700BBAEBOX),AMD,AM4,3.0,8,16,95,16.0,38
+AMD Ryzen 7 1700X 3.4 GHz 8-Core Processor (YD170XBCAEWOF),AMD,AM4,3.4,8,16,95,16.0,39
+AMD Ryzen 7 1700X 3.4 GHz 8-Core Processor (YD170XBCAEMPK),AMD,AM4,3.4,8,16,95,16.0,39
+AMD Ryzen 7 1800X 3.6 GHz 8-Core Processor (YD180XBCAEWOF),AMD,AM4,3.6,8,16,95,16.0,40
+AMD Ryzen 7 1800X 3.6 GHz 8-Core Processor (YD180XBCAEMPK),AMD,AM4,3.6,8,16,95,16.0,40
+AMD Ryzen 7 1800X 3.6 GHz 8-Core OEM/Tray Processor (YD180XBCM88AE),AMD,AM4,3.6,8,16,95,16.0,40
+AMD Ryzen 3 2200G 3.5 GHz Quad-Core Processor (YD2200C5FBBOX),AMD,AM4,3.5,4,4,35,4.0,23
+AMD Ryzen 3 2200G 3.5 GHz Quad-Core OEM/Tray Processor (YD2200C4M4MFB),AMD,AM4,3.5,4,4,35,4.0,23
+AMD Ryzen 5 2400G 3.6 GHz Quad-Core Processor (YD2400C5FBBOX),AMD,AM4,3.6,4,8,65,4.0,28
+AMD Ryzen 5 2400G 3.6 GHz Quad-Core OEM/Tray Processor (YD2400C5M4MFB),AMD,AM4,3.6,4,8,65,4.0,28
+AMD Ryzen 5 2600 3.4 GHz 6-Core Processor (YD2600BBAFBOX),AMD,AM4,3.4,6,12,95,16.0,38
+AMD Ryzen 5 2600 3.4 GHz 6-Core OEM/Tray Processor (YD2600BBM6IAF),AMD,AM4,3.4,6,12,95,16.0,38
+AMD Ryzen 5 2600X 3.6 GHz 6-Core Processor (YD260XBCAFBOX),AMD,AM4,3.6,6,12,95,16.0,40
+AMD Ryzen 5 2600X 3.6 GHz 6-Core OEM/Tray Processor (YD260XBCM6IAF),AMD,AM4,3.6,6,12,95,16.0,40
+AMD Ryzen 7 2700 3.2 GHz 8-Core Processor (YD2700BBAFBOX),AMD,AM4,3.2,8,16,105,16.0,43
+AMD Ryzen 7 2700 3.2 GHz 8-Core OEM/Tray Processor (YD2700BBM88AF),AMD,AM4,3.2,8,16,105,16.0,43
+AMD Ryzen 7 2700X 3.7 GHz 8-Core Processor (YD270XBGAFBOX),AMD,AM4,3.7,8,16,105,16.0,45
+AMD Ryzen 3 3200G 3.6 GHz Quad-Core Processor (Ryzen 3 3200G),AMD,AM4,3.6,2,4,25,4.0,26
+AMD Ryzen 3 3200G 3.6 GHz Quad-Core OEM/Tray Processor (YD3200C5M4MFH),AMD,AM4,3.6,2,4,25,4.0,26
+AMD Ryzen 3 3300X 3.8 GHz Quad-Core Processor (100-100000159BOX),AMD,AM4,3.8,4,4,15,16.0,40
+AMD Ryzen 5 3400G 3.7 GHz Quad-Core Processor (Ryzen 5 3400G),AMD,AM4,3.7,4,8,35,4.0,30
+AMD Ryzen 5 3400G 3.7 GHz Quad-Core OEM/Tray Processor (YD3400C5M4MFH),AMD,AM4,3.7,4,8,35,4.0,30
+AMD Ryzen 5 3500X 3.6 GHz 6-Core Processor (100-000000158),AMD,AM4,3.6,4,8,35,32.0,41
+AMD Ryzen 5 3500 3.6 GHz 6-Core Processor (100-000000050),AMD,AM4,3.6,4,8,35,16.0,39
+AMD Ryzen 5 4500 3.6 GHz 6-Core Processor (100-100000644BOX),AMD,AM4,3.6,6,12,50,8.0,42
+AMD Ryzen 5 4600G 3.7 GHz 6-Core Processor (100-100000147BOX),AMD,AM4,3.7,6,12,50,8.0,46
+AMD Ryzen 5 5500 3.6 GHz 6-Core Processor (100-100000457BOX),AMD,AM4,3.6,6,12,25,16.0,48
+AMD Ryzen 7 5700X 3.4 GHz 8-Core Processor (100-100000926WOF),AMD,AM4,3.4,8,16,25,32.0,63
+AMD Ryzen 7 5700G 3.8 GHz 8-Core Processor (100-100000263BOX),AMD,AM4,3.8,8,16,25,16.0,60
+AMD Ryzen 5 5600X 3.7 GHz 6-Core Processor (100-100000065BOX),AMD,AM4,3.7,6,12,50,32.0,60
+AMD Ryzen 5 5600 3.5 GHz 6-Core Processor (100-100000927BOX),AMD,AM4,3.5,6,12,50,32.0,58
+AMD Ryzen 5 5600G 3.9 GHz 6-Core Processor (100-100000252BOX),AMD,AM4,3.9,6,12,50,16.0,52
+AMD Ryzen 5 5600X3D 3.3 GHz 6-Core Processor (100-100001176WO),AMD,AM4,3.3,6,12,50,96.0,68
+AMD Ryzen 7 5800X 3.8 GHz 8-Core Processor (100-100000063WOF),AMD,AM4,3.8,8,16,50,32.0,65
+AMD Ryzen 7 5800X3D 3.4 GHz 8-Core Processor (100-100000651WOF),AMD,AM4,3.4,8,16,50,96.0,75
+AMD Ryzen 9 5900X 3.7 GHz 12-Core Processor (100-100000061WOF),AMD,AM4,3.7,8,16,50,64.0,72
+AMD Ryzen 9 5950X 3.4 GHz 16-Core Processor (100-100000059WOF),AMD,AM4,3.4,8,16,50,64.0,76
+AMD Ryzen 5 7500F 3.7 GHz 6-Core Processor (100-100000597BOX),AMD,AM5,3.7,6,12,65,32.0,70
+AMD Ryzen 5 7600X 4.7 GHz 6-Core Processor (100-100000593WOF),AMD,AM5,4.7,6,12,65,32.0,76
+AMD Ryzen 5 7600 3.8 GHz 6-Core Processor (100-100001015BOX),AMD,AM5,3.8,6,12,65,32.0,74
+AMD Ryzen 5 PRO 7645 3.8 GHz 6-Core OEM/Tray Processor (100-000000600),AMD,AM5,3.8,6,12,65,32.0,74
+AMD Ryzen 7 7700X 4.5 GHz 8-Core Processor (100-100000591WOF),AMD,AM5,4.5,8,16,100,32.0,81
+AMD Ryzen 7 7700 3.6 GHz 8-Core Processor (100-100000592BOX),AMD,AM5,3.6,8,16,100,32.0,79
+AMD Ryzen 7 PRO 7745 3.8 GHz 8-Core OEM/Tray Processor (100-000000599),AMD,AM5,3.8,8,16,100,32.0,80
+AMD Ryzen 7 7800X3D 4.2 GHz 8-Core Processor (100-100000910WOF),AMD,AM5,4.2,8,16,100,96.0,92
+AMD Ryzen 9 7900X 4.7 GHz 12-Core Processor (100-100000589WOF),AMD,AM5,4.7,12,24,120,64.0,86
+AMD Ryzen 9 7900X3D 4.4 GHz 12-Core Processor (100-100000909WOF),AMD,AM5,4.4,12,24,120,128.0,90
+AMD Ryzen 9 7900 3.6 GHz 12-Core Processor (100-100000590BOX),AMD,AM5,3.6,12,24,120,64.0,83
+AMD Ryzen 9 PRO 7945 3.7 GHz 12-Core OEM/Tray Processor (100-000000598),AMD,AM5,3.7,12,24,120,64.0,83
+AMD Ryzen 9 7950X3D 4.2 GHz 16-Core Processor (100-100000908WOF),AMD,AM5,4.2,16,32,170,128.0,95
+AMD Ryzen 9 7950X 4.5 GHz 16-Core Processor (100-100000514WOF),AMD,AM5,4.5,16,32,170,64.0,89
+Intel Core i5-14400F,Intel,LGA 1700,2.5,10,16,65,20.0,66
+AMD Ryzen 7 9700X,AMD,AM5,3.8,8,16,65,32.0,82
+AMD Ryzen 5 9600,AMD,AM5,3.8,6,12,65,32.0,75
+Intel Core i9-14900F,Intel,LGA 1700,2.0,24,32,65,36.0,85
+Intel Core i9-14900,Intel,LGA 1700,2.0,24,32,65,36.0,85
+AMD Ryzen 7 7700X3D,AMD,AM5,4.0,8,16,120,96.0,88
+Intel Core Ultra 5 225F,Intel,LGA 1851,3.3,10,10,65,20.0,68
+AMD Ryzen 7 8700F,AMD,AM5,4.1,8,16,65,16.0,74
+AMD Ryzen 5 7500X3D,AMD,AM5,4.0,6,12,65,96.0,80
+Intel Core i7-14700KF,Intel,LGA 1700,3.4,20,28,125,33.0,84
+Intel Core Ultra 5 250K Plus,Intel,LGA 1851,4.2,18,18,125,30.0,82
+Intel Core i7-14700,Intel,LGA 1700,2.1,20,28,65,33.0,80
+Intel Core Ultra 7 265K,Intel,LGA 1851,3.9,20,20,125,30.0,88
+Intel Core i9-14900KF,Intel,LGA 1700,3.2,24,32,125,36.0,89
+Intel Core i5-14600KF,Intel,LGA 1700,3.5,14,20,125,24.0,76
+AMD Ryzen 5 8500G,AMD,AM5,4.1,6,12,65,16.0,62
+Intel Core i3-14100,Intel,LGA 1700,3.5,4,8,60,12.0,52
+Intel Core i5-14600K,Intel,LGA 1700,3.5,14,20,125,24.0,76
+Intel Core i7-14700K,Intel,LGA 1700,3.4,20,28,125,33.0,84
+Intel Core Ultra 5 245KF,Intel,LGA 1851,4.2,14,14,125,24.0,78
+Intel Core Ultra 5 235,Intel,LGA 1851,3.4,14,14,65,24.0,72
+AMD Ryzen 5 5600XT,AMD,AM4,3.7,6,12,65,32.0,61
+AMD Ryzen 7 9800X3D,AMD,AM5,4.7,8,16,120,96.0,98
+Intel Core Ultra 5 245K,Intel,LGA 1851,4.2,14,14,125,24.0,78
+Intel Core i9-14900KS,Intel,LGA 1700,3.2,24,32,150,36.0,89
+AMD Ryzen 5 7600X3D,AMD,AM5,4.1,6,12,65,96.0,83
+Intel Core Ultra 7 265F,Intel,LGA 1851,2.4,20,20,65,30.0,84
+AMD Ryzen 9 9900X3D,AMD,AM5,4.4,12,24,120,128.0,95
+Intel Core Ultra 7 265,Intel,LGA 1851,2.4,20,20,65,30.0,84
+AMD Ryzen 9 5900XT,AMD,AM4,3.3,16,32,105,64.0,74
+Intel Core Ultra 7 270K Plus,Intel,LGA 1851,3.7,24,24,125,36.0,92
+Intel Core i3-14100F,Intel,LGA 1700,3.5,4,8,58,12.0,52
+Intel Core Ultra 5 250KF Plus,Intel,LGA 1851,4.2,18,18,125,30.0,82
+AMD Ryzen 5 8600G,AMD,AM5,4.3,6,12,65,16.0,69
+Intel Core i5-14400,Intel,LGA 1700,2.5,10,16,65,20.0,66
+AMD Ryzen 7 5800XT,AMD,AM4,3.8,8,16,105,32.0,67
+AMD Ryzen 9 9900X,AMD,AM5,4.4,12,24,120,64.0,89
+AMD Ryzen 5 8400F,AMD,AM5,4.2,6,12,65,16.0,66
+AMD Ryzen 5 5600GT,AMD,AM4,3.6,6,12,65,16.0,53
+Intel Core i7-14700F,Intel,LGA 1700,2.1,20,28,65,33.0,80
+Intel Core Ultra 5 225,Intel,LGA 1851,3.3,10,10,65,20.0,68
+AMD Ryzen 5 9600X,AMD,AM5,3.9,6,12,65,32.0,77
+AMD Ryzen 9 9950X3D,AMD,AM5,4.3,16,32,170,128.0,100
+AMD Ryzen 5 5500GT,AMD,AM4,3.6,6,12,65,16.0,49
+Intel Core Ultra 9 285,Intel,LGA 1851,2.5,24,24,65,36.0,90
+AMD Ryzen 7 5700X3D,AMD,AM4,3.0,8,16,105,96.0,72
+Intel Core Ultra 9 285K,Intel,LGA 1851,3.7,24,24,125,36.0,95
+AMD Ryzen 7 9850X3D,AMD,AM5,4.7,8,16,120,96.0,99
+Intel Core i5-14500,Intel,LGA 1700,2.6,14,20,65,24.0,69
+Intel Core i9-14900K,Intel,LGA 1700,3.2,24,32,125,36.0,89
+AMD Ryzen 9 9950X3D2,AMD,AM5,4.3,16,32,200,192.0,100
+AMD Ryzen 9 9950X,AMD,AM5,4.3,16,32,170,64.0,93
+Intel Core Ultra 7 265KF,Intel,LGA 1851,3.9,20,20,125,30.0,88
+AMD Ryzen 7 8700G,AMD,AM5,4.2,8,16,65,16.0,75
+AMD Ryzen 5 9500F,AMD,AM5,3.8,6,12,65,32.0,73
+AMD Ryzen 7 9700F,AMD,AM5,3.8,8,16,65,32.0,81
