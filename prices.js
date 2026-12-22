@@ -21,11 +21,20 @@ form.addEventListener("submit", async event => {
     const payload = await response.json();
     if (!response.ok) throw new Error(payload.detail || "Arama servisi hata verdi.");
     const offers = [...(payload.offers || [])].sort((a,b) => (a.price ?? Infinity) - (b.price ?? Infinity));
+    const diagnostics = payload.store_diagnostics || {};
+    const storeSummary = Object.values(diagnostics)
+      .map(item => `${item.store}: ${item.status}${item.http_status ? ` (HTTP ${item.http_status})` : ""}`)
+      .join(" · ");
     if (!offers.length) {
-      statusEl.textContent = payload.message || "Bu arama için okunabilir fiyat bulunamadı.";
+      statusEl.textContent = (payload.message || "Bu arama için okunabilir fiyat bulunamadı.")
+        + (storeSummary ? ` Mağaza durumu: ${storeSummary}` : "");
       return;
     }
-    statusEl.textContent = `${offers.length} teklif bulundu. En düşük fiyat en üstte gösteriliyor.`;
+    const storeCounts = Object.entries(payload.store_results || {})
+      .map(([store, count]) => `${store}: ${count}`)
+      .join(" · ");
+    statusEl.textContent = `${offers.length} teklif bulundu. ${storeCounts}. En düşük fiyat en üstte gösteriliyor.`
+      + (storeSummary ? ` Arama durumu: ${storeSummary}` : "");
     const groups = new Map();
     for (const offer of offers) {
       const key = offer.product_name || query;
